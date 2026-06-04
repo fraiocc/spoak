@@ -74,7 +74,7 @@ export function RamSlider({
       {label && (
         <div className="flex items-center justify-between mb-3">
           <label className="text-xs font-medium text-zinc-400">{label}</label>
-          <span className="text-sm font-semibold font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded-md border border-emerald-500/20">
+          <span className="text-sm font-semibold font-mono text-primary bg-primary/10 px-2.5 py-1 rounded-md border border-primary/20">
             {formatRam(value)}
           </span>
         </div>
@@ -86,7 +86,7 @@ export function RamSlider({
         className="relative h-2 rounded-full bg-white/5 border border-white/10 cursor-pointer group"
       >
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-emerald-500/80 to-emerald-400/80 transition-all duration-150"
+          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-primary/80 to-primary/80 transition-all duration-150"
           style={{ width: `${percentage}%` }}
         />
 
@@ -95,7 +95,7 @@ export function RamSlider({
           style={{ left: `${percentage}%` }}
         >
           <div
-            className={`h-5 w-5 rounded-full border-2 border-emerald-400 bg-emerald-500 shadow-lg shadow-emerald-500/30 transition-transform ${
+            className={`h-5 w-5 rounded-full border-2 border-primary bg-primary shadow-lg shadow-primary/30 transition-transform ${
               isDragging ? "scale-125" : "group-hover:scale-110"
             }`}
           />

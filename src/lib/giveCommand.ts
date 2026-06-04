@@ -189,19 +189,25 @@ export function buildGiveCommand(
   itemId: string,
   enchants: SelectedEnchant[],
   customName: string,
+  lore: string[],
+  unbreakable: boolean,
   count: number,
   format: VersionFormat,
 ): string {
   const p = player || "@p";
   const c = Math.max(1, count);
 
-  if (enchants.length === 0 && !customName) {
+  if (enchants.length === 0 && !customName && lore.filter(l => l.trim()).length === 0 && !unbreakable) {
     return `/give ${p} minecraft:${itemId} ${c}`;
   }
 
   if (format === "nbt") {
-    // 1.20.4 >
+    // 1.20.4 and below
     const parts: string[] = [];
+
+    if (unbreakable) {
+      parts.push("Unbreakable:1b");
+    }
 
     if (enchants.length > 0) {
       const enchList = enchants
@@ -210,16 +216,31 @@ export function buildGiveCommand(
       parts.push(`Enchantments:[${enchList}]`);
     }
 
+    const displayParts: string[] = [];
     if (customName) {
       const escaped = customName.replace(/"/g, '\\"');
-      parts.push(`display:{Name:'{"text":"${escaped}","italic":false}'}`);
+      displayParts.push(`Name:'{"text":"${escaped}","italic":false}'`);
+    }
+    
+    const validLore = lore.filter(l => l.trim());
+    if (validLore.length > 0) {
+      const loreEscaped = validLore.map(l => `'{"text":"${l.replace(/"/g, '\\"')}","italic":false}'`);
+      displayParts.push(`Lore:[${loreEscaped.join(",")}]`);
+    }
+
+    if (displayParts.length > 0) {
+      parts.push(`display:{${displayParts.join(",")}}`);
     }
 
     const nbt = parts.length > 0 ? `{${parts.join(",")}}` : "";
     return `/give ${p} minecraft:${itemId}${nbt} ${c}`;
   } else {
-    // 1.20.4 <
+    // 1.20.5 and above
     const components: string[] = [];
+
+    if (unbreakable) {
+      components.push("unbreakable={}");
+    }
 
     if (enchants.length > 0) {
       const levels = enchants
@@ -231,6 +252,12 @@ export function buildGiveCommand(
     if (customName) {
       const escaped = customName.replace(/"/g, '\\"');
       components.push(`custom_name='{"text":"${escaped}","italic":false}'`);
+    }
+
+    const validLore = lore.filter(l => l.trim());
+    if (validLore.length > 0) {
+      const loreEscaped = validLore.map(l => `'{"text":"${l.replace(/"/g, '\\"')}","italic":false}'`);
+      components.push(`lore=[${loreEscaped.join(",")}]`);
     }
 
     const comp = components.length > 0 ? `[${components.join(",")}]` : "";

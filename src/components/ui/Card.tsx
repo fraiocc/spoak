@@ -15,14 +15,14 @@ export interface CardProps {
 
 export function Card({ children, className, glow = false, href, clickable = false, as: Tag = "div" }: CardProps) {
   const base = cn(
-    "relative rounded-2xl border border-white/[0.07] bg-white/[0.025] overflow-hidden transition-all duration-300",
-    (clickable || href || glow) && "hover:border-emerald-500/20 hover:bg-white/[0.04]",
+    "relative rounded-[2rem] glass-panel overflow-hidden transition-all duration-500",
+    (clickable || href || glow) && "hover:border-primary/30 hover:bg-glass-70 hover:shadow-primary/5",
     (clickable || href) && "cursor-pointer",
     className
   );
 
   const glowEl = glow && (
-    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-emerald-500/[0.05] to-transparent pointer-events-none" />
+    <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none" />
   );
 
   if (href) {
@@ -62,23 +62,23 @@ export function CardContent({ icon, title, description, footer, iconClassName, t
     <div className={cn("relative flex flex-col h-full", className)}>
       {icon && (
         <div className={cn(
-          "mb-3 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.04] text-zinc-400 group-hover:border-emerald-500/20 group-hover:text-emerald-400 transition-all duration-300",
+          "mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-glass-border bg-glass-40 text-zinc-400 group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary-light transition-all duration-300 shadow-sm",
           iconClassName
         )}>
           {icon}
         </div>
       )}
       {title && (
-        <p className={cn("text-sm font-semibold text-zinc-200 group-hover:text-white transition-colors duration-200 leading-snug", titleClassName)}>
+        <p className={cn("text-base font-bold text-white group-hover:text-primary-light transition-colors duration-200 leading-snug", titleClassName)}>
           {title}
         </p>
       )}
       {description && (
-        <p className={cn("mt-1 text-xs text-zinc-600 group-hover:text-zinc-500 transition-colors duration-200 leading-snug line-clamp-2", descriptionClassName)}>
+        <p className={cn("mt-1.5 text-sm text-zinc-400 group-hover:text-zinc-300 transition-colors duration-200 leading-relaxed line-clamp-2", descriptionClassName)}>
           {description}
         </p>
       )}
-      {footer && <div className="mt-auto pt-3">{footer}</div>}
+      {footer && <div className="mt-auto pt-4">{footer}</div>}
     </div>
   );
 }
@@ -92,13 +92,13 @@ export interface SectionCardProps {
 
 export function SectionCard({ children, header, className, bodyClassName }: SectionCardProps) {
   return (
-    <div className={cn("rounded-xl border border-white/[0.07] bg-white/[0.02] overflow-hidden", className)}>
+    <div className={cn("rounded-[2.5rem] glass-panel overflow-hidden", className)}>
       {header && (
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.07]">
+        <div className="flex items-center justify-between px-6 py-5 border-b border-white/5 bg-white/[0.02]">
           {header}
         </div>
       )}
-      <div className={cn("p-4", bodyClassName)}>
+      <div className={cn("p-5", bodyClassName)}>
         {children}
       </div>
     </div>

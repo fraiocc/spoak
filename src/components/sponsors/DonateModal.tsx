@@ -8,6 +8,7 @@ import { parseEther } from "viem";
 import Modal from "@/components/ui/Modal";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { useTranslation } from "react-i18next";
+import { IconExternalLink } from "@/components/ui/Icons";
 
 const EVM_ADDRESS = "0xf09bA63D240Fb5144717CdD1b8375a1025F9Fa10";
 
@@ -33,11 +34,11 @@ function EvmDonate() {
 
   if (!isConnected) {
     return (
-      <div className="mt-3 flex flex-col items-center gap-3">
-        <p className="text-xs text-zinc-500">{t("sponsors.connectToSend")}</p>
+      <div className="mt-4 pt-4 border-t border-glass-border flex flex-col items-center gap-3">
+        <p className="text-[13px] text-zinc-500">{t("sponsors.connectToSend")}</p>
         <button
           onClick={() => open()}
-          className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-medium text-emerald-400 hover:bg-emerald-500/20 transition-colors"
+          className="w-full rounded-xl border border-primary/30 bg-primary/10 px-4 py-2.5 text-sm font-semibold text-primary hover:bg-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
         >
           {t("sponsors.connectWallet")}
         </button>
@@ -46,29 +47,30 @@ function EvmDonate() {
   }
 
   return (
-    <div className="mt-3 space-y-3">
-      <div className="flex items-center justify-between">
+    <div className="mt-5 pt-5 border-t border-glass-border space-y-4">
+      <div className="flex items-center justify-between px-1">
         {balance && (
-          <p className="text-xs text-zinc-500">
-            {t("sponsors.balance")}: <span className="text-zinc-300">{parseFloat(balance.formatted).toFixed(4)} {balance.symbol}</span>
+          <p className="text-xs text-zinc-500 font-medium">
+            {t("sponsors.balance")}: <span className="text-zinc-300 ml-1">{parseFloat(balance.formatted).toFixed(4)} {balance.symbol}</span>
           </p>
         )}
-        <button onClick={() => open()} className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors ml-auto">
+        <button onClick={() => open()} className="text-xs font-mono text-primary hover:text-primary-light transition-colors ml-auto bg-primary/10 px-2 py-0.5 rounded-md border border-primary/20">
           {address?.slice(0, 6)}...{address?.slice(-4)}
         </button>
       </div>
-      <div className="flex gap-1.5 flex-wrap">
+      
+      <div className="flex gap-2 flex-wrap">
         {AMOUNTS.map((a) => (
           <button
             key={a}
             onClick={() => setAmount(a)}
-            className={`rounded-md px-2.5 py-1 text-xs transition-colors ${
+            className={`flex-1 rounded-xl px-2 py-2 text-[13px] font-medium transition-all ${
               amount === a
-                ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-400"
-                : "bg-white/5 border border-white/8 text-zinc-400 hover:text-white"
+                ? "bg-primary border border-primary text-white shadow-[0_0_15px_rgba(111,81,218,0.3)]"
+                : "glass-button border border-glass-border text-zinc-400 hover:text-white"
             }`}
           >
-            {a} ETH
+            {a}
           </button>
         ))}
         <input
@@ -77,19 +79,21 @@ function EvmDonate() {
           onChange={(e) => setAmount(e.target.value)}
           step="0.001"
           min="0.0001"
-          className="w-24 rounded-md border border-white/8 bg-white/5 px-2 py-1 text-xs text-white focus:border-emerald-500/40 focus:outline-none"
+          className="w-24 rounded-xl glass-panel border border-glass-border px-3 py-2 text-[13px] text-white placeholder-zinc-600 focus:border-primary/50 focus:outline-none transition-all shadow-inner [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
           placeholder="custom"
         />
       </div>
+      
       <button
         onClick={() => sendTransaction({ to: EVM_ADDRESS as `0x${string}`, value: parseEther(amount) })}
         disabled={isPending}
-        className="w-full rounded-lg bg-emerald-500/20 border border-emerald-500/30 px-4 py-2.5 text-sm font-medium text-emerald-400 hover:bg-emerald-500/30 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full rounded-xl bg-primary border border-primary/50 px-4 py-3 text-sm font-semibold text-white hover:bg-primary-light hover:shadow-[0_0_20px_rgba(111,81,218,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2"
       >
         {isPending ? t("sponsors.sending") : `${t("sponsors.send")} ${amount} ETH`}
       </button>
-      {isSuccess && <p className="text-xs text-emerald-400 text-center">✓ {t("sponsors.txSuccess")}</p>}
-      {isError   && <p className="text-xs text-red-400 text-center">✗ {t("sponsors.txError")}</p>}
+      
+      {isSuccess && <p className="text-[13px] text-emerald-400 text-center font-medium">✓ {t("sponsors.txSuccess")}</p>}
+      {isError   && <p className="text-[13px] text-red-400 text-center font-medium">✗ {t("sponsors.txError")}</p>}
     </div>
   );
 }
@@ -106,16 +110,18 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
 
   return (
     <Modal open={open} onClose={onClose} title={t("sponsors.donateTitle")}>
-      <div className="space-y-4">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="space-y-6">
+        
+        {/* Network Selection */}
+        <div className="flex flex-wrap gap-2">
           {CRYPTO.map((c, i) => (
             <button
               key={c.name}
               onClick={() => setSelected(i)}
-              className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                 selected === i
-                  ? "bg-emerald-500/20 border border-emerald-500/40 text-emerald-400"
-                  : "bg-white/5 border border-white/8 text-zinc-400 hover:text-white hover:bg-white/10"
+                  ? "bg-primary/20 border border-primary/40 text-primary shadow-sm"
+                  : "glass-button border border-glass-border text-zinc-400 hover:text-white hover:border-white/10"
               }`}
             >
               {c.name}
@@ -123,40 +129,53 @@ export default function DonateModal({ open, onClose }: DonateModalProps) {
           ))}
         </div>
 
-        <div className="flex gap-4 items-start">
-          <div className="shrink-0 rounded-xl border border-white/10 bg-white p-2.5">
+        {/* QR and Address Info */}
+        <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-start rounded-[1.5rem] glass-panel border border-glass-border p-5">
+          <div className="shrink-0 rounded-[1.25rem] border border-white/10 bg-white p-3 shadow-md">
             <QRCodeSVG value={coin.deeplink(coin.address)} size={110} bgColor="#ffffff" fgColor="#000000" />
           </div>
-          <div className="flex-1 min-w-0 space-y-2">
+          
+          <div className="flex-1 w-full min-w-0 space-y-4">
             <div>
-              <p className="text-[10px] text-zinc-600 mb-0.5">{t("sponsors.network")}</p>
-              <p className="text-sm font-medium text-white">{coin.name} <span className="text-zinc-500 text-xs">({coin.symbol})</span></p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">{t("sponsors.network")}</p>
+              <p className="text-base font-semibold text-white flex items-center gap-2">
+                {coin.name} 
+                <span className="rounded-md bg-white/5 border border-white/10 px-2 py-0.5 text-[11px] font-mono text-zinc-400">
+                  {coin.symbol}
+                </span>
+              </p>
             </div>
+            
             <div>
-              <p className="text-[10px] text-zinc-600 mb-0.5">{t("sponsors.address")}</p>
-              <p className="text-[11px] font-mono text-zinc-400 break-all leading-relaxed">{coin.address}</p>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-zinc-500 mb-1">{t("sponsors.address")}</p>
+              <p className="text-[13px] font-mono text-zinc-300 break-all leading-relaxed bg-black/40 rounded-lg p-2.5 border border-white/5 shadow-inner">
+                {coin.address}
+              </p>
             </div>
+            
             <div className="flex gap-2">
               <CopyButton
                 textToCopy={coin.address}
                 successMessage={t("sponsors.cryptoCopied")}
-                className="flex-1 rounded-lg border border-white/8 bg-white/5 px-2 py-1.5 text-xs text-zinc-400 hover:border-emerald-500/30 hover:text-emerald-400 transition-colors text-center"
+                className="flex-1 rounded-xl border border-glass-border glass-button px-3 py-2.5 text-[13px] font-medium text-zinc-300 hover:border-primary/30 hover:text-primary transition-colors text-center shadow-sm"
               >
                 {t("common.copy")}
               </CopyButton>
               <a
                 href={coin.deeplink(coin.address)}
-                className="flex-1 rounded-lg border border-white/8 bg-white/5 px-2 py-1.5 text-xs text-zinc-400 hover:text-white transition-colors text-center"
+                className="flex-1 rounded-xl border border-glass-border glass-button px-3 py-2.5 text-[13px] font-medium text-zinc-300 hover:text-white transition-colors flex items-center justify-center gap-2 shadow-sm"
               >
                 {t("sponsors.openWallet")}
+                <IconExternalLink className="h-3.5 w-3.5 opacity-50" />
               </a>
             </div>
           </div>
         </div>
 
+        {/* Web3 Send Tx Section */}
         {coin.evm && <EvmDonate />}
 
-        <p className="text-[10px] text-zinc-600 text-center">{t("sponsors.qrHint")}</p>
+        <p className="text-[11px] text-zinc-500 text-center font-medium mt-2">{t("sponsors.qrHint")}</p>
       </div>
     </Modal>
   );

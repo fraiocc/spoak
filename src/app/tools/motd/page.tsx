@@ -312,12 +312,12 @@ export default function MOTDPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("motd.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("motd.title")}</h1>
@@ -327,10 +327,10 @@ export default function MOTDPage() {
         <div className="mb-5 flex gap-2">
           <button
             onClick={() => switchFormat("legacy")}
-            className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+            className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
               formatType === "legacy"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                : "bg-white/5 text-zinc-500 border border-white/8 hover:border-white/15 hover:text-zinc-300"
+                ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
             }`}
           >
             <div className="font-semibold mb-0.5">Legacy (§)</div>
@@ -338,10 +338,10 @@ export default function MOTDPage() {
           </button>
           <button
             onClick={() => switchFormat("minimessage")}
-            className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+            className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
               formatType === "minimessage"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                : "bg-white/5 text-zinc-500 border border-white/8 hover:border-white/15 hover:text-zinc-300"
+                ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
             }`}
           >
             <div className="font-semibold mb-0.5">MiniMessage</div>
@@ -359,7 +359,7 @@ export default function MOTDPage() {
                     key={code}
                     onClick={() => applyLegacyCode(line1Ref, line1, setLine1, code)}
                     title={title}
-                    className={`rounded-md border border-white/8 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 hover:border-emerald-500/30 hover:bg-emerald-500/5 hover:text-emerald-300 transition-all ${cls}`}
+                    className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
                   >
                     {label}
                   </button>
@@ -370,7 +370,7 @@ export default function MOTDPage() {
                     key={open}
                     onClick={() => applyMiniFormat(line1Ref, line1, setLine1, open, close)}
                     title={title}
-                    className={`rounded-md border border-white/8 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 hover:border-emerald-500/30 hover:bg-emerald-500/5 hover:text-emerald-300 transition-all ${cls}`}
+                    className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
                   >
                     {label}
                   </button>
@@ -388,7 +388,7 @@ export default function MOTDPage() {
                     key={name}
                     onClick={() => applyLegacyCode(line1Ref, line1, setLine1, name)}
                     title={label}
-                    className="h-6 w-6 rounded-md border border-white/10 hover:scale-125 hover:border-white/30 transition-all"
+                    className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
                     style={{ backgroundColor: hex }}
                   />
                 ))
@@ -398,7 +398,7 @@ export default function MOTDPage() {
                     key={name}
                     onClick={() => applyMiniColor(line1Ref, line1, setLine1, name)}
                     title={name}
-                    className="h-6 w-6 rounded-md border border-white/10 hover:scale-125 hover:border-white/30 transition-all"
+                    className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
                     style={{ backgroundColor: hex }}
                   />
                 ))
@@ -424,7 +424,7 @@ export default function MOTDPage() {
             <button
               key={i}
               onClick={() => loadExample(i)}
-              className="rounded-md border border-white/8 bg-white/2 px-3 py-1 text-xs text-zinc-500 hover:border-white/15 hover:text-zinc-300 transition-colors"
+              className="rounded-full border border-glass-border glass-button px-4 py-1.5 text-xs text-zinc-400 hover:border-primary/30 hover:text-white transition-colors"
             >
               {t("motd.examples")} {i + 1}
             </button>
@@ -439,7 +439,7 @@ export default function MOTDPage() {
             value={line1}
             onChange={(e) => setLine1(e.target.value)}
             placeholder={t("motd.line1Placeholder")}
-            className="w-full rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-emerald-500/40 focus:outline-none transition-colors"
+            className="w-full rounded-full border border-glass-border glass-panel px-6 py-4 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
           />
         </div>
 
@@ -451,14 +451,14 @@ export default function MOTDPage() {
             value={line2}
             onChange={(e) => setLine2(e.target.value)}
             placeholder={t("motd.line2Placeholder")}
-            className="w-full rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-emerald-500/40 focus:outline-none transition-colors"
+            className="w-full rounded-full border border-glass-border glass-panel px-6 py-4 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
           />
         </div>
 
         <SectionCard
           className="mb-3"
           header={<span className="text-xs font-medium text-zinc-400">{t("motd.preview")}</span>}
-          bodyClassName="px-5 py-5 bg-[#313233] min-h-[80px]"
+          bodyClassName="px-6 py-5 glass-panel-heavy min-h-[80px]"
         >
           <p className="text-xs text-zinc-600 mb-3">{t("motd.previewDesc")}</p>
           <div className="space-y-0.5">
@@ -493,10 +493,10 @@ export default function MOTDPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => setOutputFormat("vanilla")}
-                className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+                className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
                   outputFormat === "vanilla"
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                    : "bg-white/5 text-zinc-500 border border-white/8 hover:border-white/15 hover:text-zinc-300"
+                    ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                    : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
                 }`}
               >
                 <div className="font-semibold mb-0.5">Vanilla</div>
@@ -504,10 +504,10 @@ export default function MOTDPage() {
               </button>
               <button
                 onClick={() => setOutputFormat("minimotd")}
-                className={`flex-1 rounded-lg px-3 py-2 text-xs font-medium transition-all ${
+                className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
                   outputFormat === "minimotd"
-                    ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                    : "bg-white/5 text-zinc-500 border border-white/8 hover:border-white/15 hover:text-zinc-300"
+                    ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                    : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
                 }`}
               >
                 <div className="font-semibold mb-0.5">MiniMOTD</div>
@@ -519,7 +519,7 @@ export default function MOTDPage() {
             <p className="text-xs text-zinc-600 mb-3">
               {outputFormat === "vanilla" ? t("motd.vanillaDesc") : t("motd.minimotdDesc")}
             </p>
-            <div className="rounded-lg bg-black/30 px-3 py-2.5 overflow-x-auto">
+            <div className="rounded-2xl glass-panel-heavy border border-glass-border px-5 py-4 overflow-x-auto shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]">
               <code className="text-xs text-zinc-300 font-mono break-all whitespace-pre-wrap">{currentOutput}</code>
             </div>
           </div>

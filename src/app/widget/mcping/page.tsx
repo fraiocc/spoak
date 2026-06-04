@@ -38,9 +38,9 @@ export default function McPingWidget() {
 
   if (loading) {
     return (
-      <div className="min-h-[120px] bg-[#0c0c0f] flex items-center justify-center p-4">
+      <div className="min-h-[120px] bg-background flex items-center justify-center p-4">
         <div className="flex items-center gap-2 text-zinc-500 text-sm">
-          <div className="h-4 w-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+          <div className="h-4 w-4 border-2 border-primary border-t-transparent rounded-full animate-spin" />
           Loading...
         </div>
       </div>
@@ -49,14 +49,14 @@ export default function McPingWidget() {
 
   if (!result) {
     return (
-      <div className="min-h-[120px] bg-[#0c0c0f] flex items-center justify-center p-4">
+      <div className="min-h-[120px] bg-background flex items-center justify-center p-4">
         <p className="text-zinc-500 text-sm">Failed to load server status</p>
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-[120px] bg-[#0c0c0f] p-4">
+    <div className="relative min-h-[120px] bg-background p-4">
       <div className="flex items-center gap-4 h-full">
         <div className="shrink-0">
           {result.favicon ? (
@@ -82,7 +82,7 @@ export default function McPingWidget() {
           <div className="flex items-center gap-3 text-xs">
             {result.online && result.players_online !== null && (
               <div className="flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                 <span className="text-zinc-400">
                   {result.players_online}/{result.players_max} players
                 </span>

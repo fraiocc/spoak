@@ -170,3 +170,39 @@ function expandGradients(input: string): string {
 export function stripMiniMessage(input: string): string {
   return input.replace(/<[^>]+>/g, "");
 }
+
+const NAMED_TO_LEGACY: Record<string, string> = {
+  black: "&0", dark_blue: "&1", dark_green: "&2", dark_aqua: "&3", dark_red: "&4",
+  dark_purple: "&5", gold: "&6", gray: "&7", dark_gray: "&8", blue: "&9",
+  green: "&a", aqua: "&b", red: "&c", light_purple: "&d", yellow: "&e", white: "&f"
+};
+
+export function toLegacyHex(spans: MiniSpan[]): string {
+  let result = "";
+  let lastColor = "";
+
+  for (const span of spans) {
+    let currentFmt = "";
+    if (span.color) {
+      const nameMatch = Object.entries(NAMED_COLORS).find(([_, v]) => v.toLowerCase() === span.color!.toLowerCase());
+      if (nameMatch) {
+        currentFmt += NAMED_TO_LEGACY[nameMatch[0]] || "";
+      } else {
+        currentFmt += `&#${span.color.replace("#", "").toLowerCase()}`;
+      }
+    } else if (lastColor) {
+      currentFmt += "&r"; 
+    }
+    
+    if (span.bold) currentFmt += "&l";
+    if (span.italic) currentFmt += "&o";
+    if (span.underline) currentFmt += "&n";
+    if (span.strikethrough) currentFmt += "&m";
+    if (span.obfuscated) currentFmt += "&k";
+
+    result += currentFmt + span.text;
+    
+    if (span.color) lastColor = span.color;
+  }
+  return result;
+}

@@ -85,7 +85,7 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
                 <button
                   type="button"
                   onClick={onClose}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white/8 text-zinc-400 hover:bg-white/15 hover:text-white transition-colors"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-zinc-400 hover:bg-white/15 hover:text-white transition-colors"
                   aria-label="Kapat"
                 >
                   <IconClose className="h-3.5 w-3.5" />
@@ -94,7 +94,7 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
 
               {favTools.length > 0 && (
                 <div className="px-4 pb-2">
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600 mb-2 px-1">
+                  <p className="px-1 mb-2 text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
                     {tr("sidebar.favorites")}
                   </p>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -103,18 +103,18 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
                         key={item.key}
                         href={item.href}
                         onClick={(e) => handleToolClick(e, item.href)}
-                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
+                        className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                           isActive(item.href)
-                            ? "bg-emerald-500/15 text-emerald-400"
-                            : "bg-white/[0.03] text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                            ? "bg-white/10 text-white shadow-sm"
+                            : "text-zinc-400 hover:bg-white/5 hover:text-white"
                         }`}
                       >
                         <span className="shrink-0">{item.icon}</span>
-                        <span className="truncate text-xs font-medium">{t(`nav.${item.key}`)}</span>
+                        <span className="truncate">{t(`nav.${item.key}`)}</span>
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-3 h-px bg-white/6" />
+                  <div className="mt-3 h-px bg-white/10" />
                 </div>
               )}
 
@@ -122,19 +122,21 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
                 <Link
                   href="/status"
                   onClick={onClose}
-                  className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+                  className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs transition-colors ${
+                    isActive("/status") ? "bg-white/10 text-white shadow-sm" : "text-zinc-500 hover:text-white hover:bg-white/5"
+                  }`}
                 >
                   <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                    apiStatus === "ok" ? "bg-emerald-400" : apiStatus === "error" ? "bg-red-500" : "bg-zinc-600"
+                    apiStatus === "ok" ? "bg-emerald-400 shadow-sm shadow-emerald-400/50" : apiStatus === "error" ? "bg-red-500 shadow-sm shadow-red-500/50" : "bg-zinc-600"
                   }`} />
                   {tr("nav.status")}
                 </Link>
                 <button
                   type="button"
                   onClick={() => { onClose(); onOpenSettings(); }}
-                  className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
+                  className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-xs text-zinc-500 hover:text-white hover:bg-white/5 transition-colors"
                 >
-                  <IconSettings className="h-3.5 w-3.5" />
+                  <IconSettings className="h-4 w-4" />
                   {tr("nav.settings")}
                 </button>
               </div>
@@ -146,21 +148,21 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
                       key={item.key}
                       href={item.href}
                       onClick={(e) => handleToolClick(e, item.href)}
-                      className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 transition-colors ${
+                      className={`group flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition-all ${
                         isActive(item.href)
-                          ? "bg-emerald-500/15 text-emerald-400"
-                          : "bg-white/[0.03] text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                          ? "bg-white/10 text-white shadow-sm"
+                          : "text-zinc-400 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       <span className="shrink-0">{item.icon}</span>
-                      <span className="truncate text-xs font-medium flex-1">{t(`nav.${item.key}`)}</span>
+                      <span className="truncate flex-1">{t(`nav.${item.key}`)}</span>
                       <button
                         type="button"
                         onClick={(e) => onToggleFav(item.key, e)}
-                        className="ml-auto shrink-0 transition-opacity"
+                        className={`ml-auto shrink-0 transition-opacity ${favs.includes(item.key) ? 'text-zinc-400' : 'opacity-0 group-hover:opacity-100 text-zinc-500 hover:text-white'}`}
                         aria-label={favs.includes(item.key) ? tr("sidebar.removeFavorite") : tr("sidebar.addFavorite")}
                       >
-                        <IconStar filled={favs.includes(item.key)} className="h-3 w-3" />
+                        <IconStar filled={favs.includes(item.key)} className="h-3.5 w-3.5" />
                       </button>
                     </Link>
                   ))}
@@ -178,22 +180,22 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
         transition={{ type: "spring", stiffness: 400, damping: 35 }}
         className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2"
       >
-        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#111114]/90 px-2 py-2 shadow-2xl shadow-black/50 backdrop-blur-xl">
+        <div className="flex items-center gap-1 rounded-full border border-white/10 bg-[#111114]/90 px-2 py-2 shadow-2xl backdrop-blur-xl">
           {pillItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 ${
                 item.active
-                  ? item.href === "/sponsors" ? "text-pink-400" : "text-emerald-400"
-                  : "text-zinc-500 hover:bg-white/8 hover:text-white"
+                  ? "text-white"
+                  : "text-zinc-500 hover:bg-white/10 hover:text-white"
               }`}
               aria-label={item.label}
             >
               {item.active && (
                 <motion.span
                   layoutId="pill-active"
-                  className={`absolute inset-0 rounded-full ${item.href === "/sponsors" ? "bg-pink-500/15" : "bg-emerald-500/15"}`}
+                  className="absolute inset-0 rounded-full bg-white/10 shadow-sm"
                   transition={{ type: "spring", stiffness: 400, damping: 35 }}
                 />
               )}
@@ -208,8 +210,8 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
             onClick={() => open ? onClose() : onOpen()}
             className={`relative flex h-10 w-10 items-center justify-center rounded-full transition-all duration-200 ${
               open || pathname.startsWith("/tools")
-                ? "bg-emerald-500/20 text-emerald-400"
-                : "text-zinc-500 hover:bg-white/8 hover:text-white"
+                ? "bg-white/10 text-white shadow-sm"
+                : "text-zinc-500 hover:bg-white/10 hover:text-white"
             }`}
             aria-label={tr("nav.tools")}
           >
@@ -242,4 +244,3 @@ export default function MobileDrawer({ toolItems, favs, onToggleFav, onOpenSetti
     </>
   );
 }
-

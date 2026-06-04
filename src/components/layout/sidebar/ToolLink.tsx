@@ -44,10 +44,10 @@ export default function ToolLink({ item, favs, onToggleFav, onClick }: Props) {
         href={item.href}
         onClick={handleClick}
         className={`group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
-          active ? "text-emerald-400" : "text-zinc-500 hover:text-zinc-200"
+          active ? "text-primary" : "text-zinc-500 hover:text-zinc-200"
         }`}
       >
-        <span className={`shrink-0 transition-colors ${active ? "text-emerald-400" : "text-zinc-600 group-hover:text-zinc-400"}`}>
+        <span className={`shrink-0 transition-colors ${active ? "text-primary" : "text-zinc-600 group-hover:text-zinc-400"}`}>
           {item.icon}
         </span>
         <span className="truncate flex-1">{t(`nav.${item.key}`)}</span>

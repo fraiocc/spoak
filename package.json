@@ -1,12 +1,14 @@
 {
   "name": "spoak-frontend",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "video": "remotion studio src/remotion/index.ts",
+    "video:render": "remotion render src/remotion/index.ts SpoakAd out/spoak-ad.mp4"
   },
   "dependencies": {
     "@reown/appkit": "^1.7.3",
@@ -23,6 +25,7 @@
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "react-i18next": "^17.0.1",
+    "remotion": "^4.0.462",
     "skinview3d": "^3.4.1",
     "tailwind-merge": "^3.5.0",
     "three": "^0.177.0",
@@ -30,6 +33,7 @@
     "wagmi": "^2.15.4"
   },
   "devDependencies": {
+    "@remotion/cli": "^4.0.462",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

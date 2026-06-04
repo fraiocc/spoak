@@ -25,7 +25,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
           <LanguageSwitcher />
         </div>
 
-        <div className="border-t border-white/8 pt-4 flex items-center justify-between">
+        <div className="border-t border-glass-border pt-5 flex items-center justify-between">
           <div className="flex-1">
             <p className="text-sm text-white">{t("settings.quickAccess")}</p>
             <p className="text-xs text-zinc-500 mt-0.5">{t("settings.quickAccessDesc")}</p>
@@ -34,19 +34,19 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             role="switch"
             aria-checked={quickAccess}
             onClick={() => setQuickAccess(!quickAccess)}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-              quickAccess ? "bg-emerald-500" : "bg-white/10"
-            }`}
+            className={`group relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border transition-all duration-300 ease-out p-[3px] ${quickAccess
+              ? "bg-primary/90 border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+              : "glass-button border-glass-border shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
+              }`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                quickAccess ? "translate-x-5" : "translate-x-0"
-              }`}
+              className={`pointer-events-none inline-block h-6 w-6 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all duration-300 ease-out group-hover:scale-110 group-active:w-8 ${quickAccess ? "translate-x-6 group-active:translate-x-4" : "translate-x-0"
+                }`}
             />
           </button>
         </div>
 
-        <div className="border-t border-white/8 pt-4 flex items-center justify-between">
+        <div className="border-t border-glass-border pt-5 flex items-center justify-between">
           <div className="flex-1">
             <p className="text-sm text-white">{t("settings.multiTool")}</p>
             <p className="text-xs text-zinc-500 mt-0.5">{t("settings.multiToolDesc")}</p>
@@ -56,24 +56,24 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             aria-checked={multiTool}
             onClick={() => setMultiTool(!multiTool)}
             disabled={!quickAccess}
-            className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${
-              multiTool && quickAccess ? "bg-emerald-500" : "bg-white/10"
-            } ${!quickAccess ? "opacity-50 cursor-not-allowed" : ""}`}
+            className={`group relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border transition-all duration-300 ease-out p-[3px] ${multiTool && quickAccess
+              ? "bg-primary/90 border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+              : "glass-button border-glass-border shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"
+              } ${!quickAccess ? "opacity-50 cursor-not-allowed" : ""}`}
           >
             <span
-              className={`pointer-events-none inline-block h-5 w-5 rounded-full bg-white shadow transition-transform ${
-                multiTool && quickAccess ? "translate-x-5" : "translate-x-0"
-              }`}
+              className={`pointer-events-none inline-block h-6 w-6 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all duration-300 ease-out group-hover:scale-110 group-active:w-8 ${multiTool && quickAccess ? "translate-x-6 group-active:translate-x-4" : "translate-x-0"
+                }`}
             />
           </button>
         </div>
 
-        <div className="border-t border-white/8 pt-4 flex items-center justify-between">
+        <div className="border-t border-glass-border pt-5 flex items-center justify-between">
           <div>
             <p className="text-sm text-white">{t("settings.version")}</p>
             <p className="text-xs text-zinc-500 mt-0.5">{t("settings.versionDesc")}</p>
           </div>
-          <span className="text-xs text-zinc-600 font-mono">0.2.0</span>
+          <span className="text-xs text-zinc-600 font-mono">0.3.0</span>
         </div>
       </div>
     </Modal>

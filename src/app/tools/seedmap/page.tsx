@@ -160,7 +160,7 @@ export default function SeedMapPage() {
     const s = seedRef.current;
     const ver = verRef.current;
 
-    ctx.fillStyle = "#0c0c0f";
+    ctx.fillStyle = "bg-background";
     ctx.fillRect(0, 0, W, H);
     if (!activeRef.current || !s) return;
 
@@ -403,18 +403,18 @@ export default function SeedMapPage() {
   const legendItems = Array.from(new Map(structures.map(s => [s.kind, s])).values());
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-6xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-6xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("seedmap.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("seedmap.title")}</h1>
           <p className="mt-1 text-sm text-zinc-500">{t("seedmap.description")}</p>
 
-          <div className="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/5 backdrop-blur-sm px-4 py-3">
+          <div className="mt-4 rounded-[1.5rem] border border-amber-500/20 glass-panel px-5 py-4">
             <div className="flex items-start gap-3">
               <span className="text-amber-400 text-lg shrink-0">⚠️</span>
               <p className="text-sm text-amber-200/90 leading-relaxed">
@@ -433,7 +433,7 @@ export default function SeedMapPage() {
               onChange={e => setSeed(e.target.value)}
               onKeyDown={e => e.key === "Enter" && generate()}
               placeholder={t("seedmap.seedPlaceholder")}
-              className="w-full rounded-lg border border-white/8 bg-white/[0.03] px-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-emerald-500/40 focus:outline-none transition-colors"
+              className="w-full rounded-full glass-panel border border-glass-border px-6 py-3 text-sm text-white placeholder-zinc-600 focus:border-primary/40 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
             />
           </div>
 
@@ -462,9 +462,9 @@ export default function SeedMapPage() {
                 cancelAnimationFrame(raf.current);
                 raf.current = requestAnimationFrame(drawOnly);
               }}
-              className={`rounded-xl border px-4 py-2.5 text-sm font-medium transition-colors ${showStructures
-                ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400"
-                : "border-white/10 bg-white/5 text-zinc-400 hover:text-white"
+              className={`rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 ${showStructures
+                ? "border-primary/40 bg-primary/20 text-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                : "border-glass-border glass-button text-zinc-400 hover:text-white hover:border-primary/30"
                 }`}
             >
               {t("seedmap.structures")}
@@ -473,7 +473,7 @@ export default function SeedMapPage() {
         </div>
 
         <div
-          className="relative rounded-xl border border-white/8 bg-[#0c0c0f] overflow-hidden"
+          className="relative rounded-[2.5rem] glass-panel-heavy border border-glass-border overflow-hidden shadow-[0_0_40px_rgba(0,0,0,0.3)]"
           style={{ height: "62vh", minHeight: 420 }}
         >
           <canvas
@@ -493,24 +493,24 @@ export default function SeedMapPage() {
 
           {loading && (
             <div className="absolute inset-0 flex items-center justify-center bg-black/40 pointer-events-none">
-              <IconSpinner className="h-6 w-6 text-emerald-400" />
+              <IconSpinner className="h-6 w-6 text-primary" />
             </div>
           )}
 
           {error && (
-            <div className="absolute bottom-3 left-3 right-3 rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-2 text-xs text-red-400">
+            <div className="absolute bottom-3 left-3 right-3 rounded-[1.5rem] glass-panel border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400">
               {error}
             </div>
           )}
 
           {hoverCoord && (
-            <div className="absolute bottom-3 left-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md px-3 py-2 text-xs text-white font-mono pointer-events-none select-none shadow-lg">
+            <div className="absolute bottom-4 left-4 rounded-[1.5rem] border border-glass-border glass-panel px-4 py-2.5 text-sm text-white font-mono pointer-events-none select-none shadow-lg">
               <span className="text-zinc-400">X</span> {hoverCoord.x} <span className="text-zinc-600 mx-1">|</span> <span className="text-zinc-400">Z</span> {hoverCoord.z}
             </div>
           )}
 
           {isActive && (
-            <div className="absolute top-3 right-3 rounded-xl border border-white/10 bg-white/5 backdrop-blur-md px-3 py-1.5 text-[11px] text-zinc-300 pointer-events-none select-none shadow-lg">
+            <div className="absolute top-4 right-4 rounded-[1.5rem] border border-glass-border glass-panel px-4 py-2 text-xs text-zinc-300 pointer-events-none select-none shadow-lg">
               {t("seedmap.orbitHint")}
             </div>
           )}
@@ -519,7 +519,7 @@ export default function SeedMapPage() {
         {isActive && showStructures && legendItems.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-2">
             {legendItems.map(s => (
-              <span key={s.kind} className="inline-flex items-center gap-1.5 rounded-full border border-white/8 bg-white/[0.02] px-2.5 py-1 text-xs text-zinc-400">
+              <span key={s.kind} className="inline-flex items-center gap-1.5 rounded-full border border-glass-border glass-button px-3 py-1.5 text-xs text-zinc-400 shadow-sm">
                 <span className="h-2 w-2 rounded-full shrink-0" style={{ background: s.color }} />
                 {s.label}
               </span>

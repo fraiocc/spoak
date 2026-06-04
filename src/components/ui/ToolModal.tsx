@@ -41,19 +41,19 @@ export function ToolModal() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            transition={{ duration: 0.3 }}
+            className="absolute inset-0 bg-black/60 backdrop-blur-xl"
             onClick={handleClose}
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 8 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 w-full h-full rounded-xl border border-white/10 bg-[#141417] shadow-2xl flex flex-col overflow-hidden"
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="relative z-10 w-full h-full rounded-[2.5rem] border border-glass-border glass-panel-heavy shadow-[0_0_50px_rgba(0,0,0,0.5)] flex flex-col overflow-hidden"
           >
-            <div className="absolute top-4 right-4 z-10">
+            <div className="absolute top-6 right-6 z-10 bg-black/40 backdrop-blur-md rounded-full p-1 border border-white/10">
               <button
                 onClick={handleClose}
                 className="group relative flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition-all duration-300 hover:scale-110 hover:bg-red-400/10 hover:text-red-400"
@@ -63,7 +63,7 @@ export function ToolModal() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto bg-[#0c0c0f]">
+            <div className="flex-1 overflow-y-auto bg-background">
               {ToolComponent ? (
                 <div className="min-h-full">
                   <ToolComponent />

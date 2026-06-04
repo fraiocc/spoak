@@ -7,12 +7,20 @@ import { CopyButton } from "@/components/ui/CopyButton";
 import { Button } from "@/components/ui/Button";
 import { SectionCard } from "@/components/ui/Card";
 import { RamSlider } from "@/components/ui/RamSlider";
-const SERVER_TYPES = ["Paper", "Leaf"] as const;
+
+const SERVER_TYPES = ["Paper", "Purpur", "Folia", "Leaf", "Fabric", "Forge"] as const;
 type ServerType = (typeof SERVER_TYPES)[number];
+
+const OS_TYPES = ["Windows", "Linux"] as const;
+type OSType = (typeof OS_TYPES)[number];
 
 const JAR_NAMES: Record<ServerType, string> = {
   Paper: "paper.jar",
+  Purpur: "purpur.jar",
+  Folia: "folia.jar",
   Leaf: "leaf.jar",
+  Fabric: "fabric.jar",
+  Forge: "forge.jar",
 };
 
 const AIKAR_FLAGS = [
@@ -26,21 +34,49 @@ const AIKAR_FLAGS = [
   "-Dusing.aikars.flags=https://mcflags.emc.gs", "-Daikars.new.flags=true",
 ];
 
-function generateBat(type: ServerType, ram: number, jar: string): string {
+function generateScript(os: OSType, ram: number, jar: string, autoRestart: boolean): string {
   const flags = AIKAR_FLAGS.join(" ");
-  return [
-    "@echo off",
-    `java -Xms${ram}M -Xmx${ram}M ${flags} -jar ${jar} --nogui`,
-    "pause",
-  ].join("\r\n");
+
+  if (os === "Windows") {
+    if (autoRestart) {
+      return [
+        "@echo off",
+        ":loop",
+        `java -Xms${ram}M -Xmx${ram}M ${flags} -jar ${jar} --nogui`,
+        "echo Server is restarting in 5 seconds...",
+        "timeout /t 5",
+        "goto loop"
+      ].join("\r\n");
+    }
+    return [
+      "@echo off",
+      `java -Xms${ram}M -Xmx${ram}M ${flags} -jar ${jar} --nogui`,
+      "pause",
+    ].join("\r\n");
+  } else {
+    if (autoRestart) {
+      return [
+        "#!/bin/bash",
+        "while true; do",
+        `    java -Xms${ram}M -Xmx${ram}M ${flags} -jar ${jar} --nogui`,
+        "    echo \"Server is restarting in 5 seconds... Press Ctrl+C to stop.\"",
+        "    sleep 5",
+        "done"
+      ].join("\n");
+    }
+    return [
+      "#!/bin/bash",
+      `java -Xms${ram}M -Xmx${ram}M ${flags} -jar ${jar} --nogui`,
+    ].join("\n");
+  }
 }
 
-function downloadBat(content: string) {
+function downloadScript(content: string, os: OSType) {
   const blob = new Blob([content], { type: "text/plain" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "start.bat";
+  a.download = os === "Windows" ? "start.bat" : "start.sh";
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -48,40 +84,74 @@ function downloadBat(content: string) {
 export default function BatPage() {
   const { t } = useTranslation();
   const [serverType, setServerType] = useState<ServerType>("Paper");
+  const [os, setOs] = useState<OSType>("Windows");
+  const [autoRestart, setAutoRestart] = useState(false);
   const [ram, setRam] = useState(2048);
 
   const jarName = JAR_NAMES[serverType];
-  const batContent = generateBat(serverType, ram, jarName);
+  const scriptContent = generateScript(os, ram, jarName, autoRestart);
+
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-3xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            {t("bat.badge")}
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            {t("bat.badge") || "Startup Generator"}
           </span>
-          <h1 className="text-2xl font-bold text-white">{t("bat.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-500">{t("bat.description")}</p>
+          <h1 className="text-2xl font-bold text-white">{t("bat.title") || "BAT/SH Generator"}</h1>
+          <p className="mt-1 text-sm text-zinc-500">{t("bat.description") || "Generate optimized startup scripts for your Minecraft server."}</p>
         </div>
 
-        <SectionCard className="mt-0 mb-5" bodyClassName="p-6 space-y-5">
+        <SectionCard className="mt-0 mb-5" bodyClassName="p-6 space-y-6">
+
           <div>
-            <label className="block text-xs font-medium text-zinc-400 mb-2">{t("bat.serverType")}</label>
+            <label className="block text-xs font-medium text-zinc-400 mb-2">Operating System</label>
             <div className="flex gap-2">
-              {SERVER_TYPES.map((type) => (
+              {OS_TYPES.map((type) => (
                 <button
                   key={type}
-                  onClick={() => setServerType(type)}
-                  className={`flex-1 rounded-lg border px-4 py-2.5 text-sm font-medium transition-colors ${
-                    serverType === type
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
-                      : "border-white/8 bg-white/[0.03] text-zinc-400 hover:border-white/15 hover:text-white"
-                  }`}
+                  onClick={() => setOs(type)}
+                  className={`flex-1 rounded-[1.5rem] border px-4 py-3 text-sm font-medium transition-all duration-300 ${os === type
+                      ? "border-primary bg-primary/80 text-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                      : "glass-button border-glass-border text-zinc-400 hover:text-white"
+                    }`}
                 >
                   {type}
                 </button>
               ))}
             </div>
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-zinc-400 mb-2">{t("bat.serverType") || "Server Software"}</label>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+              {SERVER_TYPES.map((type) => (
+                <button
+                  key={type}
+                  onClick={() => setServerType(type)}
+                  className={`rounded-[1.5rem] border px-4 py-3 text-sm font-medium transition-all duration-300 ${serverType === type
+                      ? "border-primary bg-primary/80 text-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                      : "glass-button border-glass-border text-zinc-400 hover:text-white"
+                    }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between p-4 rounded-[1.5rem] border border-glass-border glass-panel">
+            <div>
+              <p className="text-sm font-medium text-white">Auto-Restart</p>
+              <p className="text-xs text-zinc-400 mt-0.5">Automatically restart the server if it stops or crashes.</p>
+            </div>
+            <button
+              onClick={() => setAutoRestart(!autoRestart)}
+              className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${autoRestart ? 'bg-primary' : 'bg-zinc-700'}`}
+            >
+              <span className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 ${autoRestart ? 'translate-x-5' : 'translate-x-0'}`} />
+            </button>
           </div>
 
           <RamSlider
@@ -90,7 +160,7 @@ export default function BatPage() {
             min={512}
             max={65536}
             step={512}
-            label={t("bat.ram")}
+            label={t("bat.ram") || "Allocated RAM (MB)"}
           />
         </SectionCard>
 
@@ -98,25 +168,25 @@ export default function BatPage() {
           className="mt-5"
           header={
             <>
-              <span className="text-xs text-zinc-500 font-mono">{t("bat.preview")}</span>
-              <CopyButton textToCopy={batContent} className="text-xs text-zinc-500 hover:text-white transition-colors">
-                {t("common.copy")}
+              <span className="text-xs text-zinc-500 font-mono">{t("bat.preview") || "Script Preview"}</span>
+              <CopyButton textToCopy={scriptContent} className="text-xs text-zinc-500 hover:text-white transition-colors">
+                {t("common.copy") || "Copy"}
               </CopyButton>
             </>
           }
           bodyClassName="p-0"
         >
-          <pre className="px-4 py-4 text-xs text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto">
-            {batContent}
+          <pre className="px-5 py-5 text-xs text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed overflow-x-auto selection:bg-primary/30">
+            {scriptContent}
           </pre>
         </SectionCard>
 
         <Button
           variant="primaryNormal"
-          onClick={() => downloadBat(batContent)}
-          className="mt-4 w-full"
+          onClick={() => downloadScript(scriptContent, os)}
+          className="mt-6 w-full text-base py-3"
         >
-          {t("bat.downloadBtn")}
+          {t("bat.downloadBtn") || "Download Script"}
         </Button>
       </motion.div>
     </div>

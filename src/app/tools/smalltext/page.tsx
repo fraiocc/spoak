@@ -14,11 +14,11 @@ export default function SmallTextPage() {
   const output = useMemo(() => toSmallText(input, capitalizeFirst), [input, capitalizeFirst]);
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("smalltext.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("smalltext.title")}</h1>
@@ -27,9 +27,9 @@ export default function SmallTextPage() {
 
         <div className="mb-5 flex items-center gap-3">
           <button role="switch" aria-checked={capitalizeFirst} onClick={() => setCapitalizeFirst((v) => !v)}
-            className={`relative inline-flex h-5 w-9 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors ${capitalizeFirst ? "bg-emerald-500" : "bg-white/10"}`}
+            className={`group relative inline-flex h-8 w-14 shrink-0 cursor-pointer rounded-full border transition-all duration-300 ease-out p-[3px] ${capitalizeFirst ? "bg-primary/90 border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]" : "glass-button border-glass-border shadow-[inset_0_2px_4px_rgba(0,0,0,0.3)]"}`}
           >
-            <span className={`pointer-events-none inline-block h-4 w-4 rounded-full bg-white shadow transition-transform ${capitalizeFirst ? "translate-x-4" : "translate-x-0"}`} />
+            <span className={`pointer-events-none inline-block h-6 w-6 rounded-full bg-white shadow-[0_2px_8px_rgba(0,0,0,0.3)] transition-all duration-300 ease-out group-hover:scale-110 group-active:w-8 ${capitalizeFirst ? "translate-x-6 group-active:translate-x-4" : "translate-x-0"}`} />
           </button>
           <div>
             <p className="text-sm text-white">{t("smalltext.toggleLabel")}</p>
@@ -40,7 +40,7 @@ export default function SmallTextPage() {
         <div className="mb-5">
           <label className="block text-xs font-medium text-zinc-400 mb-2">{t("smalltext.inputLabel")}</label>
           <textarea value={input} onChange={(e) => setInput(e.target.value)} rows={4}
-            className="w-full rounded-lg border border-white/8 bg-white/[0.03] px-4 py-3 text-sm text-zinc-200 placeholder-zinc-600 focus:border-emerald-500/50 focus:outline-none transition-colors resize-none"
+            className="w-full rounded-[2rem] glass-panel border-glass-border px-6 py-5 text-sm text-zinc-200 placeholder-zinc-600 focus:border-primary/50 focus:outline-none transition-colors resize-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
             placeholder="Type something..."
           />
         </div>

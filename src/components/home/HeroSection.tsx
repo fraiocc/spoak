@@ -9,42 +9,35 @@ import { TOOLS, QUICK_LINK_KEYS } from "@/lib/tools";
 import { IconStarFilled } from "@/components/ui/Icons";
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 24 },
+  initial: { opacity: 0, y: 15 },
   animate: { opacity: 1, y: 0 },
-  transition: { delay, duration: 0.7, type: "spring", stiffness: 50, damping: 16 },
+  transition: { delay, duration: 0.8, ease: [0.16, 1, 0.3, 1] },
 });
 
 const quickLinks = TOOLS.filter(t => (QUICK_LINK_KEYS as readonly string[]).includes(t.key));
 
 function GitHubStars() {
   const [stars, setStars] = React.useState<number | null>(null);
-  const [loading, setLoading] = React.useState(true);
 
   React.useEffect(() => {
     fetch("https://api.github.com/repos/Spoakk/frontend")
       .then(res => res.json())
-      .then(data => {
-        if (data.stargazers_count !== undefined) {
-          setStars(data.stargazers_count);
-        }
-      })
-      .catch(() => {})
-      .finally(() => setLoading(false));
+      .then(data => { if (data.stargazers_count !== undefined) setStars(data.stargazers_count); })
+      .catch(() => { });
   }, []);
 
-  if (loading || stars === null) return null;
+  if (stars === null) return null;
 
   return (
     <motion.a
       href="https://github.com/Spoakk/frontend"
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ opacity: 0, scale: 0.9 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.35, duration: 0.5 }}
-      className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-2 text-sm font-medium text-emerald-300 backdrop-blur-sm hover:border-emerald-500/40 hover:bg-emerald-500/15 hover:shadow-lg hover:shadow-emerald-500/10 transition-all duration-300 group"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      className="inline-flex items-center gap-2 rounded-full glass-button border border-glass-border px-4 py-1.5 text-xs font-medium text-zinc-300 hover:text-white hover:border-primary/50 transition-all shadow-sm"
     >
-      <IconStarFilled className="h-4 w-4 group-hover:scale-110 transition-transform" />
+      <IconStarFilled className="h-3.5 w-3.5 text-emerald-400" />
       <span>{stars.toLocaleString()}</span>
     </motion.a>
   );
@@ -57,97 +50,73 @@ export default function HeroSection() {
   const t = (key: string) => mounted ? rawT(key) : "";
 
   return (
-    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-20 pt-24 md:pt-20">
+    <section className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6 py-24 pt-32 lg:pt-24">
 
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-1/3 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-500/[0.08] blur-[140px] animate-pulse" style={{ animationDuration: "4s" }} />
-        <div className="absolute left-1/4 top-2/3 h-[400px] w-[400px] -translate-x-1/2 rounded-full bg-emerald-600/[0.05] blur-[100px]" />
-        <div className="absolute right-1/4 top-1/4 h-[350px] w-[350px] rounded-full bg-teal-500/[0.05] blur-[100px]" />
-        <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-[#0c0c0f] via-[#0c0c0f]/80 to-transparent" />
+        <div className="absolute left-1/2 top-1/3 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/[0.04] blur-[100px]" />
+        <div className="absolute left-[30%] top-2/3 h-[300px] w-[300px] -translate-x-1/2 rounded-full bg-primary-light/[0.02] blur-[80px]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-5xl mx-auto text-center">
+      <div className="relative z-10 w-full max-w-[1000px] mx-auto flex flex-col items-center text-center">
 
-        <motion.div {...fadeUp(0)} className="mb-10 flex justify-center gap-3 flex-wrap">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-2 text-sm font-medium text-emerald-300 backdrop-blur-sm shadow-lg shadow-emerald-500/5">
-            <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-sm shadow-emerald-400/50" aria-hidden="true" />
+        <motion.div {...fadeUp(0.1)} className="mb-10 flex justify-center gap-3 flex-wrap items-center">
+          <span className="inline-flex items-center gap-2 rounded-full glass-panel border border-glass-border px-4 py-1.5 text-xs font-medium text-zinc-300 shadow-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_8px_rgba(111,81,218,0.8)]" />
             {t("hero.badge")}
           </span>
           <GitHubStars />
         </motion.div>
 
         <motion.h1
-          {...fadeUp(0.08)}
-          className="text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl leading-[1.1] mb-1"
+          {...fadeUp(0.2)}
+          className="text-5xl sm:text-6xl lg:text-[4.5rem] font-bold tracking-tight text-white leading-[1.15] mb-6"
         >
           {t("hero.title")}{" "}
-          <span className="relative inline-block">
-            <span className="text-emerald-400">{t("hero.titleHighlight")}</span>
-            <motion.span
-              initial={{ scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{ delay: 0.6, duration: 0.8, ease: "easeOut" }}
-              className="absolute -bottom-2 left-0 right-0 h-1 origin-left bg-gradient-to-r from-emerald-500/80 via-emerald-400/60 to-teal-400/40 rounded-full"
-            />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-light drop-shadow-[0_0_15px_rgba(111,81,218,0.2)]">
+            {t("hero.titleHighlight")}
           </span>
         </motion.h1>
 
         <motion.p
-          {...fadeUp(0.18)}
-          className="mt-8 max-w-2xl mx-auto text-lg text-zinc-400 sm:text-xl leading-relaxed"
+          {...fadeUp(0.3)}
+          className="max-w-2xl mx-auto text-lg sm:text-xl text-zinc-400 font-light leading-relaxed"
         >
           {t("hero.description")}
         </motion.p>
 
         <motion.div
-          {...fadeUp(0.28)}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
+          {...fadeUp(0.4)}
+          className="mt-12 flex flex-wrap items-center justify-center gap-4"
         >
-          <Button variant="primary" href="/tools/serverjars">
+          <Button variant="primary" href="/tools/serverjars" className="rounded-full px-8 py-3.5 text-sm font-semibold shadow-[0_0_20px_rgba(111,81,218,0.3)] hover:shadow-[0_0_30px_rgba(111,81,218,0.5)] transition-all">
             {t("hero.cta")}
           </Button>
-          <Button variant="secondary" href="/tools/mcping">
+          <Button variant="secondary" href="/tools/mcping" className="rounded-full px-8 py-3.5 text-sm font-semibold glass-button border border-glass-border hover:text-white transition-all">
             {t("hero.ctaSecondary")}
           </Button>
         </motion.div>
 
         <motion.div
-          {...fadeUp(0.4)}
-          className="mt-20 grid grid-cols-2 gap-3 sm:grid-cols-4 items-stretch"
+          {...fadeUp(0.5)}
+          className="mt-20 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          {quickLinks.map((tool, i) => (
-            <motion.div
+          {quickLinks.map((tool) => (
+            <Card
               key={tool.key}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.45 + i * 0.08, duration: 0.6, type: "spring", stiffness: 70 }}
+              href={tool.href}
+              className="group relative flex flex-col p-6 rounded-[2rem] glass-panel border border-glass-border hover:border-primary/40 hover:shadow-[0_8px_32px_rgba(111,81,218,0.1)] transition-all duration-300 items-start text-left"
             >
-              <Card href={tool.href} glow className="h-full p-5 hover:scale-[1.02] transition-transform duration-300">
-                <div className="relative flex flex-col">
-                  <div className="mb-4 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-gradient-to-br from-white/[0.08] to-white/[0.02] text-zinc-400 group-hover:border-emerald-500/30 group-hover:from-emerald-500/10 group-hover:to-emerald-500/5 group-hover:text-emerald-400 transition-all duration-300 shadow-sm">
-                    {tool.icon}
-                  </div>
-                  <p className="text-sm font-semibold text-zinc-100 group-hover:text-white transition-colors duration-200 leading-snug mb-1.5">
-                    {t(`nav.${tool.key}`)}
-                  </p>
-                  <p className="text-xs text-zinc-500 group-hover:text-zinc-400 transition-colors duration-200 leading-relaxed line-clamp-2">
-                    {t(`quickLinks.${tool.key}`)}
-                  </p>
-                </div>
-              </Card>
-            </motion.div>
+              <div className="mb-4 h-12 w-12 flex items-center justify-center rounded-xl glass-panel-heavy border border-glass-border text-zinc-400 group-hover:text-primary transition-colors duration-300 shadow-inner">
+                {React.cloneElement(tool.icon as React.ReactElement<{ className?: string }>, { className: 'w-6 h-6' })}
+              </div>
+              <p className="text-base font-semibold text-white mb-1.5 tracking-tight group-hover:text-primary-light transition-colors">
+                {t(`nav.${tool.key}`)}
+              </p>
+              <p className="text-xs text-zinc-500 leading-relaxed font-medium">
+                {t(`quickLinks.${tool.key}`)}
+              </p>
+            </Card>
           ))}
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.3, duration: 0.7 }}
-          className="mt-20 flex justify-center"
-        >
-          <div className="flex flex-col items-center gap-2 text-zinc-700">
-            <div className="h-10 w-px bg-gradient-to-b from-transparent via-zinc-700/80 to-transparent animate-pulse" style={{ animationDuration: "2s" }} />
-          </div>
         </motion.div>
 
       </div>

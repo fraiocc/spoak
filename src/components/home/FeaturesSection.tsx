@@ -20,7 +20,7 @@ export default function FeaturesSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 0.6, type: "spring", stiffness: 45, damping: 15 }}
-            className="text-3xl font-bold text-white sm:text-4xl"
+            className="text-3xl font-bold text-white sm:text-4xl font-minecraft"
           >
             {t("features.title")}
           </motion.h2>

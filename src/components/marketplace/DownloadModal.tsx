@@ -101,7 +101,7 @@ export default function DownloadModal({ open, onClose, pluginSlug, pluginName }:
     <Modal open={open} onClose={onClose} title={`${pluginName} - ${t("marketplace.downloadTitle", "Download")}`}>
       {loading ? (
         <div className="py-8 flex justify-center">
-          <IconSpinner className="h-6 w-6 text-emerald-400" />
+          <IconSpinner className="h-6 w-6 text-primary" />
         </div>
       ) : (
         <div className="space-y-4">

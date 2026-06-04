@@ -19,8 +19,8 @@ export default function StatsSection() {
   return (
     <section className="py-12">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.015]">
-          <div className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+        <div className="overflow-hidden rounded-[2.5rem] glass-panel shadow-lg shadow-primary/5">
+          <div className="grid grid-cols-1 divide-y divide-white/5 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
             {STATS_KEYS.map((stat, i) => {
               const value = "value" in stat ? stat.value : (mounted ? t(stat.valueKey) : "");
               const label = mounted ? t(stat.labelKey) : "";

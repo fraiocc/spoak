@@ -80,7 +80,7 @@ async function checkService(svc: ServiceCheck): Promise<CheckResult> {
 
 function StatusDot({ status }: { status: Status }) {
   return (
-    <span className={`inline-block h-2.5 w-2.5 rounded-full shrink-0 ${status === "ok" ? "bg-emerald-400" :
+    <span className={`inline-block h-2.5 w-2.5 rounded-full shrink-0 ${status === "ok" ? "bg-primary" :
       status === "error" ? "bg-red-500" :
         "bg-zinc-600 animate-pulse"
       }`} />
@@ -89,7 +89,7 @@ function StatusDot({ status }: { status: Status }) {
 
 function LatencyBadge({ ms }: { ms: number | null }) {
   if (ms === null) return null;
-  const color = ms < 300 ? "text-emerald-400" : ms < 800 ? "text-yellow-400" : "text-red-400";
+  const color = ms < 300 ? "text-primary" : ms < 800 ? "text-yellow-400" : "text-red-400";
   return <span className={`text-xs font-mono ${color}`}>{ms}ms</span>;
 }
 
@@ -127,25 +127,25 @@ export default function StatusPage() {
         allOk ? "ok" : "checking";
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("status.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("status.title")}</h1>
           <p className="mt-1 text-sm text-zinc-500">{t("status.description")}</p>
         </div>
 
-        <div className={`rounded-xl border px-5 py-4 mb-6 flex items-center gap-3 ${overallStatus === "ok" ? "border-emerald-500/30 bg-emerald-500/10" :
+        <div className={`rounded-[2rem] glass-panel border px-6 py-5 mb-6 flex items-center gap-4 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] ${overallStatus === "ok" ? "border-primary/30" :
           overallStatus === "error" ? "border-red-500/30 bg-red-500/10" :
-            "border-white/8 bg-white/[0.02]"
+            "border-glass-border"
           }`}>
           <StatusDot status={overallStatus} />
           <div className="flex-1">
-            <p className={`text-sm font-medium ${overallStatus === "ok" ? "text-emerald-400" :
+            <p className={`text-sm font-medium ${overallStatus === "ok" ? "text-primary" :
               overallStatus === "error" ? "text-red-400" :
                 "text-zinc-400"
               }`}>

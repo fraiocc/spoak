@@ -51,10 +51,10 @@ export default function Select({ value, onChange, options, disabled, placeholder
         type="button"
         disabled={disabled}
         onClick={() => !disabled && setOpen((v) => !v)}
-        className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3 py-2.5 text-sm text-left transition-all duration-150 ${
+        className={`w-full flex items-center justify-between gap-2 rounded-[1.5rem] border px-4 py-3 text-sm text-left transition-all duration-300 shadow-inner hover:shadow-[0_0_20px_rgba(111,81,218,0.15)] ${
           open
-            ? "border-emerald-500/40 bg-white/[0.05] text-white"
-            : "border-white/8 bg-white/[0.03] text-white hover:border-white/15 hover:bg-white/[0.04]"
+            ? "border-primary/50 bg-primary/10 text-white"
+            : "border-glass-border glass-panel hover:border-primary/40 hover:bg-white/10"
         } disabled:opacity-40 disabled:cursor-not-allowed`}
       >
         <span className={selected ? "text-white" : "text-zinc-600"}>
@@ -71,14 +71,13 @@ export default function Select({ value, onChange, options, disabled, placeholder
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0, y: -4, scale: 0.98 }}
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -4, scale: 0.98 }}
-            transition={{ duration: 0.15, ease: "easeOut" }}
-            className="absolute z-50 mt-1.5 w-full rounded-xl border border-white/10 bg-[#141417] shadow-2xl overflow-hidden"
-            style={{ backdropFilter: "blur(12px)" }}
+            exit={{ opacity: 0, y: -5, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="absolute z-50 mt-2 w-full rounded-[1.5rem] border border-glass-border glass-panel-heavy p-2 shadow-[0_0_40px_rgba(0,0,0,0.5)] backdrop-blur-2xl overflow-hidden"
           >
-            <ul className="max-h-56 overflow-y-auto py-1 scrollbar-thin">
+            <ul className="max-h-56 overflow-y-auto scrollbar-thin space-y-1 pr-1">
               {options.map((opt) => {
                 const isSelected = opt.value === value;
                 return (
@@ -86,14 +85,14 @@ export default function Select({ value, onChange, options, disabled, placeholder
                     <button
                       type="button"
                       onClick={() => handleSelect(opt.value)}
-                      className={`w-full flex items-center justify-between px-3 py-2 text-sm text-left transition-colors ${
+                      className={`w-full flex items-center justify-between rounded-xl px-3 py-2.5 text-sm text-left transition-all duration-200 ${
                         isSelected
-                          ? "text-emerald-400 bg-emerald-500/8"
-                          : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
+                          ? "text-primary bg-primary/15 shadow-inner"
+                          : "text-zinc-300 hover:text-white hover:bg-white/10"
                       }`}
                     >
                       <span>{opt.label}</span>
-                      {isSelected && <IconCheck className="h-3.5 w-3.5 text-emerald-400" />}
+                      {isSelected && <IconCheck className="h-3.5 w-3.5 text-primary" />}
                     </button>
                   </li>
                 );

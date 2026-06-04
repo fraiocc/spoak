@@ -28,7 +28,7 @@ export default function WidgetModal({ open, onClose, result }: WidgetModalProps)
 
         <div>
           <p className="text-xs font-medium text-zinc-500 mb-2">{t("mcping.widgetPreview")}</p>
-          <div className="rounded-lg border border-white/10 bg-[#0c0c0f] p-4 relative">
+          <div className="rounded-lg border border-white/10 bg-background p-4 relative">
             {result && (
               <div className="flex items-center gap-4">
                 <div className="shrink-0">
@@ -55,7 +55,7 @@ export default function WidgetModal({ open, onClose, result }: WidgetModalProps)
                   <div className="flex items-center gap-3 text-xs">
                     {result.online && result.players_online !== null && (
                       <div className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                         <span className="text-zinc-400">
                           {result.players_online}/{result.players_max} {t("mcping.players")}
                         </span>
@@ -101,7 +101,7 @@ export default function WidgetModal({ open, onClose, result }: WidgetModalProps)
             <CopyButton
               textToCopy={widgetCode}
               successMessage={t("mcping.widgetCopied")}
-              className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs text-zinc-400 hover:border-emerald-500/30 hover:bg-white/10 hover:text-emerald-400"
+              className="rounded-md border border-white/10 bg-white/5 px-2 py-1 text-xs text-zinc-400 hover:border-primary/30 hover:bg-white/10 hover:text-primary"
             >
               {t("common.copy")}
             </CopyButton>

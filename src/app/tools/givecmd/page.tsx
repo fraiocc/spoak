@@ -23,6 +23,8 @@ export default function GiveCmdPage() {
   const [player, setPlayer]         = useState("@p");
   const [count, setCount]           = useState(1);
   const [customName, setCustomName] = useState("");
+  const [lore, setLore]             = useState<string[]>([""]);
+  const [unbreakable, setUnbreakable] = useState(false);
   const [enchants, setEnchants]     = useState<SelectedEnchant[]>([]);
 
   useEffect(() => {
@@ -59,8 +61,8 @@ export default function GiveCmdPage() {
   };
 
   const command = useMemo(
-    () => version ? buildGiveCommand(player, itemId, enchants, customName, count, format) : "",
-    [player, itemId, enchants, customName, count, format, version]
+    () => version ? buildGiveCommand(player, itemId, enchants, customName, lore, unbreakable, count, format) : "",
+    [player, itemId, enchants, customName, lore, unbreakable, count, format, version]
   );
 
   const copyInfo = () => {
@@ -74,12 +76,12 @@ export default function GiveCmdPage() {
   const items = ITEMS_BY_CATEGORY[category] ?? [];
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-3xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-3xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("givecmd.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("givecmd.title")}</h1>
@@ -107,7 +109,7 @@ export default function GiveCmdPage() {
             <div className="pt-5">
               <span className={`inline-flex items-center rounded-full px-3 py-1.5 text-xs font-medium border ${
                 format === "components"
-                  ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  ? "border-primary/30 bg-primary/10 text-primary"
                   : "border-amber-500/30 bg-amber-500/10 text-amber-400"
               }`}>
                 {format === "components" ? t("givecmd.formatComponents") : t("givecmd.formatNbt")}
@@ -119,13 +121,13 @@ export default function GiveCmdPage() {
             <div>
               <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t("givecmd.playerLabel")}</label>
               <input type="text" value={player} onChange={(e) => setPlayer(e.target.value)}
-                className="w-full rounded-lg border border-white/8 bg-[#0c0c0f] px-3 py-2.5 text-sm text-white font-mono focus:border-emerald-500/50 focus:outline-none transition-colors"
+                className="w-full rounded-full glass-panel border border-glass-border px-6 py-3 text-sm text-white font-mono focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
               />
             </div>
             <div>
               <label className="block text-xs font-medium text-zinc-400 mb-1.5">{t("givecmd.countLabel")}</label>
               <input type="number" min={1} max={64} value={count} onChange={(e) => setCount(Math.max(1, +e.target.value))}
-                className="w-full rounded-lg border border-white/8 bg-[#0c0c0f] px-3 py-2.5 text-sm text-white focus:border-emerald-500/50 focus:outline-none transition-colors [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="w-full rounded-full glass-panel border border-glass-border px-6 py-3 text-sm text-white focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             </div>
           </div>
@@ -135,10 +137,10 @@ export default function GiveCmdPage() {
             <div className="flex flex-wrap gap-2">
               {Object.entries(ITEM_CATEGORIES).map(([cat, label]) => (
                 <button key={cat} onClick={() => handleCategoryChange(cat)}
-                  className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full border px-4 py-2 text-xs font-medium transition-all duration-300 ${
                     category === cat
-                      ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-400"
-                      : "border-white/8 bg-white/[0.02] text-zinc-400 hover:border-white/15 hover:text-white"
+                      ? "border-primary bg-primary/80 text-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+                      : "border-glass-border glass-button text-zinc-400 hover:border-primary/50 hover:text-white"
                   }`}
                 >{label}</button>
               ))}
@@ -156,19 +158,45 @@ export default function GiveCmdPage() {
 
           <div>
             <label className="block text-xs font-medium text-zinc-400 mb-1.5">
-              {t("givecmd.customNameLabel")} <span className="text-zinc-600">{t("givecmd.customNameOptional")}</span>
+              {t("givecmd.customNameLabel") || "Custom Name"} <span className="text-zinc-600">{t("givecmd.customNameOptional")}</span>
             </label>
             <input type="text" value={customName} onChange={(e) => setCustomName(e.target.value)}
               placeholder={t("givecmd.customNamePlaceholder")}
-              className="w-full rounded-lg border border-white/8 bg-[#0c0c0f] px-3 py-2.5 text-sm text-white placeholder-zinc-700 focus:border-emerald-500/50 focus:outline-none transition-colors"
+              className="w-full rounded-full glass-panel border border-glass-border px-6 py-3 text-sm text-white placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
             />
+          </div>
+
+          <div>
+            <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+              Item Lore <span className="text-zinc-600">(Optional)</span>
+            </label>
+            <textarea
+              value={lore.join("\n")}
+              onChange={(e) => setLore(e.target.value.split("\n"))}
+              rows={3}
+              placeholder="Enter lore here...&#10;Each line is a new lore line."
+              className="w-full rounded-2xl glass-panel border border-glass-border px-6 py-4 text-sm text-white placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] resize-none"
+            />
+          </div>
+
+          <div className="flex items-center justify-between p-4 rounded-[1.5rem] border border-glass-border glass-panel">
+            <div>
+              <p className="text-sm font-medium text-white">Unbreakable</p>
+              <p className="text-xs text-zinc-400 mt-0.5">Item will never lose durability.</p>
+            </div>
+            <button 
+              onClick={() => setUnbreakable(!unbreakable)}
+              className={`relative h-6 w-11 rounded-full transition-colors duration-300 ${unbreakable ? 'bg-primary' : 'bg-zinc-700'}`}
+            >
+              <span className={`absolute top-1 left-1 h-4 w-4 rounded-full bg-white transition-transform duration-300 ${unbreakable ? 'translate-x-5' : 'translate-x-0'}`} />
+            </button>
           </div>
 
           <div>
             <label className="block text-xs font-medium text-zinc-400 mb-2">
               {t("givecmd.enchantmentsLabel")}
               {enchants.length > 0 && (
-                <span className="ml-2 text-emerald-400">{t("givecmd.enchantmentsSelected", { count: enchants.length })}</span>
+                <span className="ml-2 text-primary">{t("givecmd.enchantmentsSelected", { count: enchants.length })}</span>
               )}
             </label>
 
@@ -180,13 +208,13 @@ export default function GiveCmdPage() {
                   const selected = enchants.find((e) => e.id === enc.id);
                   return (
                     <div key={enc.id}
-                      className={`flex items-center gap-3 rounded-lg border px-3 py-2.5 transition-colors ${
-                        selected ? "border-emerald-500/30 bg-emerald-500/5" : "border-white/6 bg-white/[0.015] hover:border-white/10"
+                      className={`flex items-center gap-3 rounded-[1.5rem] border px-5 py-4 transition-all duration-300 ${
+                        selected ? "border-primary/50 bg-primary/10 shadow-[0_0_20px_rgba(111,81,218,0.1)]" : "border-glass-border glass-panel hover:border-primary/30"
                       }`}
                     >
                       <button onClick={() => toggleEnchant(enc.id)} className="flex items-center gap-2.5 flex-1 text-left">
-                        <span className={`h-4 w-4 rounded border flex items-center justify-center shrink-0 transition-colors ${
-                          selected ? "border-emerald-500 bg-emerald-500" : "border-white/20"
+                        <span className={`h-5 w-5 rounded-md border flex items-center justify-center shrink-0 transition-colors ${
+                          selected ? "border-primary bg-primary text-white" : "border-glass-border bg-white/5"
                         }`}>
                           {selected && <IconCheck />}
                         </span>
@@ -200,7 +228,7 @@ export default function GiveCmdPage() {
                               type="number" min={1} value={selected.level}
                               onChange={(e) => setLevel(enc.id, Math.max(1, +e.target.value))}
                               onClick={(e) => e.stopPropagation()}
-                              className="w-16 rounded-md border border-white/10 bg-white/[0.05] px-2 py-1 text-sm text-white text-center focus:border-emerald-500/50 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                              className="w-16 rounded-xl border border-glass-border glass-panel-heavy px-3 py-2 text-sm text-white text-center focus:border-primary/50 focus:outline-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                             />
                           </motion.div>
                         )}
@@ -223,7 +251,7 @@ export default function GiveCmdPage() {
             }
             bodyClassName="p-0"
           >
-            <pre className="px-4 py-4 text-xs text-emerald-300 font-mono whitespace-pre-wrap break-all leading-relaxed">
+            <pre className="px-4 py-4 text-xs text-primary font-mono whitespace-pre-wrap break-all leading-relaxed">
               {command || "..."}
             </pre>
           </SectionCard>

@@ -43,7 +43,7 @@ export function CopyButton({ textToCopy, onCopyAction, successMessage, className
         {children}
       </div>
       
-      <div className={cn("absolute inset-0 flex items-center justify-center text-emerald-400 transition-all duration-300", copied ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-125 blur-sm")}>
+      <div className={cn("absolute inset-0 flex items-center justify-center text-primary transition-all duration-300", copied ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-125 blur-sm")}>
         <IconCheck className="h-4 w-4" />
       </div>
     </button>

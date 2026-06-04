@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-[#0c0c0f]">
+    <main className="min-h-screen bg-background">
       <HeroSection />
       <StatsSection />
       <NewsSection />

@@ -6,13 +6,15 @@ import { useTranslation } from "react-i18next";
 import { api, ServerStatus } from "@/lib/api";
 import { IconSpinner, IconCode } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { SectionCard } from "@/components/ui/Card";
 import WidgetModal from "@/components/mcping/WidgetModal";
+import { MotdText } from "@/components/mcping/MotdText";
 
 function StatCard({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-lg border border-white/8 bg-white/[0.02] px-4 py-3">
-      <p className="text-xs text-zinc-500 mb-1">{label}</p>
+    <div className="rounded-2xl glass-panel px-5 py-4">
+      <p className="text-xs text-zinc-500 mb-1.5">{label}</p>
       <p className="text-sm font-medium text-white truncate">{value}</p>
     </div>
   );
@@ -50,11 +52,11 @@ export default function McPingPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("mcping.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("mcping.title")}</h1>
@@ -64,7 +66,7 @@ export default function McPingPage() {
         <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
           <input ref={inputRef} type="text" value={input} onChange={(e) => setInput(e.target.value)}
             placeholder={t("mcping.placeholder")}
-            className="flex-1 rounded-lg border border-white/8 bg-white/[0.03] px-4 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-emerald-500/50 focus:outline-none transition-colors"
+            className="flex-1 rounded-full glass-panel border-glass-border px-6 py-3 text-sm text-white placeholder-zinc-600 focus:border-primary/50 focus:outline-none transition-colors shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
           />
           <Button variant="primaryNormal" type="submit" disabled={loading || !input.trim()}>
             {loading ? <><IconSpinner />{t("mcping.pinging")}</> : t("mcping.pingBtn")}
@@ -74,7 +76,7 @@ export default function McPingPage() {
         <AnimatePresence>
           {error && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-              className="mb-5 rounded-lg border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+              className="mb-5 rounded-[1.5rem] border border-red-500/20 bg-red-500/10 px-6 py-4 text-sm text-red-400"
             >{error}</motion.div>
           )}
         </AnimatePresence>
@@ -82,8 +84,8 @@ export default function McPingPage() {
         <AnimatePresence>
           {result && (
             <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} className="space-y-4">
-              <div className={`flex items-center gap-3 rounded-xl border px-5 py-4 ${result.online ? "border-emerald-500/20 bg-emerald-500/5" : "border-red-500/20 bg-red-500/5"}`}>
-                <span className={`h-2.5 w-2.5 rounded-full ${result.online ? "bg-emerald-400" : "bg-red-400"}`} />
+              <div className={`flex items-center gap-4 rounded-[2rem] px-6 py-5 border ${result.online ? "glass-panel-heavy border-primary/30 shadow-[0_0_20px_rgba(111,81,218,0.1)]" : "glass-panel border-red-500/20"}`}>
+                <span className={`h-2.5 w-2.5 rounded-full ${result.online ? "bg-primary" : "bg-red-400"}`} />
                 <div className="flex-1">
                   <p className="text-sm font-semibold text-white">{result.online ? t("mcping.online") : t("mcping.offline")}</p>
                   <p className="text-xs text-zinc-500">{result.host}:{result.port}</p>
@@ -92,7 +94,7 @@ export default function McPingPage() {
                   {result.online && <span className="text-xs text-zinc-500 font-mono">{result.latency_ms}ms</span>}
                   <button
                     onClick={() => setWidgetModalOpen(true)}
-                    className="rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-zinc-300 hover:border-emerald-500/30 hover:bg-white/10 hover:text-emerald-400 transition-all flex items-center gap-1.5"
+                    className="rounded-full glass-button border-glass-border px-4 py-2 text-xs text-zinc-300 hover:border-primary/30 hover:text-primary transition-all flex items-center gap-1.5"
                   >
                     <IconCode className="h-3 w-3" />
                     {t("mcping.showWidget")}
@@ -104,13 +106,27 @@ export default function McPingPage() {
                 <>
                   {(result.favicon || result.description) && (
                     <SectionCard bodyClassName="px-5 py-4">
-                      <div className="flex items-start gap-4">
+                      <div className="flex items-start gap-4 relative">
                         {result.favicon && (
-                          // eslint-disable-next-line @next/next/no-img-element
-                          <img src={result.favicon} alt="Server icon" className="h-16 w-16 rounded-lg shrink-0" style={{ imageRendering: "pixelated" }} />
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img src={result.favicon} alt="Server icon" className="h-16 w-16 rounded-[1.5rem] shrink-0" style={{ imageRendering: "pixelated" }} />
                         )}
                         {result.description && (
-                          <p className="text-sm text-zinc-300 font-mono whitespace-pre-wrap leading-relaxed">{result.description}</p>
+                          <div className="flex-1 pr-8">
+                            <MotdText 
+                              text={result.description} 
+                              className="text-sm font-mono whitespace-pre-wrap leading-relaxed" 
+                            />
+                          </div>
+                        )}
+                        {result.description && (
+                           <div className="absolute top-0 right-0">
+                             <CopyButton 
+                               textToCopy={result.description.replace(/(§x(?:§[0-9a-fA-F]){6}|[§&]#[0-9a-fA-F]{6}|§[0-9a-fk-orxA-FK-ORX])/g, '')} 
+                               className="rounded-full glass-button p-2 text-zinc-500 hover:text-white"
+                               title="Copy MOTD"
+                             />
+                           </div>
                         )}
                       </div>
                     </SectionCard>
@@ -127,7 +143,7 @@ export default function McPingPage() {
                       <p className="text-xs font-medium text-zinc-400 mb-3">{t("mcping.onlinePlayers")}</p>
                       <div className="flex flex-wrap gap-2">
                         {result.players.map((name) => (
-                          <span key={name} className="rounded-md bg-white/5 border border-white/8 px-2.5 py-1 text-xs text-zinc-300">{name}</span>
+                          <span key={name} className="rounded-xl glass-button border-glass-border px-3 py-1.5 text-xs text-zinc-300">{name}</span>
                         ))}
                       </div>
                     </SectionCard>

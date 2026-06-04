@@ -34,7 +34,7 @@ export default function ToolGrid({ tools = TOOLS, animate = "view", iconSize = "
         return (
           <motion.div key={tool.key} {...motionProps}>
             <Card href={tool.href} glow className="h-full p-6 hover:scale-[1.02]">
-              <div className={`mb-4 inline-flex ${iconClass} items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20 transition-colors duration-300`}>
+              <div className={`mb-4 inline-flex ${iconClass} items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary/20 transition-colors duration-300`}>
                 {tool.icon}
               </div>
               <h3 className={`mb-2 font-semibold text-white ${iconSize === "md" ? "text-lg" : ""}`}>
@@ -43,7 +43,7 @@ export default function ToolGrid({ tools = TOOLS, animate = "view", iconSize = "
               <p className="text-sm text-zinc-500 leading-relaxed flex-1">
                 {t(`features.tools.${tool.key}.description`)}
               </p>
-              <div className="mt-4 flex items-center gap-1 text-xs text-emerald-500 opacity-0 group-hover:opacity-100 transition-opacity duration-200 translate-y-1 group-hover:translate-y-0">
+              <div className="mt-4 flex items-center gap-1 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity duration-200 translate-y-1 group-hover:translate-y-0">
                 {t("features.openTool")}
                 <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

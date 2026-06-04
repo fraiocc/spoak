@@ -31,21 +31,21 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            transition={{ duration: 0.3 }}
+            className="absolute inset-0 bg-black/60 backdrop-blur-xl"
             onClick={onClose}
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 8 }}
+            initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 8 }}
-            transition={{ duration: 0.2, ease: "easeOut" }}
-            className="relative z-10 w-full max-w-md rounded-xl border border-white/10 bg-[#141417] shadow-2xl"
+            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+            transition={{ type: "spring", stiffness: 400, damping: 25 }}
+            className="relative z-10 w-full max-w-md rounded-[2.5rem] glass-panel-heavy shadow-[0_0_50px_rgba(0,0,0,0.5)]"
           >
             {title && (
-              <div className="flex items-center justify-between border-b border-white/8 px-5 py-4">
-                <h2 className="text-sm font-semibold text-white">{title}</h2>
+              <div className="flex items-center justify-between border-b border-glass-border bg-glass-40 px-6 py-5 rounded-t-[2.5rem]">
+                <h2 className="text-base font-bold text-white font-minecraft">{title}</h2>
                 <button
                   onClick={onClose}
                   className="group relative flex h-9 w-9 items-center justify-center rounded-full text-zinc-500 transition-all duration-300 hover:scale-110 hover:bg-red-400/10 hover:text-red-400"
@@ -56,7 +56,7 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
               </div>
             )}
 
-            <div className="px-5 py-4">{children}</div>
+            <div className="px-6 py-5">{children}</div>
           </motion.div>
         </div>
       )}

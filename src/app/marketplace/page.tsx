@@ -66,7 +66,7 @@ function PluginCard({ plugin, index, onDownload, tDownload }: { plugin: Plugin; 
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.012, duration: 0.25 }}
-      className="group flex flex-col rounded-2xl border border-white/8 bg-white/[0.02] overflow-hidden hover:border-emerald-500/20 hover:shadow-lg hover:shadow-emerald-500/5 transition-all duration-300"
+      className="group flex flex-col rounded-[2.5rem] border border-glass-border glass-panel overflow-hidden hover:border-primary/50 hover:shadow-[0_0_30px_rgba(111,81,218,0.2)] transition-all duration-300"
     >
       <div
         className="h-28 w-full relative overflow-hidden shrink-0"
@@ -83,7 +83,7 @@ function PluginCard({ plugin, index, onDownload, tDownload }: { plugin: Plugin; 
       </div>
 
       <div className="px-4 -mt-5 mb-2 flex items-end gap-3 relative z-10">
-        <div className="h-11 w-11 shrink-0 rounded-xl overflow-hidden bg-[#0c0c0f] border-2 border-[#0c0c0f] shadow-xl flex items-center justify-center">
+        <div className="h-12 w-12 shrink-0 rounded-2xl overflow-hidden glass-panel-heavy border-2 border-glass-border shadow-xl flex items-center justify-center">
           {plugin.icon_url ? (
             <Image src={plugin.icon_url} alt={plugin.title} width={44} height={44} className="object-cover" unoptimized />
           ) : (
@@ -98,7 +98,7 @@ function PluginCard({ plugin, index, onDownload, tDownload }: { plugin: Plugin; 
       </div>
 
       <div className="px-4 pb-3 flex-1 flex flex-col">
-        <p className="text-sm font-semibold text-white truncate group-hover:text-emerald-400 transition-colors leading-snug">
+        <p className="text-sm font-semibold text-white truncate group-hover:text-primary transition-colors leading-snug">
           {plugin.title}
         </p>
         <p className="text-[11px] text-zinc-600 truncate mb-2">{plugin.author}</p>
@@ -119,13 +119,13 @@ function PluginCard({ plugin, index, onDownload, tDownload }: { plugin: Plugin; 
         
         <div className="ml-auto flex items-center gap-2">
           {plugin.categories[0] && (
-            <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] text-zinc-600 truncate max-w-16">
+            <span className="rounded-full border border-glass-border glass-button px-3 py-1 text-[10px] text-zinc-400 truncate max-w-16 shadow-sm">
               {plugin.categories[0]}
             </span>
           )}
           <button 
             onClick={(e) => { e.preventDefault(); e.stopPropagation(); onDownload(plugin); }}
-            className="p-1.5 rounded-lg text-zinc-600 hover:text-zinc-300 hover:bg-white/8 transition-colors"
+            className="p-2 rounded-full text-zinc-500 hover:text-white glass-button border border-glass-border transition-all duration-300 shadow-sm"
             title={tDownload}
           >
             <IconDownloadCloud className="h-3.5 w-3.5" />
@@ -211,31 +211,31 @@ export default function MarketplacePage() {
   const paginationControls = totalPages > 1 && !loading ? (
     <div className="flex items-center justify-center gap-1.5 flex-wrap">
       <button onClick={() => goPage(0)} disabled={page === 0}
-        className="rounded-lg border border-white/8 p-2 text-zinc-400 hover:text-white disabled:opacity-30 transition-colors">
+        className="rounded-full border border-glass-border p-2.5 text-zinc-400 hover:text-white disabled:opacity-30 transition-all glass-button">
         <IconChevronsLeft className="h-3.5 w-3.5" />
       </button>
       <button onClick={() => goPage(page - 1)} disabled={page === 0}
-        className="rounded-lg border border-white/8 p-2 text-zinc-400 hover:text-white disabled:opacity-30 transition-colors">
+        className="rounded-full border border-glass-border p-2.5 text-zinc-400 hover:text-white disabled:opacity-30 transition-all glass-button">
         <IconChevronLeft className="h-3.5 w-3.5" />
       </button>
 
       {pageWindow.map(p => (
         <button key={p} onClick={() => goPage(p)}
-          className={`rounded-lg border px-3 py-1.5 text-xs transition-colors ${
+          className={`rounded-full border px-4 py-2 text-xs transition-all duration-300 ${
             p === page
-              ? "border-emerald-500/40 bg-emerald-500/20 text-emerald-400"
-              : "border-white/8 text-zinc-400 hover:text-white"
+              ? "border-primary bg-primary/80 text-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+              : "border-glass-border glass-button text-zinc-400 hover:text-white hover:border-primary/50"
           }`}>
           {p + 1}
         </button>
       ))}
 
       <button onClick={() => goPage(page + 1)} disabled={page >= totalPages - 1}
-        className="rounded-lg border border-white/8 p-2 text-zinc-400 hover:text-white disabled:opacity-30 transition-colors">
+        className="rounded-full border border-glass-border p-2.5 text-zinc-400 hover:text-white disabled:opacity-30 transition-all glass-button">
         <IconChevronRight className="h-3.5 w-3.5" />
       </button>
       <button onClick={() => goPage(totalPages - 1)} disabled={page >= totalPages - 1}
-        className="rounded-lg border border-white/8 p-2 text-zinc-400 hover:text-white disabled:opacity-30 transition-colors">
+        className="rounded-full border border-glass-border p-2.5 text-zinc-400 hover:text-white disabled:opacity-30 transition-all glass-button">
         <IconChevronsRight className="h-3.5 w-3.5" />
       </button>
 
@@ -244,12 +244,12 @@ export default function MarketplacePage() {
   ) : null;
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-7xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-7xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("marketplace.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("marketplace.title")}</h1>
@@ -267,7 +267,7 @@ export default function MarketplacePage() {
                 value={inputVal}
                 onChange={e => setInputVal(e.target.value)}
                 placeholder={t("marketplace.searchPlaceholder")}
-                className="w-full rounded-xl border border-white/8 bg-white/[0.03] pl-9 pr-3 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-emerald-500/40 focus:outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-emerald-500/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0c0c0f]"
+                className="w-full rounded-full border border-glass-border glass-panel pl-10 pr-4 py-3 text-sm text-white placeholder-zinc-600 focus:border-primary/50 focus:outline-none transition-all duration-300 shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] focus-visible:ring-2 focus-visible:ring-primary/40 focus-visible:ring-offset-2 focus-visible:ring-offset-[bg-background]"
               />
             </div>
             <Button type="submit">
@@ -294,12 +294,12 @@ export default function MarketplacePage() {
         {paginationControls && <div className="sm:hidden mb-6">{paginationControls}</div>}
 
         {error && (
-          <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-400 mb-6">{error}</div>
+          <div className="rounded-[1.5rem] border border-red-500/20 glass-panel bg-red-500/10 px-6 py-4 text-sm text-red-400 mb-6">{error}</div>
         )}
 
         {loading ? (
           <div className="flex items-center justify-center py-32">
-            <IconSpinner className="h-8 w-8 text-emerald-400" />
+            <IconSpinner className="h-8 w-8 text-primary" />
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">

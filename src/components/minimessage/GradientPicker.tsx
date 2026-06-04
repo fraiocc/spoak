@@ -120,34 +120,47 @@ function ColorPicker({ value, onChange, label, onRemove }: ColorPickerProps) {
     <div
       ref={popoverRef}
       style={{ position: "fixed", top: rect.top, left: rect.left, zIndex: 9999 }}
-      className="w-56 rounded-xl border border-white/10 bg-[#18181b] shadow-2xl shadow-black/80 overflow-hidden"
+      className="w-64 rounded-[2rem] border border-glass-border glass-panel-heavy shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden"
     >
       <div
         ref={svRef}
-        className="relative h-36 cursor-crosshair select-none"
+        className="relative h-40 cursor-crosshair select-none"
         style={{ background: `linear-gradient(to right, #fff, ${hueColor})` }}
         onMouseDown={(e) => { draggingSv.current = true; updateFromSv(e, svRef.current!); }}
       >
         <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent, #000)" }} />
         <div
-          className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-md pointer-events-none"
+          className="absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_10px_rgba(0,0,0,0.5)] pointer-events-none"
           style={{ left: `${hsv[1] * 100}%`, top: `${(1 - hsv[2]) * 100}%`, backgroundColor: value }}
         />
       </div>
-      <div className="px-3 py-3 space-y-3">
+      <div className="px-4 py-4 space-y-4">
         <div
           ref={hueRef}
-          className="relative h-3 rounded-full cursor-pointer select-none"
+          className="relative h-4 rounded-full cursor-pointer select-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]"
           style={{ background: "linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}
           onMouseDown={(e) => { draggingHue.current = true; updateFromHue(e, hueRef.current!); }}
         >
           <div
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-4 w-4 rounded-full border-2 border-white shadow-md pointer-events-none"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-5 w-5 rounded-full border-2 border-white shadow-md pointer-events-none"
             style={{ left: `${(hsv[0] / 360) * 100}%`, backgroundColor: hueColor }}
           />
         </div>
-        <div className="flex items-center gap-2">
-          <span className="h-6 w-6 rounded-md border border-white/15 shrink-0" style={{ backgroundColor: value }} />
+        <div className="flex items-center gap-3">
+          <div className="relative h-8 w-8 rounded-full border border-glass-border shrink-0 overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]" title="Sistem renk seçicisi">
+            <input
+              type="color"
+              value={/^#[0-9a-fA-F]{6}$/.test(hexInput) ? hexInput : "#ffffff"}
+              onChange={(e) => {
+                const val = e.target.value;
+                setHexInput(val);
+                setHsv(hexToHsv(val));
+                onChange(val);
+              }}
+              className="absolute inset-[-10px] h-12 w-12 cursor-pointer opacity-0"
+            />
+            <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: value }} />
+          </div>
           <input
             value={hexInput}
             onChange={(e) => {
@@ -157,19 +170,19 @@ function ColorPicker({ value, onChange, label, onRemove }: ColorPickerProps) {
                 onChange(e.target.value);
               }
             }}
-            className="flex-1 rounded-md border border-white/10 bg-white/[0.05] px-2 py-1 text-xs font-mono text-zinc-200 focus:border-emerald-500/40 focus:outline-none"
+            className="flex-1 rounded-[1rem] border border-glass-border bg-white/5 px-3 py-2 text-xs font-mono text-zinc-200 focus:border-primary/50 focus:bg-white/10 focus:outline-none transition-all shadow-inner"
             maxLength={7}
             spellCheck={false}
           />
         </div>
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap gap-2">
           {PRESET_COLORS.map((c) => (
             <button
               key={c}
               onClick={() => { onChange(c); setHsv(hexToHsv(c)); setHexInput(c); }}
               className={cn(
-                "h-5 w-5 rounded border transition-all hover:scale-110",
-                value === c ? "border-white/60 scale-110" : "border-white/10"
+                "h-6 w-6 rounded-full border transition-all hover:scale-110 shadow-inner",
+                value === c ? "border-white/60 scale-110" : "border-glass-border"
               )}
               style={{ backgroundColor: c }}
             />
@@ -185,15 +198,15 @@ function ColorPicker({ value, onChange, label, onRemove }: ColorPickerProps) {
         ref={triggerRef}
         onClick={openPicker}
         title={label}
-        className="flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1.5 hover:border-white/20 transition-colors"
+        className="flex items-center gap-2 rounded-full border border-glass-border glass-button px-3 py-1.5 hover:border-primary/50 transition-all shadow-sm"
       >
-        <span className="h-4 w-4 rounded border border-white/20 shrink-0" style={{ backgroundColor: value }} />
-        <span className="text-xs font-mono text-zinc-500">{value}</span>
+        <span className="h-4 w-4 rounded-full border border-glass-border shrink-0 shadow-inner" style={{ backgroundColor: value }} />
+        <span className="text-xs font-mono text-zinc-400 font-medium">{value}</span>
       </button>
       {onRemove && (
         <button
           onClick={onRemove}
-          className="h-5 w-5 flex items-center justify-center rounded text-zinc-600 hover:text-red-400 hover:bg-red-500/10 transition-colors text-xs"
+          className="h-6 w-6 flex items-center justify-center rounded-full text-zinc-500 hover:text-red-400 hover:bg-red-500/10 transition-colors text-sm ml-1"
           title="Rengi kaldır"
         >
           ×
@@ -232,9 +245,9 @@ export function GradientPicker({ colors, onChange, onApply, applyLabel }: Gradie
     : `linear-gradient(to right, ${colors.join(", ")})`;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-4">
       <div
-        className="h-7 w-full rounded-lg border border-white/8"
+        className="h-10 w-full rounded-[1.5rem] border border-glass-border shadow-[inset_0_2px_10px_rgba(0,0,0,0.3)]"
         style={{ background: gradientCss }}
       />
 
@@ -252,11 +265,11 @@ export function GradientPicker({ colors, onChange, onApply, applyLabel }: Gradie
         {colors.length < 6 && (
           <button
             onClick={addColor}
-            className="flex items-center gap-1 rounded-lg border border-dashed border-white/15 px-2.5 py-1.5 text-xs text-zinc-600 hover:border-white/30 hover:text-zinc-400 transition-colors"
+            className="flex items-center gap-1.5 rounded-full border border-dashed border-glass-border px-3 py-1.5 text-xs text-zinc-500 hover:border-primary/40 hover:text-primary hover:bg-primary/5 transition-all ml-2"
             title="Renk ekle"
           >
-            <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
             </svg>
             Ekle
           </button>
@@ -266,8 +279,8 @@ export function GradientPicker({ colors, onChange, onApply, applyLabel }: Gradie
 
         <Button
           onClick={onApply}
-          variant="primaryNormal"
-          className="text-xs px-3 py-1.5 whitespace-nowrap"
+          variant="primary"
+          className="text-xs px-4 py-2 rounded-full whitespace-nowrap shadow-[0_0_15px_rgba(16,185,129,0.2)]"
         >
           {applyLabel}
         </Button>

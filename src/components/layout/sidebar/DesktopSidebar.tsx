@@ -119,7 +119,7 @@ export default function DesktopSidebar({ toolItems, favs, onToggleFav, onOpenSet
           <Link
             href="/status"
             className={`flex items-center gap-2 rounded-lg px-3 py-2 text-xs transition-colors ${
-              isActive("/status") ? "text-emerald-400 bg-emerald-500/10" : "text-zinc-600 hover:text-zinc-400 hover:bg-white/5"
+              isActive("/status") ? "bg-white/10 text-white shadow-sm" : "text-zinc-600 hover:text-white hover:bg-white/5"
             }`}
           >
             <span className={`h-1.5 w-1.5 rounded-full shrink-0 ${
@@ -143,7 +143,7 @@ export default function DesktopSidebar({ toolItems, favs, onToggleFav, onOpenSet
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder={tr("sidebar.searchPlaceholder")}
-                    className="w-full flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 pl-8 text-xs text-zinc-300 placeholder:text-zinc-500 hover:border-emerald-500/40 hover:bg-white/8 focus:border-emerald-500/40 focus:bg-white/8 focus:outline-none transition-all"
+                    className="w-full flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-3 py-2 pl-8 text-xs text-zinc-300 placeholder:text-zinc-500 hover:border-primary/40 hover:bg-white/8 focus:border-primary/40 focus:bg-white/8 focus:outline-none transition-all"
                   />
                   <IconSearch className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-500 pointer-events-none" />
                 </div>

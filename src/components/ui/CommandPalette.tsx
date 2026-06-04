@@ -122,7 +122,7 @@ export default function CommandPalette({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+          className="absolute inset-0 bg-background/40 backdrop-blur-md"
           onClick={onClose}
         />
 
@@ -131,10 +131,10 @@ export default function CommandPalette({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -20 }}
           transition={{ duration: 0.2, type: "spring", stiffness: 300, damping: 30 }}
-          className="relative w-full max-w-2xl rounded-2xl border border-white/10 bg-[#111114] shadow-2xl overflow-hidden"
+          className="relative w-full max-w-2xl rounded-[2.5rem] glass-panel-heavy shadow-2xl overflow-hidden"
         >
-          <div className="flex items-center gap-3 border-b border-white/10 px-5 py-4">
-            <IconSearch className="h-5 w-5 text-zinc-500 shrink-0" />
+          <div className="flex items-center gap-3 border-b border-glass-border bg-glass-40 px-6 py-5">
+            <IconSearch className="h-6 w-6 text-zinc-400 shrink-0" />
             <input
               ref={inputRef}
               type="text"
@@ -192,17 +192,17 @@ export default function CommandPalette({
                   <button
                     key={item.id}
                     onClick={() => handleSelect(item)}
-                    className={`w-full flex items-center gap-3 rounded-xl px-3 py-3 text-left transition-colors ${
+                    className={`w-full flex items-center gap-3 rounded-[1.25rem] px-4 py-3 text-left transition-colors ${
                       i === selectedIndex
-                        ? "bg-emerald-500/15 text-emerald-400"
-                        : "hover:bg-white/5 text-zinc-400"
+                        ? "bg-primary/20 text-primary-light"
+                        : "hover:bg-glass-20 text-zinc-400"
                     }`}
                   >
                     {item.icon && (
-                      <div className={`flex h-8 w-8 items-center justify-center rounded-lg border shrink-0 ${
+                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${
                         i === selectedIndex
-                          ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                          : "border-white/10 bg-white/5"
+                          ? "border-primary/40 bg-primary/20 text-primary-light"
+                          : "border-glass-border bg-glass-20"
                       }`}>
                         {item.icon}
                       </div>
@@ -216,15 +216,15 @@ export default function CommandPalette({
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`text-xs px-2 py-0.5 rounded ${
+                      <span className={`text-xs px-2 py-0.5 rounded-lg ${
                         i === selectedIndex
-                          ? "bg-emerald-500/20 text-emerald-300"
-                          : "bg-white/5 text-zinc-600"
+                          ? "bg-primary/30 text-primary-light"
+                          : "bg-glass-20 text-zinc-500 border border-glass-border"
                       }`}>
                         {t(`search.category.${item.category}`)}
                       </span>
                       <IconChevronRight className={`h-3.5 w-3.5 ${
-                        i === selectedIndex ? "text-emerald-400" : "text-zinc-600"
+                        i === selectedIndex ? "text-primary-light" : "text-zinc-600"
                       }`} />
                     </div>
                   </button>
@@ -233,7 +233,7 @@ export default function CommandPalette({
             )}
           </div>
 
-          <div className="border-t border-white/10 px-5 py-3 flex items-center justify-between text-xs text-zinc-600">
+          <div className="border-t border-glass-border bg-glass-40 px-6 py-4 flex items-center justify-between text-xs text-zinc-500">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
                 <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">↑↓</kbd>

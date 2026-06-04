@@ -32,7 +32,7 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0c0c0f]"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background"
         >
           <motion.div
             initial={{ scale: 0.85, opacity: 0 }}

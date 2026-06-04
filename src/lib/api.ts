@@ -71,6 +71,12 @@ export const api = {
     builds: (version: string) => getCached(`paper-${version}`, () => get<{ builds: JarVersion[] }>(`/serverjars/paper/${version}/builds`)),
     latest: (version: string) => getCached(`paper-latest-${version}`, () => get<JarVersion>(`/serverjars/paper/${version}/latest`)),
   },
+  folia: {
+    builds: (version: string) => getCached(`folia-${version}`, () => get<{ builds: JarVersion[] }>(`/serverjars/folia/${version}/builds`)),
+  },
+  purpur: {
+    builds: (version: string) => getCached(`purpur-${version}`, () => get<{ builds: JarVersion[] }>(`/serverjars/purpur/${version}/builds`)),
+  },
   leaf: {
     builds: (version: string) => getCached(`leaf-${version}`, () => get<{ builds: JarVersion[] }>(`/serverjars/leaf/${version}/builds`)),
   },

@@ -20,28 +20,34 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#0c0c0f] px-6 text-center">
-      <Image src="/spoak.svg" alt="Spoak" width={40} height={40} className="mb-6 opacity-60" />
-      <p className="text-7xl font-black text-white/10 select-none mb-2">500</p>
-      <h1 className="text-xl font-bold text-white mb-2">{t("errors.serverError")}</h1>
-      <p className="text-sm text-zinc-500 max-w-xs mb-8">{t("errors.serverErrorDesc")}</p>
-      <div className="flex items-center gap-3">
-        <button
-          onClick={reset}
-          className="rounded-xl border border-white/10 bg-white/5 px-5 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/10 hover:text-white transition-colors"
-        >
-          {t("errors.retry")}
-        </button>
-        <Link
-          href="/"
-          className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-5 py-2.5 text-sm font-medium text-emerald-400 hover:bg-emerald-500/20 transition-colors"
-        >
-          {t("errors.goHome")}
-        </Link>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background px-6">
+      <div className="glass-panel border border-glass-border rounded-[2rem] p-8 sm:p-12 max-w-lg w-full flex flex-col items-center text-center shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+        <Image src="/spoak.svg" alt="Spoak" width={56} height={56} className="mb-6 opacity-90 drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]" />
+        <p className="text-[6rem] font-black text-white/5 select-none mb-4 leading-none tracking-tighter">500</p>
+        <h1 className="text-2xl font-bold text-white mb-3">{t("errors.serverError")}</h1>
+        <p className="text-[14px] text-zinc-400 max-w-[280px] mb-8 leading-relaxed">{t("errors.serverErrorDesc")}</p>
+        <div className="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto">
+          <button
+            onClick={reset}
+            className="w-full sm:w-auto rounded-2xl border border-glass-border glass-button px-8 py-3.5 text-[14px] font-semibold text-zinc-300 hover:text-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] hover:scale-[1.02] active:scale-95 transition-all duration-300"
+          >
+            {t("errors.retry")}
+          </button>
+          <Link
+            href="/"
+            className="w-full sm:w-auto rounded-2xl border border-primary/40 bg-primary/20 px-8 py-3.5 text-[14px] font-semibold text-primary hover:bg-primary/30 shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)] hover:scale-[1.02] active:scale-95 transition-all duration-300"
+          >
+            {t("errors.goHome")}
+          </Link>
+        </div>
+        {error.digest && (
+          <div className="mt-8 px-4 py-3 bg-black/40 rounded-xl border border-white/5 w-full shadow-inner">
+            <p className="text-[12px] text-zinc-500 font-mono break-all">
+              {t("errors.errorCode")}: {error.digest}
+            </p>
+          </div>
+        )}
       </div>
-      {error.digest && (
-        <p className="mt-6 text-xs text-zinc-700 font-mono">{t("errors.errorCode")}: {error.digest}</p>
-      )}
     </div>
   );
 }

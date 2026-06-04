@@ -3,7 +3,7 @@
 import { useState, useMemo, useRef } from "react";
 import { motion } from "framer-motion";
 import { useTranslation } from "react-i18next";
-import { parseMiniMessage, stripMiniMessage, MiniSpan } from "@/lib/minimessage";
+import { parseMiniMessage, stripMiniMessage, toLegacyHex, MiniSpan } from "@/lib/minimessage";
 import { useToast } from "@/components/ui/Toast";
 import { CopyButton } from "@/components/ui/CopyButton";
 import { SectionCard } from "@/components/ui/Card";
@@ -110,6 +110,7 @@ export default function MiniMessagePage() {
 
   const spans = useMemo(() => parseMiniMessage(input), [input]);
   const plain = useMemo(() => stripMiniMessage(input), [input]);
+  const legacy = useMemo(() => toLegacyHex(spans), [spans]);
 
   const apply = (open: string, close: string, fallback: string) => {
     const el = textareaRef.current; if (!el) return;
@@ -142,12 +143,12 @@ export default function MiniMessagePage() {
   const spanCount = `${spans.length} ${spans.length !== 1 ? t("minimessage.spansPlural") : t("minimessage.spans")}`;
 
   return (
-    <div className="min-h-screen bg-[#0c0c0f] px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
             {t("minimessage.badge")}
           </span>
           <h1 className="text-2xl font-bold text-white">{t("minimessage.title")}</h1>
@@ -160,7 +161,7 @@ export default function MiniMessagePage() {
             <div className="flex flex-wrap gap-1.5">
               {FORMAT_BUTTONS.map(({ label, title, open, close, cls }) => (
                 <button key={title} onClick={() => apply(open, close, "text")} title={title}
-                  className={`rounded-md border border-white/8 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 hover:border-emerald-500/30 hover:bg-emerald-500/5 hover:text-emerald-300 transition-all ${cls}`}
+                  className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
                 >{label}</button>
               ))}
             </div>
@@ -171,7 +172,7 @@ export default function MiniMessagePage() {
             <div className="flex flex-wrap gap-2">
               {NAMED_COLORS.map(({ name, hex }) => (
                 <button key={name} onClick={() => applyColor(name)} title={name}
-                  className="h-6 w-6 rounded-md border border-white/10 hover:scale-125 hover:border-white/30 transition-all"
+                  className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
                   style={{ backgroundColor: hex }}
                 />
               ))}
@@ -192,7 +193,7 @@ export default function MiniMessagePage() {
         <div className="mb-4 flex flex-wrap gap-1.5">
           {EXAMPLES.map((_, i) => (
             <button key={i} onClick={() => setInput(EXAMPLES[i])}
-              className="rounded-md border border-white/8 bg-white/[0.02] px-3 py-1 text-xs text-zinc-500 hover:border-white/15 hover:text-zinc-300 transition-colors"
+              className="rounded-full border border-glass-border glass-button px-4 py-1.5 text-xs text-zinc-400 hover:border-primary/30 hover:text-white transition-colors"
             >{t("minimessage.examples")} {i + 1}</button>
           ))}
         </div>
@@ -206,7 +207,7 @@ export default function MiniMessagePage() {
           </div>
           <textarea ref={textareaRef} value={input} onChange={(e) => setInput(e.target.value)}
             rows={4} spellCheck={false}
-            className="w-full rounded-xl border border-white/8 bg-white/[0.02] px-4 py-3 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-emerald-500/40 focus:outline-none transition-colors resize-none"
+            className="w-full rounded-[2rem] glass-panel border border-glass-border px-6 py-5 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] resize-none"
             placeholder="<red>Hello</red> <bold>World</bold>"
           />
         </div>
@@ -229,13 +230,30 @@ export default function MiniMessagePage() {
           </p>
         </SectionCard>
 
+        {legacy && (
+          <SectionCard
+            className="mb-3"
+            header={
+              <>
+                <span className="text-xs font-medium text-zinc-400">Legacy Export (Hex)</span>
+                <CopyButton textToCopy={legacy} successMessage={t("common.copied")} className="text-xs text-zinc-500 hover:text-white transition-colors">
+                  {t("common.copy")}
+                </CopyButton>
+              </>
+            }
+            bodyClassName="px-5 py-3.5"
+          >
+            <p className="text-sm text-primary/80 font-mono break-all leading-relaxed">{legacy}</p>
+          </SectionCard>
+        )}
+
         {plain && (
           <SectionCard
             className="mb-5"
             header={<span className="text-xs font-medium text-zinc-400">{t("minimessage.plainText")}</span>}
             bodyClassName="px-5 py-3.5"
           >
-            <p className="text-sm text-zinc-500 font-mono break-all">{plain}</p>
+            <p className="text-sm text-zinc-500 font-mono break-all leading-relaxed">{plain}</p>
           </SectionCard>
         )}
 
@@ -250,7 +268,7 @@ export default function MiniMessagePage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-xs font-mono">
               {TAG_REF.map(([tag, desc]) => (
                 <div key={tag} className="flex items-center gap-2">
-                  <span className="text-emerald-400 shrink-0">{tag}</span>
+                  <span className="text-primary shrink-0">{tag}</span>
                   <span className="text-zinc-600">{desc}</span>
                 </div>
               ))}
