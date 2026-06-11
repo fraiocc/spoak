@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import Modal from "@/components/ui/Modal";
 import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
 import { useQuickAccessContext } from "@/components/providers/QuickAccessProvider";
+import pkg from "../../../package.json";
 
 interface SettingsModalProps {
   open: boolean;
@@ -73,7 +74,7 @@ export default function SettingsModal({ open, onClose }: SettingsModalProps) {
             <p className="text-sm text-white">{t("settings.version")}</p>
             <p className="text-xs text-zinc-500 mt-0.5">{t("settings.versionDesc")}</p>
           </div>
-          <span className="text-xs text-zinc-600 font-mono">0.3.0</span>
+          <span className="text-xs text-zinc-600 font-mono">{pkg.version}</span>
         </div>
       </div>
     </Modal>

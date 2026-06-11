@@ -8,10 +8,10 @@
   ╚══════╝╚═╝      ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝
 </pre>
 
-# Spoak Frontend (v0.3.0)
+# Spoak Frontend (v0.4.0)
 
 **Modern, estetik ve akıcı bir Minecraft araç koleksiyonu.**  
-Next.js 16 ile "Glassmorphism / Bento Box" 2.0 estetik tasarım standartlarında geliştirildi.
+Next.js 16 ile "Glassmorphism / Bento Box" 2.0 estetik tasarım standartlarında geliştirildi. Şu an **İngilizce, Türkçe ve Rusça (EN/TR/RU)** dil desteği sunmaktadır.
 
 [![GitHub](https://img.shields.io/badge/GitHub-spoakk%2Fbackend-181717?logo=github)](https://github.com/spoakk/backend) [![React](https://img.shields.io/badge/Next.js-16.2.1-black?logo=next.js)](https://nextjs.org/)
 
@@ -33,6 +33,7 @@ Next.js 16 ile "Glassmorphism / Bento Box" 2.0 estetik tasarım standartlarında
 | **Server Icon** | Sunucunuz için 64×64 ikon oluştur ve sunucu listesinde nasıl duracağını test et. |
 | **Give Command** | Eşya isimleriyle özel renkli ve büyü basılı `/give` komutları üret. |
 | **Seed Map** | Çok çekirdekli zero-copy C entegrasyonu sayesinde devasa dünya haritalarını ve yapıları tara. |
+| **Advancement Generator** | Kendi özel başarımlarınızı (advancement) oluşturun ve anında Datapack JSON olarak dışa aktarın. |
 
 ---
 

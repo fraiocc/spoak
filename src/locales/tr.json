@@ -19,7 +19,8 @@
     "sponsor": "Sponsor",
     "docs": "API Dokümantasyonu",
     "status": "Durum",
-    "marketplace": "Marketplace"
+    "marketplace": "Marketplace",
+    "advancement": "Gelişim Jeneratörü"
   },
   "hero": {
     "badge": "Minecraft Araç Paketi",
@@ -41,7 +42,8 @@
     "servericon": "64×64 sunucu ikonu oluşturucu",
     "givecmd": "Büyülü komut oluşturucu",
     "seedmap": "Biyom görselleştirme aracı",
-    "motd": "Sunucu MOTD oluşturucu"
+    "motd": "Sunucu MOTD oluşturucu",
+    "advancement": "Özel gelişim oluştur"
   },
   "features": {
     "title": "İhtiyacın olan her şey",
@@ -91,6 +93,10 @@
       "motd": {
         "title": "MOTD Oluşturucu",
         "description": "Renkler ve biçimlendirmeyle sunucu MOTD'si oluştur. Canlı önizleme dahil."
+      },
+      "advancement": {
+        "title": "Gelişim Jeneratörü",
+        "description": "Görsel bir arayüzle özel Minecraft gelişimleri oluştur ve datapack JSON dosyası üret."
       }
     }
   },
@@ -537,5 +543,35 @@
     "envTitle": "Ortam Değişkenleri",
     "envPort": "Sunucunun dinlediği port",
     "envDefault": "Varsayılan"
+  },
+  "advancement": {
+    "badge": "Gelişim",
+    "title": "Gelişim Jeneratörü",
+    "description": "Özel Minecraft gelişimleri oluştur ve datapack JSON dosyası üret.",
+    "idLabel": "Gelişim ID",
+    "idPlaceholder": "örn. paketim:ana_hedef",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "örn. Macera Zamanı",
+    "descLabel": "Açıklama",
+    "descPlaceholder": "örn. Dünyayı keşfet",
+    "iconLabel": "İkon (Eşya ID)",
+    "iconPlaceholder": "örn. diamond_sword",
+    "frameLabel": "Çerçeve Tipi",
+    "frameTask": "Görev (Task)",
+    "frameGoal": "Hedef (Goal)",
+    "frameChallenge": "Zorluk (Challenge)",
+    "bgLabel": "Arka Plan Dokusu",
+    "bgOptional": "(isteğe bağlı, sadece root için)",
+    "bgPlaceholder": "örn. minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "toastLabel": "Bildirim Göster",
+    "toastDesc": "Sağ üst köşede bildirim penceresi göster",
+    "announceLabel": "Sohbete Duyur",
+    "announceDesc": "Tamamlandığında sohbete mesaj gönder",
+    "hiddenLabel": "Gizli",
+    "hiddenDesc": "Tamamlanana kadar gizle",
+    "jsonLabel": "Datapack JSON",
+    "copyJson": "JSON Kopyala",
+    "jsonCopied": "JSON panoya kopyalandı",
+    "downloadZip": "Datapack Olarak İndir (.zip)"
   }
 }

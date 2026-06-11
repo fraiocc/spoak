@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { motion } from "framer-motion";
 import { cn, Button } from "@/components/ui/Button";
 
 const PRESET_COLORS = [
@@ -21,13 +22,13 @@ function hsvToHex(h: number, s: number, v: number): string {
   return `#${[r, g, b].map(x => x.toString(16).padStart(2, "0")).join("")}`;
 }
 
-function hexToHsv(hex: string): [number, number, number] {
+function hexToHsv(hex: string, fallbackHue: number = 0): [number, number, number] {
   const clean = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "#888888";
   const r = parseInt(clean.slice(1, 3), 16) / 255;
   const g = parseInt(clean.slice(3, 5), 16) / 255;
   const b = parseInt(clean.slice(5, 7), 16) / 255;
   const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
-  let h = 0;
+  let h = fallbackHue;
   if (d !== 0) {
     if (max === r) h = ((g - b) / d) % 6;
     else if (max === g) h = (b - r) / d + 2;
@@ -58,9 +59,24 @@ function ColorPicker({ value, onChange, label, onRemove }: ColorPickerProps) {
   const [rect, setRect] = useState<{ top: number; left: number } | null>(null);
 
   useEffect(() => {
-    setHsv(hexToHsv(value));
+    setHsv(prev => hexToHsv(value, prev[0]));
     setHexInput(value);
   }, [value]);
+
+  const pickColor = async () => {
+    if (typeof window !== "undefined" && "EyeDropper" in window) {
+      try {
+        const eyeDropper = new (window as any).EyeDropper();
+        const result = await eyeDropper.open();
+        const val = result.sRGBHex;
+        setHexInput(val);
+        setHsv(prev => hexToHsv(val, prev[0]));
+        onChange(val);
+      } catch (e) {
+        // User canceled or error occurred
+      }
+    }
+  };
 
   const openPicker = () => {
     if (triggerRef.current) {
@@ -117,79 +133,106 @@ function ColorPicker({ value, onChange, label, onRemove }: ColorPickerProps) {
   const hueColor = hsvToHex(hsv[0], 1, 1);
 
   const popover = open && rect && (
-    <div
+    <motion.div
+      initial={{ opacity: 0, y: -10, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 300, damping: 25 }}
       ref={popoverRef}
       style={{ position: "fixed", top: rect.top, left: rect.left, zIndex: 9999 }}
-      className="w-64 rounded-[2rem] border border-glass-border glass-panel-heavy shadow-[0_0_40px_rgba(0,0,0,0.5)] overflow-hidden"
+      className="w-[20rem] rounded-[2.5rem] border border-glass-border glass-panel-heavy shadow-[0_15px_50px_rgba(0,0,0,0.6)] overflow-hidden backdrop-blur-2xl"
     >
-      <div
-        ref={svRef}
-        className="relative h-40 cursor-crosshair select-none"
-        style={{ background: `linear-gradient(to right, #fff, ${hueColor})` }}
-        onMouseDown={(e) => { draggingSv.current = true; updateFromSv(e, svRef.current!); }}
-      >
-        <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent, #000)" }} />
+      <div className="p-3 pb-0">
         <div
-          className="absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_10px_rgba(0,0,0,0.5)] pointer-events-none"
-          style={{ left: `${hsv[1] * 100}%`, top: `${(1 - hsv[2]) * 100}%`, backgroundColor: value }}
-        />
+          ref={svRef}
+          className="relative h-44 cursor-crosshair select-none rounded-[1.5rem] overflow-hidden shadow-inner border border-white/10"
+          style={{ background: `linear-gradient(to right, #fff, ${hueColor})` }}
+          onMouseDown={(e) => { draggingSv.current = true; updateFromSv(e, svRef.current!); }}
+        >
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to bottom, transparent, #000)" }} />
+          <div
+            className="absolute h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white shadow-[0_0_15px_rgba(0,0,0,0.5)] pointer-events-none"
+            style={{ left: `${hsv[1] * 100}%`, top: `${(1 - hsv[2]) * 100}%`, backgroundColor: value }}
+          />
+        </div>
       </div>
-      <div className="px-4 py-4 space-y-4">
+      <div className="px-5 py-5 space-y-5">
         <div
           ref={hueRef}
-          className="relative h-4 rounded-full cursor-pointer select-none shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]"
+          className="relative h-5 rounded-full cursor-pointer select-none shadow-[inset_0_2px_4px_rgba(0,0,0,0.4)] border border-white/10"
           style={{ background: "linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)" }}
           onMouseDown={(e) => { draggingHue.current = true; updateFromHue(e, hueRef.current!); }}
         >
           <div
-            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-5 w-5 rounded-full border-2 border-white shadow-md pointer-events-none"
+            className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-6 w-6 rounded-full border-4 border-white shadow-md pointer-events-none"
             style={{ left: `${(hsv[0] / 360) * 100}%`, backgroundColor: hueColor }}
           />
         </div>
+        
+        <div className="h-px w-full bg-white/5" />
+
         <div className="flex items-center gap-3">
-          <div className="relative h-8 w-8 rounded-full border border-glass-border shrink-0 overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]" title="Sistem renk seçicisi">
+          <div className="relative h-10 w-10 rounded-full border-2 border-glass-border shrink-0 overflow-hidden cursor-pointer hover:scale-105 transition-transform shadow-[0_0_15px_rgba(0,0,0,0.2)]" title="Sistem renk seçicisi">
             <input
               type="color"
               value={/^#[0-9a-fA-F]{6}$/.test(hexInput) ? hexInput : "#ffffff"}
               onChange={(e) => {
                 const val = e.target.value;
                 setHexInput(val);
-                setHsv(hexToHsv(val));
+                setHsv(prev => hexToHsv(val, prev[0]));
                 onChange(val);
               }}
               className="absolute inset-[-10px] h-12 w-12 cursor-pointer opacity-0"
             />
             <div className="absolute inset-0 pointer-events-none" style={{ backgroundColor: value }} />
           </div>
-          <input
-            value={hexInput}
-            onChange={(e) => {
-              setHexInput(e.target.value);
-              if (/^#[0-9a-fA-F]{6}$/.test(e.target.value)) {
-                setHsv(hexToHsv(e.target.value));
-                onChange(e.target.value);
-              }
-            }}
-            className="flex-1 rounded-[1rem] border border-glass-border bg-white/5 px-3 py-2 text-xs font-mono text-zinc-200 focus:border-primary/50 focus:bg-white/10 focus:outline-none transition-all shadow-inner"
-            maxLength={7}
-            spellCheck={false}
-          />
+          
+          <div className="relative flex-1">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500 font-mono text-sm pointer-events-none">#</span>
+            <input
+              value={hexInput.replace('#', '')}
+              onChange={(e) => {
+                const val = "#" + e.target.value;
+                setHexInput(val);
+                if (/^#[0-9a-fA-F]{6}$/.test(val)) {
+                  setHsv(prev => hexToHsv(val, prev[0]));
+                  onChange(val);
+                }
+              }}
+              className="w-full rounded-[1.25rem] border border-glass-border bg-white/[0.03] pl-8 pr-4 py-2.5 text-sm font-mono text-white focus:border-primary/50 focus:bg-white/[0.06] focus:outline-none transition-all shadow-inner"
+              maxLength={6}
+              spellCheck={false}
+            />
+          </div>
+
+          {typeof window !== "undefined" && "EyeDropper" in window && (
+            <button
+              onClick={pickColor}
+              className="h-10 w-10 shrink-0 rounded-full border border-glass-border glass-button flex items-center justify-center text-zinc-400 hover:text-white hover:border-primary/50 transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
+              title="Ekranda renk seç (EyeDropper)"
+            >
+              <svg className="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="m2 22 1-1h3l9-9"/>
+                <path d="M3 21v-3l9-9"/>
+                <path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3l.4.4Z"/>
+              </svg>
+            </button>
+          )}
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2.5 justify-center pt-1">
           {PRESET_COLORS.map((c) => (
             <button
               key={c}
-              onClick={() => { onChange(c); setHsv(hexToHsv(c)); setHexInput(c); }}
+              onClick={() => { onChange(c); setHsv(prev => hexToHsv(c, prev[0])); setHexInput(c); }}
               className={cn(
                 "h-6 w-6 rounded-full border transition-all hover:scale-110 shadow-inner",
-                value === c ? "border-white/60 scale-110" : "border-glass-border"
+                value === c ? "border-white/80 scale-110 ring-2 ring-primary/30" : "border-white/10"
               )}
               style={{ backgroundColor: c }}
             />
           ))}
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 
   return (

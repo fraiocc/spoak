@@ -49,6 +49,11 @@ export function RamSlider({
     updateValue(e.clientX);
   };
 
+  const handleTouchStart = (e: React.TouchEvent) => {
+    setIsDragging(true);
+    updateValue(e.touches[0].clientX);
+  };
+
   useEffect(() => {
     if (!isDragging) return;
 
@@ -56,16 +61,24 @@ export function RamSlider({
       updateValue(e.clientX);
     };
 
+    const handleTouchMove = (e: TouchEvent) => {
+      updateValue(e.touches[0].clientX);
+    };
+
     const handleMouseUp = () => {
       setIsDragging(false);
     };
 
     document.addEventListener("mousemove", handleMouseMove);
+    document.addEventListener("touchmove", handleTouchMove, { passive: false });
     document.addEventListener("mouseup", handleMouseUp);
+    document.addEventListener("touchend", handleMouseUp);
 
     return () => {
       document.removeEventListener("mousemove", handleMouseMove);
+      document.removeEventListener("touchmove", handleTouchMove);
       document.removeEventListener("mouseup", handleMouseUp);
+      document.removeEventListener("touchend", handleMouseUp);
     };
   }, [isDragging]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -83,15 +96,16 @@ export function RamSlider({
       <div
         ref={sliderRef}
         onMouseDown={handleMouseDown}
+        onTouchStart={handleTouchStart}
         className="relative h-2 rounded-full bg-white/5 border border-white/10 cursor-pointer group"
       >
         <div
-          className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-primary/80 to-primary/80 transition-all duration-150"
+          className={`absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-primary/80 to-primary/80 ${isDragging ? "" : "transition-all duration-150"}`}
           style={{ width: `${percentage}%` }}
         />
 
         <div
-          className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 transition-all duration-150"
+          className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 ${isDragging ? "" : "transition-all duration-150"}`}
           style={{ left: `${percentage}%` }}
         >
           <div

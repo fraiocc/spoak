@@ -6,6 +6,7 @@ import LanguageDetector from "i18next-browser-languagedetector";
 
 import en from "@/locales/en.json";
 import tr from "@/locales/tr.json";
+import ru from "@/locales/ru.json";
 
 if (!i18n.isInitialized) {
   i18n
@@ -15,9 +16,10 @@ if (!i18n.isInitialized) {
       resources: {
         en: { translation: en },
         tr: { translation: tr },
+        ru: { translation: ru },
       },
       fallbackLng: "en",
-      supportedLngs: ["en", "tr"],
+      supportedLngs: ["en", "tr", "ru"],
       interpolation: { escapeValue: false },
       detection: {
         order: ["localStorage", "navigator"],

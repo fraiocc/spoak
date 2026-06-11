@@ -19,7 +19,8 @@
     "sponsor": "Sponsor",
     "docs": "API Docs",
     "status": "Status",
-    "marketplace": "Marketplace"
+    "marketplace": "Marketplace",
+    "advancement": "Advancement Generator"
   },
   "hero": {
     "badge": "Minecraft Utility Suite",
@@ -41,7 +42,8 @@
     "servericon": "64×64 server icon generator",
     "givecmd": "Command builder with enchantments",
     "seedmap": "Biome visualization tool",
-    "motd": "Server MOTD creator"
+    "motd": "Server MOTD creator",
+    "advancement": "Create custom advancements"
   },
   "features": {
     "title": "Everything you need",
@@ -91,6 +93,10 @@
       "motd": {
         "title": "MOTD Generator",
         "description": "Create server MOTD with colors and formatting. Live preview included."
+      },
+      "advancement": {
+        "title": "Advancement Generator",
+        "description": "Create custom Minecraft advancements with a visual builder and generate datapack JSON."
       }
     }
   },
@@ -537,5 +543,35 @@
     "envTitle": "Environment Variables",
     "envPort": "Port the server listens on",
     "envDefault": "Default"
+  },
+  "advancement": {
+    "badge": "Advancement",
+    "title": "Advancement Generator",
+    "description": "Create custom Minecraft advancements and generate datapack JSON.",
+    "idLabel": "Advancement ID",
+    "idPlaceholder": "e.g. my_pack:root",
+    "titleLabel": "Title",
+    "titlePlaceholder": "e.g. Adventure Time",
+    "descLabel": "Description",
+    "descPlaceholder": "e.g. Explore the world",
+    "iconLabel": "Icon (Item ID)",
+    "iconPlaceholder": "e.g. diamond_sword",
+    "frameLabel": "Frame Type",
+    "frameTask": "Task",
+    "frameGoal": "Goal",
+    "frameChallenge": "Challenge",
+    "bgLabel": "Background Texture",
+    "bgOptional": "(optional, root only)",
+    "bgPlaceholder": "e.g. minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "toastLabel": "Show Toast",
+    "toastDesc": "Show popup in top right corner",
+    "announceLabel": "Announce to Chat",
+    "announceDesc": "Show message in chat when completed",
+    "hiddenLabel": "Hidden",
+    "hiddenDesc": "Hide until completed",
+    "jsonLabel": "Datapack JSON",
+    "copyJson": "Copy JSON",
+    "jsonCopied": "JSON copied to clipboard",
+    "downloadZip": "Download as Datapack (.zip)"
   }
 }

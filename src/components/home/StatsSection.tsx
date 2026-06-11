@@ -19,8 +19,8 @@ export default function StatsSection() {
   return (
     <section className="py-12">
       <div className="mx-auto max-w-5xl px-6">
-        <div className="overflow-hidden rounded-[2.5rem] glass-panel shadow-lg shadow-primary/5">
-          <div className="grid grid-cols-1 divide-y divide-white/5 sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
+        <div className="overflow-hidden rounded-[2.5rem] glass-panel border border-glass-border shadow-[0_8px_32px_rgba(111,81,218,0.05)]">
+          <div className="grid grid-cols-1 divide-y divide-glass-border sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
             {STATS_KEYS.map((stat, i) => {
               const value = "value" in stat ? stat.value : (mounted ? t(stat.valueKey) : "");
               const label = mounted ? t(stat.labelKey) : "";
@@ -31,9 +31,9 @@ export default function StatsSection() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ delay: i * 0.1, duration: 0.6, type: "spring", stiffness: 50 }}
-                  className="group flex flex-col items-center justify-center p-10 text-center transition-colors duration-300 hover:bg-white/[0.03]"
+                  className="group relative flex flex-col items-center justify-center p-10 text-center transition-all duration-300 hover:bg-white/[0.03]"
                 >
-                  <div className="text-4xl font-extrabold tracking-tight text-white transition-transform duration-300 group-hover:-translate-y-1">
+                  <div className="text-4xl font-extrabold tracking-tight text-white transition-all duration-300 group-hover:-translate-y-1 group-hover:text-primary-light group-hover:drop-shadow-[0_0_20px_rgba(111,81,218,0.5)]">
                     {value}
                   </div>
                   <div className="mt-3 text-xs font-semibold tracking-widest uppercase text-zinc-500 transition-colors group-hover:text-zinc-400">
