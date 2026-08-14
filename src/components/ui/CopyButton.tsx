@@ -34,17 +34,18 @@ export function CopyButton({ textToCopy, onCopyAction, successMessage, className
 
   return (
     <button
+      type="button"
       onClick={handleCopy}
-      className={cn("relative overflow-hidden transition-all duration-300", className)}
+      className={cn("relative inline-flex items-center justify-center overflow-hidden transition-all duration-200", className)}
       {...props}
     >
-      <div className={cn("flex flex-1 items-center justify-center gap-1.5 transition-all duration-300", copied ? "opacity-0 scale-75 blur-sm" : "opacity-100 scale-100 blur-0")}>
+      <div className={cn("flex flex-1 items-center justify-center gap-1.5 transition-all duration-200", copied ? "opacity-0 scale-75 blur-sm" : "opacity-100 scale-100 blur-0")}>
         <IconCopy className="h-3.5 w-3.5" />
         {children}
       </div>
       
-      <div className={cn("absolute inset-0 flex items-center justify-center text-primary transition-all duration-300", copied ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-125 blur-sm")}>
-        <IconCheck className="h-4 w-4" />
+      <div className={cn("absolute inset-0 flex items-center justify-center text-emerald-400 transition-all duration-200", copied ? "opacity-100 scale-100 blur-0" : "opacity-0 scale-125 blur-sm")}>
+        <IconCheck className="h-3.5 w-3.5" />
       </div>
     </button>
   );

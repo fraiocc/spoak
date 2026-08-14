@@ -7,7 +7,7 @@
 - All user-facing strings must use `useTranslation()` from `react-i18next`. Never hardcode UI text.
 - When adding a new string, add it to **both** `src/locales/en.json` and `src/locales/tr.json`. Missing keys fall back to `en` silently — missing `tr` keys will not error but will break the Turkish UI.
 - `NEXT_PUBLIC_REOWN_PROJECT_ID` must be set or the app throws at startup (wagmi.ts throws on missing value).
-- The CSP in `next.config.ts` is strict. External image sources are limited to `crafatar.com` and `mc-heads.net`. External API connections are limited to `sentry.io`, `api.modrinth.com`, and `relay.walletconnect.com`. Adding new external resources requires updating the CSP header in `next.config.ts`.
+- The CSP in `next.config.ts` is strict. External image sources are limited to `crafatar.com` and `mc-heads.net`. External API connections are limited to `api.modrinth.com` and `api.github.com`. Adding new external resources requires updating the CSP header in `next.config.ts`.
 - `console.log` is stripped in production builds (only `error` and `warn` survive). Do not rely on `console.log` for production debugging.
 
 ## Before writing any new code
@@ -51,18 +51,15 @@ TypeScript is strict — fix all type errors before finishing.
 - `src/lib/tools.tsx` — tool registry (TOOLS array + QUICK_LINK_KEYS)
 - `src/locales/en.json` / `tr.json` — all UI strings
 - `src/lib/api.ts` — all backend API calls
-- `next.config.ts` — CSP headers, Sentry config, console stripping
+- `next.config.ts` — CSP headers, console stripping
 
 ## Change safety rules
 
 - Do not modify the CSP policy without verifying all existing external resources still work.
 - Do not change the `spoak_lang` localStorage key — it is the persisted language preference.
 - The `QUICK_LINK_KEYS` tuple in `tools.tsx` is used for the hero section quick links. Removing a key from `TOOLS` without removing it from `QUICK_LINK_KEYS` will cause a runtime lookup failure.
-- Sentry sourcemaps are disabled (`sourcemaps: { disable: true }`). Do not enable without confirming with the team.
 
 ## Known gotchas
 
 - `i18n.ts` guards initialization with `if (!i18n.isInitialized)` — do not call `i18n.init()` elsewhere or it will conflict.
-- `wagmi.ts` throws at module load time if `NEXT_PUBLIC_REOWN_PROJECT_ID` is empty. This will break the entire app, not just the sponsors/crypto page.
 - Tool pages that use canvas (seedmap) must handle `ResizeObserver` for canvas sizing — do not set canvas dimensions via CSS alone or the bitmap will be distorted.
-- The `Web3Provider` wraps only the sponsors page, not the root layout. Do not move it to the root layout — it would load WalletConnect on every page.

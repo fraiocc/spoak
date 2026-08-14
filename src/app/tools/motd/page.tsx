@@ -16,7 +16,7 @@ const EXAMPLES_LEGACY = [
   },
   {
     line1: "§b§m                §r §c§lSURVIVAL§r §b§m                ",
-    line2: "§7Online §a24/7 §8| §7Version §e1.21",
+    line2: "§7Online §a24/7 §8| §7Version §e26.2",
   },
   {
     line1: "§d§l✦ §5§lPURPLE §d§lNETWORK §d§l✦",
@@ -31,7 +31,7 @@ const EXAMPLES_MINI = [
   },
   {
     line1: "<aqua><strikethrough>                </strikethrough></aqua> <red><bold>SURVIVAL</bold></red> <aqua><strikethrough>                </strikethrough></aqua>",
-    line2: "<gray>Online <green>24/7</green> <dark_gray>|</dark_gray> Version <yellow>1.21</yellow></gray>",
+    line2: "<gray>Online <green>24/7</green> <dark_gray>|</dark_gray> Version <yellow>26.2</yellow></gray>",
   },
   {
     line1: "<light_purple><bold>✦</bold></light_purple> <gradient:#a855f7:#ec4899>PURPLE NETWORK</gradient> <light_purple><bold>✦</bold></light_purple>",
@@ -58,23 +58,23 @@ const NAMED_COLORS_LEGACY = [
   { name: "§f", label: "White", hex: "#FFFFFF" },
 ] as const;
 
-const NAMED_COLORS_MINI = [
-  { name: "black", hex: "#000000" },
-  { name: "dark_blue", hex: "#0000AA" },
-  { name: "dark_green", hex: "#00AA00" },
-  { name: "dark_aqua", hex: "#00AAAA" },
-  { name: "dark_red", hex: "#AA0000" },
-  { name: "dark_purple", hex: "#AA00AA" },
-  { name: "gold", hex: "#FFAA00" },
-  { name: "gray", hex: "#AAAAAA" },
-  { name: "dark_gray", hex: "#555555" },
-  { name: "blue", hex: "#5555FF" },
-  { name: "green", hex: "#55FF55" },
-  { name: "aqua", hex: "#55FFFF" },
-  { name: "red", hex: "#FF5555" },
-  { name: "light_purple", hex: "#FF55FF" },
-  { name: "yellow", hex: "#FFFF55" },
-  { name: "white", hex: "#FFFFFF" },
+const MODERN_COLORS_MINI = [
+  { name: "Crimson",    hex: "#ff4d6d" },
+  { name: "Coral",      hex: "#ff758f" },
+  { name: "Orange",     hex: "#ff9f1c" },
+  { name: "Amber",      hex: "#ffbf69" },
+  { name: "Gold",       hex: "#ffd166" },
+  { name: "Emerald",    hex: "#06d6a0" },
+  { name: "Mint",       hex: "#2ec4b6" },
+  { name: "Cyan",       hex: "#00b4d8" },
+  { name: "Sky",        hex: "#48cae4" },
+  { name: "Indigo",     hex: "#6366f1" },
+  { name: "Violet",     hex: "#8b5cf6" },
+  { name: "Purple",     hex: "#a855f7" },
+  { name: "Fuchsia",    hex: "#d946ef" },
+  { name: "Rose",       hex: "#f43f5e" },
+  { name: "Pure White", hex: "#ffffff" },
+  { name: "Zinc",       hex: "#a1a1aa" },
 ] as const;
 
 const FORMAT_CODES_LEGACY = [
@@ -316,99 +316,107 @@ export default function MOTDPage() {
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
             {t("motd.badge")}
           </span>
-          <h1 className="text-2xl font-bold text-white">{t("motd.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-500">{t("motd.description")}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("motd.title")}</h1>
+          <p className="mt-1 text-sm text-zinc-300">{t("motd.description")}</p>
         </div>
 
         <div className="mb-5 flex gap-2">
           <button
+            type="button"
             onClick={() => switchFormat("legacy")}
-            className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
+            className={`flex-1 rounded-2xl p-3.5 text-xs font-medium transition-all text-left ${
               formatType === "legacy"
-                ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-                : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300"
             }`}
           >
             <div className="font-semibold mb-0.5">Legacy (§)</div>
-            <div className="text-[10px] text-zinc-600">Vanilla Minecraft</div>
+            <div className={`text-[10px] ${formatType === "legacy" ? "text-indigo-100" : "text-zinc-400"}`}>Vanilla Minecraft</div>
           </button>
           <button
+            type="button"
             onClick={() => switchFormat("minimessage")}
-            className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
+            className={`flex-1 rounded-2xl p-3.5 text-xs font-medium transition-all text-left ${
               formatType === "minimessage"
-                ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-                : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300"
             }`}
           >
             <div className="font-semibold mb-0.5">MiniMessage</div>
-            <div className="text-[10px] text-zinc-600">Paper/Velocity</div>
+            <div className={`text-[10px] ${formatType === "minimessage" ? "text-indigo-100" : "text-zinc-400"}`}>Paper / Velocity</div>
           </button>
         </div>
 
-        <SectionCard className="mb-5" bodyClassName="p-0">
-          <div className="px-4 pt-4 pb-3 border-b border-white/[0.07]">
-            <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("motd.format")}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {formatType === "legacy" ? (
-                FORMAT_CODES_LEGACY.map(({ code, label, title, cls }) => (
-                  <button
-                    key={code}
-                    onClick={() => applyLegacyCode(line1Ref, line1, setLine1, code)}
-                    title={title}
-                    className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
-                  >
-                    {label}
-                  </button>
-                ))
-              ) : (
-                FORMAT_CODES_MINI.map(({ open, close, label, title, cls }) => (
-                  <button
-                    key={open}
-                    onClick={() => applyMiniFormat(line1Ref, line1, setLine1, open, close)}
-                    title={title}
-                    className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
-                  >
-                    {label}
-                  </button>
-                ))
-              )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="rounded-[2.5rem] bg-[#111115] p-6 sm:p-7 flex flex-col gap-5 shadow-xl">
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("motd.format")}</p>
+              <div className="flex flex-wrap gap-2">
+                {formatType === "legacy" ? (
+                  FORMAT_CODES_LEGACY.map(({ code, label, title, cls }) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => applyLegacyCode(line1Ref, line1, setLine1, code)}
+                      title={title}
+                      className={`rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] px-4 py-2 text-xs font-semibold text-zinc-100 transition-all active:scale-95 ${cls}`}
+                    >
+                      {label}
+                    </button>
+                  ))
+                ) : (
+                  FORMAT_CODES_MINI.map(({ open, close, label, title, cls }) => (
+                    <button
+                      key={open}
+                      type="button"
+                      onClick={() => applyMiniFormat(line1Ref, line1, setLine1, open, close)}
+                      title={title}
+                      className={`rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] px-4 py-2 text-xs font-semibold text-zinc-100 transition-all active:scale-95 ${cls}`}
+                    >
+                      {label}
+                    </button>
+                  ))
+                )}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("motd.colors")}</p>
+              <div className="flex flex-wrap gap-2.5">
+                {formatType === "legacy" ? (
+                  NAMED_COLORS_LEGACY.map(({ name, label, hex }) => (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => applyLegacyCode(line1Ref, line1, setLine1, name)}
+                      title={label}
+                      className="h-8 w-8 rounded-2xl hover:scale-110 active:scale-95 transition-transform shadow-md"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))
+                ) : (
+                  MODERN_COLORS_MINI.map(({ name, hex }) => (
+                    <button
+                      key={name}
+                      type="button"
+                      onClick={() => applyMiniColor(line1Ref, line1, setLine1, hex)}
+                      title={`${name} (${hex})`}
+                      className="h-8 w-8 rounded-2xl hover:scale-110 active:scale-95 transition-transform shadow-md"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))
+                )}
+              </div>
             </div>
           </div>
 
-          <div className="px-4 pt-3 pb-3 border-b border-white/[0.07]">
-            <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("motd.colors")}</p>
-            <div className="flex flex-wrap gap-2">
-              {formatType === "legacy" ? (
-                NAMED_COLORS_LEGACY.map(({ name, label, hex }) => (
-                  <button
-                    key={name}
-                    onClick={() => applyLegacyCode(line1Ref, line1, setLine1, name)}
-                    title={label}
-                    className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
-                    style={{ backgroundColor: hex }}
-                  />
-                ))
-              ) : (
-                NAMED_COLORS_MINI.map(({ name, hex }) => (
-                  <button
-                    key={name}
-                    onClick={() => applyMiniColor(line1Ref, line1, setLine1, name)}
-                    title={name}
-                    className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
-                    style={{ backgroundColor: hex }}
-                  />
-                ))
-              )}
-            </div>
-          </div>
-
-          {formatType === "minimessage" && (
-            <div className="px-4 pt-3 pb-4">
-              <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("motd.gradient")}</p>
+          <div className="rounded-[2.5rem] bg-[#111115] p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("motd.gradient") || "Gradyan"}</p>
               <GradientPicker
                 colors={gradientColors}
                 onChange={setGradientColors}
@@ -416,114 +424,112 @@ export default function MOTDPage() {
                 applyLabel={t("motd.applyGradient")}
               />
             </div>
-          )}
-        </SectionCard>
 
-        <div className="mb-4 flex flex-wrap gap-1.5">
-          {(formatType === "legacy" ? EXAMPLES_LEGACY : EXAMPLES_MINI).map((_, i) => (
-            <button
-              key={i}
-              onClick={() => loadExample(i)}
-              className="rounded-full border border-glass-border glass-button px-4 py-1.5 text-xs text-zinc-400 hover:border-primary/30 hover:text-white transition-colors"
-            >
-              {t("motd.examples")} {i + 1}
-            </button>
-          ))}
+            <div className="mt-4 pt-4 border-t border-white/[0.04] flex items-center gap-2 overflow-x-auto">
+              <span className="text-xs text-zinc-300 font-semibold shrink-0">{t("motd.examples")}:</span>
+              {(formatType === "legacy" ? EXAMPLES_LEGACY : EXAMPLES_MINI).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => loadExample(i)}
+                  className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors shrink-0 font-medium"
+                >
+                  #{i + 1}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <div className="mb-4">
-          <label className="text-xs font-medium text-zinc-400 mb-2 block">{t("motd.line1Label")}</label>
-          <input
-            ref={line1Ref}
-            type="text"
-            value={line1}
-            onChange={(e) => setLine1(e.target.value)}
-            placeholder={t("motd.line1Placeholder")}
-            className="w-full rounded-full border border-glass-border glass-panel px-6 py-4 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
-          />
+        <div className="mb-5 rounded-[2.5rem] bg-[#111115] p-6 sm:p-8 shadow-xl space-y-4">
+          <div>
+            <label className="text-xs font-semibold text-zinc-300 mb-2 block">{t("motd.line1Label")}</label>
+            <input
+              ref={line1Ref}
+              type="text"
+              value={line1}
+              onChange={(e) => setLine1(e.target.value)}
+              placeholder={t("motd.line1Placeholder")}
+              className="w-full rounded-2xl bg-[#09090c] px-4 py-3 text-sm text-zinc-100 font-mono placeholder-zinc-500 outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-zinc-300 mb-2 block">{t("motd.line2Label")}</label>
+            <input
+              ref={line2Ref}
+              type="text"
+              value={line2}
+              onChange={(e) => setLine2(e.target.value)}
+              placeholder={t("motd.line2Placeholder")}
+              className="w-full rounded-2xl bg-[#09090c] px-4 py-3 text-sm text-zinc-100 font-mono placeholder-zinc-500 outline-none focus:ring-2 focus:ring-indigo-500/40 transition-all"
+            />
+          </div>
         </div>
 
-        <div className="mb-4">
-          <label className="text-xs font-medium text-zinc-400 mb-2 block">{t("motd.line2Label")}</label>
-          <input
-            ref={line2Ref}
-            type="text"
-            value={line2}
-            onChange={(e) => setLine2(e.target.value)}
-            placeholder={t("motd.line2Placeholder")}
-            className="w-full rounded-full border border-glass-border glass-panel px-6 py-4 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)]"
-          />
-        </div>
-
-        <SectionCard
-          className="mb-3"
-          header={<span className="text-xs font-medium text-zinc-400">{t("motd.preview")}</span>}
-          bodyClassName="px-6 py-5 glass-panel-heavy min-h-[80px]"
-        >
-          <p className="text-xs text-zinc-600 mb-3">{t("motd.previewDesc")}</p>
-          <div className="space-y-0.5">
-            <p className="text-base leading-tight break-all" style={{ fontFamily: 'MinecraftAlt, Minecraft, monospace', letterSpacing: '-0.5px' }}>
+        <div className="mb-5 rounded-[2.5rem] bg-[#111115] p-6 sm:p-8 shadow-xl">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-xs font-semibold text-zinc-300">{t("motd.preview")}</span>
+            <span className="text-xs text-zinc-400 font-mono">{t("motd.previewDesc")}</span>
+          </div>
+          <div className="rounded-2xl bg-[#09090c] p-6 min-h-[90px] flex flex-col justify-center space-y-1">
+            <p className="text-base sm:text-lg leading-tight break-all font-mono">
               {line1Spans.length > 0
                 ? line1Spans.map((span, i) => <MOTDPreviewSpan key={i} span={span} />)
-                : <span className="text-zinc-700">Line 1...</span>
+                : <span className="text-zinc-600">Line 1...</span>
               }
             </p>
-            <p className="text-base leading-tight break-all" style={{ fontFamily: 'MinecraftAlt, Minecraft, monospace', letterSpacing: '-0.5px' }}>
+            <p className="text-base sm:text-lg leading-tight break-all font-mono">
               {line2Spans.length > 0
                 ? line2Spans.map((span, i) => <MOTDPreviewSpan key={i} span={span} />)
-                : <span className="text-zinc-700">Line 2...</span>
+                : <span className="text-zinc-600">Line 2...</span>
               }
             </p>
           </div>
-        </SectionCard>
+        </div>
 
-        <SectionCard
-          className="mb-5"
-          header={
-            <>
-              <span className="text-xs font-medium text-zinc-400">{t("motd.output")}</span>
-              <CopyButton textToCopy={currentOutput} successMessage={t("common.copied")} className="text-xs text-zinc-500 hover:text-white transition-colors">
-                {t("common.copy")}
-              </CopyButton>
-            </>
-          }
-          bodyClassName="p-0"
-        >
-          <div className="px-4 pt-3 pb-3 border-b border-white/[0.07]">
-            <div className="flex gap-2">
-              <button
-                onClick={() => setOutputFormat("vanilla")}
-                className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
-                  outputFormat === "vanilla"
-                    ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-                    : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
-                }`}
-              >
-                <div className="font-semibold mb-0.5">Vanilla</div>
-                <div className="text-[10px] text-zinc-600">server.properties</div>
-              </button>
-              <button
-                onClick={() => setOutputFormat("minimotd")}
-                className={`flex-1 rounded-[1.5rem] px-3 py-3 text-xs font-medium transition-all duration-300 ${
-                  outputFormat === "minimotd"
-                    ? "bg-primary/80 text-white border border-primary shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]"
-                    : "glass-button text-zinc-500 border border-glass-border hover:border-primary/30 hover:text-white"
-                }`}
-              >
-                <div className="font-semibold mb-0.5">MiniMOTD</div>
-                <div className="text-[10px] text-zinc-600">main.conf</div>
-              </button>
-            </div>
+        <div className="mb-5 rounded-[2.5rem] bg-[#111115] p-6 sm:p-8 shadow-xl space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-zinc-300">{t("motd.output")}</span>
+            <CopyButton textToCopy={currentOutput} successMessage={t("common.copied")} className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors">
+              {t("common.copy")}
+            </CopyButton>
           </div>
-          <div className="px-5 py-3.5">
-            <p className="text-xs text-zinc-600 mb-3">
-              {outputFormat === "vanilla" ? t("motd.vanillaDesc") : t("motd.minimotdDesc")}
-            </p>
-            <div className="rounded-2xl glass-panel-heavy border border-glass-border px-5 py-4 overflow-x-auto shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]">
-              <code className="text-xs text-zinc-300 font-mono break-all whitespace-pre-wrap">{currentOutput}</code>
-            </div>
+
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setOutputFormat("vanilla")}
+              className={`flex-1 rounded-2xl p-3 text-xs font-medium transition-all text-left ${
+                outputFormat === "vanilla"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300"
+              }`}
+            >
+              <div className="font-semibold mb-0.5">Vanilla</div>
+              <div className={`text-[10px] ${outputFormat === "vanilla" ? "text-indigo-100" : "text-zinc-400"}`}>server.properties</div>
+            </button>
+            <button
+              type="button"
+              onClick={() => setOutputFormat("minimotd")}
+              className={`flex-1 rounded-2xl p-3 text-xs font-medium transition-all text-left ${
+                outputFormat === "minimotd"
+                  ? "bg-indigo-600 text-white shadow-sm"
+                  : "bg-white/[0.04] hover:bg-white/[0.08] text-zinc-300"
+              }`}
+            >
+              <div className="font-semibold mb-0.5">MiniMOTD</div>
+              <div className={`text-[10px] ${outputFormat === "minimotd" ? "text-indigo-100" : "text-zinc-400"}`}>main.conf</div>
+            </button>
           </div>
-        </SectionCard>
+
+          <p className="text-xs text-zinc-400">
+            {outputFormat === "vanilla" ? t("motd.vanillaDesc") : t("motd.minimotdDesc")}
+          </p>
+          <div className="rounded-2xl bg-[#09090c] p-4 overflow-x-auto">
+            <code className="text-xs text-indigo-300 font-mono break-all whitespace-pre-wrap">{currentOutput}</code>
+          </div>
+        </div>
 
       </motion.div>
     </div>

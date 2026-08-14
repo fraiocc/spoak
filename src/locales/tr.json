@@ -8,19 +8,16 @@
     "mcping": "Sunucu Durumu",
     "minimessage": "MiniMessage",
     "smalltext": "Küçük Yazı",
-    "seedmap": "Seed Haritası",
     "settings": "Ayarlar",
     "nethercoords": "Nether Koordinatları",
     "playerprofile": "Oyuncu Profili",
     "servericon": "Sunucu İkonu",
     "givecmd": "Give Komutu",
     "motd": "MOTD Oluşturucu",
+    "advancement": "Advancement Oluşturucu",
     "about": "Hakkında",
-    "sponsor": "Sponsor",
     "docs": "API Dokümantasyonu",
-    "status": "Durum",
-    "marketplace": "Marketplace",
-    "advancement": "Gelişim Jeneratörü"
+    "status": "Durum"
   },
   "hero": {
     "badge": "Minecraft Araç Paketi",
@@ -41,9 +38,7 @@
     "playerprofile": "Oyuncu UUID & skin arama",
     "servericon": "64×64 sunucu ikonu oluşturucu",
     "givecmd": "Büyülü komut oluşturucu",
-    "seedmap": "Biyom görselleştirme aracı",
-    "motd": "Sunucu MOTD oluşturucu",
-    "advancement": "Özel gelişim oluştur"
+    "motd": "Sunucu MOTD oluşturucu"
   },
   "features": {
     "title": "İhtiyacın olan her şey",
@@ -86,17 +81,9 @@
         "title": "Give Komutu",
         "description": "Herhangi bir Minecraft sürümü için büyülü /give komutu oluştur."
       },
-      "seedmap": {
-        "title": "Seed Haritası",
-        "description": "Herhangi bir Minecraft seed'i için biyom dağılımını görselleştir."
-      },
       "motd": {
         "title": "MOTD Oluşturucu",
         "description": "Renkler ve biçimlendirmeyle sunucu MOTD'si oluştur. Canlı önizleme dahil."
-      },
-      "advancement": {
-        "title": "Gelişim Jeneratörü",
-        "description": "Görsel bir arayüzle özel Minecraft gelişimleri oluştur ve datapack JSON dosyası üret."
       }
     }
   },
@@ -134,21 +121,30 @@
   "bat": {
     "badge": "BAT Oluşturucu",
     "title": "Başlatma Scripti Oluşturucu",
-    "description": "Minecraft sunucun için optimize edilmiş bir Windows başlatma scripti oluştur.",
-    "serverType": "Sunucu Türü",
+    "description": "Minecraft sunucun için optimize edilmiş bir Windows/Linux başlatma scripti oluştur.",
+    "osLabel": "İşletim Sistemi",
+    "serverType": "Sunucu Yazılımı",
+    "jarNameLabel": "Jar Dosya Adı",
+    "jarNamePlaceholder": "örn. server.jar veya paper.jar",
+    "autoRestart": "Otomatik Yeniden Başlatma",
+    "autoRestartDesc": "Sunucu kapandığında veya çöktüğünde otomatik olarak tekrar başlatır.",
     "version": "Minecraft Sürümü",
     "ram": "RAM Tahsisi",
     "preview": "start.bat",
-    "downloadBtn": "start.bat İndir"
+    "downloadBtn": "Scripti İndir"
   },
   "serverjars": {
     "badge": "Sunucu Jar'ları",
     "title": "Sunucu Jar'larını İndir",
-    "description": "Paper ve Leaf sunucu build'lerini incele ve indir.",
+    "description": "Paper, Purpur, Folia ve Leaf sunucu build'lerini incele ve indir.",
     "versionLabel": "Minecraft Sürümü",
+    "channelLabel": "Kanal",
+    "allChannels": "Tümü",
+    "stableChannel": "Release (Kararlı)",
+    "experimentalChannel": "Beta / Snapshot",
     "loadingVersions": "Sürümler yükleniyor...",
     "loadingBuilds": "Build'ler getiriliyor...",
-    "noBuilds": "Build'leri görmek için bir sürüm seçin.",
+    "noBuilds": "Bu kriterlere uygun build bulunamadı.",
     "errorVersions": "Sürümler yüklenemedi. Backend'in çalıştığından emin ol.",
     "errorBuilds": "Bu sürüm için build bulunamadı.",
     "builds": "build",
@@ -170,15 +166,7 @@
     "software": "Yazılım",
     "protocol": "Protokol",
     "latency": "Gecikme",
-    "onlinePlayers": "Çevrimiçi Oyuncular",
-    "errorBackend": "Backend'e ulaşılamadı. Çalıştığından emin ol.",
-    "showWidget": "Widget'ı Göster",
-    "widgetTitle": "Sunucu Durumu Widget'ı",
-    "widgetDesc": "Canlı sunucu durumunu web sitene gömmek için bu widget'ı kullan.",
-    "widgetPreview": "Önizleme",
-    "widgetCode": "Embed Kodu",
-    "widgetCopied": "Widget kodu panoya kopyalandı",
-    "widgetAutoUpdate": "* Widget 10 dakikada bir otomatik güncellenir"
+    "errorBackend": "Backend'e ulaşılamadı. Çalıştığından emin ol."
   },
   "minimessage": {
     "badge": "MiniMessage",
@@ -210,19 +198,19 @@
   },
   "about": {
     "badge": "Spoak Hakkında",
-    "title": "Minecraft topluluğu için yapıldı",
-    "description": "Spoak, Minecraft sunucu yöneticileri ve oyuncular için ücretsiz, açık kaynaklı bir araç koleksiyonudur. Reklam yok, kayıt yok, saçmalık yok.",
-    "openSource": "Açık Kaynak",
-    "openSourceDesc": "Spoak tamamen açık kaynaklıdır. Kod GitHub'da — katkılar, hata bildirimleri ve özellik istekleri her zaman açık.",
-    "heranw": "Bir Fraio Projesi",
-    "heranwDesc": "Spoak, Fraio topluluğu için geliştirilmektedir. Fraio, Türkiye'nin en gelişmiş 1.21.4 tabanlı Towny Minecraft sunucusudur.",
-    "community": "Topluluk Odaklı",
-    "communityDesc": "Spoak'taki her araç, Minecraft topluluğunun gerçek ihtiyaçlarından doğdu. Bir fikrin mi var? Issue aç.",
-    "viewGithub": "GitHub'da Görüntüle",
-    "visitHeraNW": "Fraio'ya Katıl",
+    "title": "Minecraft Topluluğu İçin Geliştirildi",
+    "description": "Spoak, Minecraft sunucu yöneticileri, geliştiriciler ve oyuncular için tasarlanmış yüksek performanslı, modern ve açık kaynaklı bir araç ekosistemidir.",
+    "openSource": "Açık Kaynak Kodlu",
+    "openSourceDesc": "Spoak tamamen şeffaf ve açık kaynaklıdır. Kod tabanı GitHub üzerinde barındırılır; topluluk katkılarına ve geliştirmelerine daima açıktır.",
+    "heranw": "Fraio Ekosistemi",
+    "heranwDesc": "Spoak, Fraio topluluğu tarafından modern Minecraft araçlarına duyulan ihtiyaç doğrultusunda geliştirilmiştir.",
+    "community": "Topluluk ve Performans",
+    "communityDesc": "Her bir araç doğrudan sunucu sahiplerinin ve oyuncuların iş akışını hızlandırmak için sıfırdan optimize edildi.",
+    "viewGithub": "GitHub'da İncele",
+    "visitHeraNW": "Fraio Web Sitesi",
     "tagline": "Spoak bir Fraio projesidir —",
-    "taglineSuffix": "topluluğu tarafından desteklenmektedir, sonsuza kadar ücretsiz.",
-    "techStack": "Teknoloji Yığını"
+    "taglineSuffix": "topluluk için geliştirilmiştir, sonsuza kadar ücretsiz.",
+    "techStack": "Teknoloji Altyapısı"
   },
   "nethercoords": {
     "badge": "Nether Koordinatları",
@@ -240,7 +228,13 @@
     "howDesc": "Nether 8× daha küçüktür — Nether'daki 1 blok, Overworld'da 8 bloğa eşittir.",
     "formulaOwToN": "OW → Nether: X ÷ 8, Z ÷ 8",
     "formulaNToOw": "Nether → OW: X × 8, Z × 8",
-    "yNote": "Y koordinatı boyutlar arasında ölçeklenmez."
+    "yNote": "Y koordinatı boyutlar arasında ölçeklenmez.",
+    "distanceTitle": "3D Mesafe Hesaplayıcı",
+    "distanceDesc": "İki portal veya konumun birbirine ne kadar uzak olduğunu kontrol et.",
+    "locationA": "Konum A",
+    "locationB": "Konum B",
+    "distanceBetween": "Noktalar arası mesafe",
+    "blocks": "blok"
   },
   "playerprofile": {
     "badge": "Oyuncu Profili",
@@ -306,7 +300,11 @@
     "copyCommand": "Komutu Kopyala",
     "commandCopied": "Komut kopyalandı",
     "loadingVersions": "Sürümler yükleniyor...",
-    "errorVersions": "Sürümler yüklenemedi."
+    "errorVersions": "Sürümler yüklenemedi.",
+    "loreLabel": "Item Lore",
+    "lorePlaceholder": "Lore gir...\nHer satır ayrı bir lore satırıdır.",
+    "unbreakableLabel": "Kırılmaz",
+    "unbreakableDesc": "Item hiç bozulmaz."
   },
   "sidebar": {
     "favorites": "Favoriler",
@@ -333,51 +331,6 @@
       "doc": "Döküman"
     }
   },
-  "sponsors": {
-    "badge": "Sponsorlar",
-    "title": "Spoak'ı Destekle",
-    "description": "Spoak ücretsiz ve açık kaynaklıdır. Faydalı buluyorsan sponsor olarak projenin büyümesine katkıda bulunabilirsin.",
-    "whyTitle": "Neden sponsor olmalısın?",
-    "whyDesc": "Desteğin sunucu maliyetlerini ve geliştirme süresini karşılamaya yardımcı olur; Spoak'ı herkes için reklamsız tutar.",
-    "perks": [
-      "Spoak'ı ücretsiz ve reklamsız tut",
-      "Süregelen geliştirmeyi destekle",
-      "Sponsor listesinde adın yer alsın",
-      "Daha fazla araç eklenmesine katkı sağla"
-    ],
-    "cta": "GitHub'da Sponsor Ol",
-    "cryptoTitle": "Kripto ile bağış",
-    "cryptoDesc": "Kripto para ile de destek olabilirsin. Adresi kopyalamak için butona tıkla.",
-    "cryptoCopied": "Adres kopyalandı!",
-    "donateBtn": "Kripto ile Bağış Yap",
-    "donateTitle": "Kripto Bağış",
-    "network": "Ağ",
-    "address": "Adres",
-    "openWallet": "Cüzdanı Aç",
-    "qrHint": "Mobil cüzdanınla QR'ı tara ya da masaüstünde Cüzdanı Aç'a tıkla",
-    "connectWallet": "Cüzdan Bağla",
-    "connectToSend": "ETH göndermek için cüzdanını bağla",
-    "balance": "Bakiye",
-    "send": "Gönder",
-    "sending": "Gönderiliyor...",
-    "txSuccess": "İşlem gönderildi!",
-    "txError": "İşlem başarısız",
-    "thanks": "Bu projeyi destekleyen herkese teşekkürler ♥"
-  },
-  "seedmap": {
-    "badge": "Seed Haritası",
-    "title": "Seed Haritası Görüntüleyici",
-    "description": "Herhangi bir Minecraft seed'i için biyom dağılımını görselleştir. Seed gir ve haritayı oluştur.",
-    "betaWarning": "Bu araç şu anda beta aşamasındadır ve performans sorunları yaşayabilir. Hız ve kararlılığı iyileştirmek için aktif olarak optimizasyon çalışmaları yapıyoruz.",
-    "seedLabel": "Seed",
-    "seedPlaceholder": "örn. -4804349823814383506",
-    "versionLabel": "MC Sürümü",
-    "generateBtn": "Oluştur",
-    "placeholder": "Seed gir ve Oluştur'a tıkla",
-    "orbitHint": "Sürükle: kaydır · Kaydır: yakınlaştır",
-    "structures": "Yapılar",
-    "error": "Harita oluşturulamadı. Backend'in çalıştığından emin ol."
-  },
   "motd": {
     "badge": "MOTD Oluşturucu",
     "title": "Sunucu MOTD Oluşturucu",
@@ -398,29 +351,17 @@
     "examples": "Örnek",
     "selectFirst": "Biçimlendirme uygulamak için önce metin seç"
   },
-  "marketplace": {
-    "badge": "Marketplace",
-    "title": "Plugin Marketplace",
-    "description": "Modrinth'ten Minecraft plugin'lerini keşfet. Herhangi bir plugin'e tıklayarak Modrinth'te görüntüle.",
-    "searchPlaceholder": "Plugin ara...",
-    "searchBtn": "Ara",
-    "showing": "{{total}} plugin'den {{from}}–{{to}} arası gösteriliyor",
-    "downloads": "İndirme",
-    "follows": "Takip",
-    "sort": {
-      "relevance": "Alaka",
-      "downloads": "En Çok İndirilen",
-      "follows": "En Çok Takip Edilen",
-      "newest": "En Yeni",
-      "updated": "Son Güncellenen"
-    },
-    "downloadTitle": "İndir",
-    "gameVersion": "Oyun Sürümü",
-    "selectGameVersion": "Sürüm seçin",
-    "software": "Yazılım (Loader)",
-    "selectSoftware": "Yazılım seçin",
-    "downloadBtn": "İndir",
-    "noVersionFound": "Bu kombinasyon için sürüm bulunamadı"
+  "news": {
+    "badge": "Yeni Özellik",
+    "advancementTitle": "Advancement",
+    "advancementHighlight": "Oluşturucu",
+    "featureVisual": "Görsel advancement oluşturucu",
+    "featureZip": "Doğrudan ZIP indirme",
+    "featureNoCoding": "Kod gerekmez",
+    "cardSubtitle": "Datapack JSON oluşturucu"
+  },
+  "advancement": {
+    "description": "Özel Minecraft advancement'ları oluştur ve datapack JSON'ı üret."
   },
   "cli": {
     "badge": "Yeni · v0.1.0",
@@ -455,12 +396,13 @@
     "refresh": "Yenile",
     "autoRefresh": "Her 5 dakikada bir otomatik yenilenir",
     "services": {
-      "health":   { "label": "Backend Sağlığı",    "description": "Ana API sunucusu" },
+      "health":   { "label": "API Sağlığı",        "description": "Next.js API Route handler" },
       "versions": { "label": "Mojang Sürümleri",   "description": "Mojang'dan Minecraft sürüm listesi" },
       "paper":    { "label": "PaperMC API",         "description": "Paper sunucu build'leri" },
+      "folia":    { "label": "Folia API",           "description": "Folia sunucu build'leri" },
+      "purpur":   { "label": "Purpur API",          "description": "Purpur sunucu build'leri" },
       "leaf":     { "label": "Leaf API",            "description": "Leaf sunucu build'leri" },
-      "mcping":   { "label": "MC Ping",             "description": "Minecraft sunucu ping endpoint'i" },
-      "seedmap":  { "label": "Seed Haritası",       "description": "Biyom tile üretimi (cubiomes)" }
+      "mcping":   { "label": "MC Ping",             "description": "Minecraft sunucu ping endpoint'i" }
     }
   },
   "errors": {
@@ -486,12 +428,11 @@
     "params": "Parametreler",
     "example": "Örnek",
     "techStack": "Teknoloji Yığını",
-    "techDesc": "Backend, Axum, Tokio ve Reqwest kullanılarak Rust ile geliştirilmiştir. Mojang, PaperMC ve Leaf API'lerine istek proxy'ler.",
+    "techDesc": "API, Next.js App Router Route Handler mimarisi ve TypeScript ile geliştirilmiştir. Mojang, PaperMC, Purpur ve Leaf API'lerine optimize edilmiş istek proxy'ler.",
     "sections": {
       "serverjars": "Sunucu Jar'ları",
       "mcping": "Sunucu Ping",
-      "player": "Oyuncu Profili",
-      "seedmap": "Seed Haritası"
+      "player": "Oyuncu Profili"
     },
     "endpoints": {
       "versions": {
@@ -533,7 +474,7 @@
     },
     "paramHost": "Sunucu hostname veya IP",
     "paramPort": "Sunucu portu (varsayılan: 25565)",
-    "paramVersion": "Minecraft sürümü (örn. 1.21.4)",
+    "paramVersion": "Minecraft sürümü (örn. 26.2)",
     "paramUsername": "Minecraft kullanıcı adı",
     "paramSeed": "Sayısal seed veya string (otomatik hash'lenir)",
     "paramX": "Merkez X koordinatı (blok)",
@@ -543,35 +484,5 @@
     "envTitle": "Ortam Değişkenleri",
     "envPort": "Sunucunun dinlediği port",
     "envDefault": "Varsayılan"
-  },
-  "advancement": {
-    "badge": "Gelişim",
-    "title": "Gelişim Jeneratörü",
-    "description": "Özel Minecraft gelişimleri oluştur ve datapack JSON dosyası üret.",
-    "idLabel": "Gelişim ID",
-    "idPlaceholder": "örn. paketim:ana_hedef",
-    "titleLabel": "Başlık",
-    "titlePlaceholder": "örn. Macera Zamanı",
-    "descLabel": "Açıklama",
-    "descPlaceholder": "örn. Dünyayı keşfet",
-    "iconLabel": "İkon (Eşya ID)",
-    "iconPlaceholder": "örn. diamond_sword",
-    "frameLabel": "Çerçeve Tipi",
-    "frameTask": "Görev (Task)",
-    "frameGoal": "Hedef (Goal)",
-    "frameChallenge": "Zorluk (Challenge)",
-    "bgLabel": "Arka Plan Dokusu",
-    "bgOptional": "(isteğe bağlı, sadece root için)",
-    "bgPlaceholder": "örn. minecraft:textures/gui/advancements/backgrounds/stone.png",
-    "toastLabel": "Bildirim Göster",
-    "toastDesc": "Sağ üst köşede bildirim penceresi göster",
-    "announceLabel": "Sohbete Duyur",
-    "announceDesc": "Tamamlandığında sohbete mesaj gönder",
-    "hiddenLabel": "Gizli",
-    "hiddenDesc": "Tamamlanana kadar gizle",
-    "jsonLabel": "Datapack JSON",
-    "copyJson": "JSON Kopyala",
-    "jsonCopied": "JSON panoya kopyalandı",
-    "downloadZip": "Datapack Olarak İndir (.zip)"
   }
 }

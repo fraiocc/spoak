@@ -4,25 +4,20 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 
-async function waitUntilReady(): Promise<void> {
-  const domReady = new Promise<void>((r) => {
-    if (document.readyState === "complete") { r(); return; }
-    window.addEventListener("load", () => r(), { once: true });
-  });
-
-  const fontsReady = document.fonts
-    ? document.fonts.ready.then(() => undefined)
-    : Promise.resolve();
-
-  await Promise.all([domReady, fontsReady]);
-}
-
 export default function SplashScreen({ onDone }: { onDone: () => void }) {
+  const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    waitUntilReady().then(() => setVisible(false));
+    setMounted(true);
+    const timer = setTimeout(() => {
+      setVisible(false);
+    }, 400);
+
+    return () => clearTimeout(timer);
   }, []);
+
+  if (!mounted) return null;
 
   return (
     <AnimatePresence onExitComplete={onDone}>
@@ -32,7 +27,7 @@ export default function SplashScreen({ onDone }: { onDone: () => void }) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.3, ease: "easeOut" }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-background"
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0a0a0c]"
         >
           <motion.div
             initial={{ scale: 0.85, opacity: 0 }}

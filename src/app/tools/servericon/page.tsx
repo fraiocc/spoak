@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { useToast } from "@/components/ui/Toast";
 import { IconUpload, IconDownload, IconSpinner } from "@/components/ui/Icons";
 import { Button } from "@/components/ui/Button";
-import { Card, SectionCard } from "@/components/ui/Card";
 
 const ACCEPTED = ["image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"];
 const SIZE = 64;
@@ -110,29 +109,18 @@ export default function ServerIconPage() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm pointer-events-none"
           >
             <motion.div
-              initial={{ scale: 0.9, y: 20 }}
+              initial={{ scale: 0.95, y: 10 }}
               animate={{ scale: 1, y: 0 }}
-              className="flex flex-col items-center gap-4 px-8 py-12 rounded-[2.5rem] glass-panel-heavy border-2 border-dashed border-primary"
+              className="flex flex-col items-center gap-4 px-10 py-12 rounded-[2.5rem] bg-[#111115] shadow-2xl"
             >
-              <motion.div
-                animate={{ 
-                  scale: [1, 1.1, 1],
-                  rotate: [0, 5, -5, 0]
-                }}
-                transition={{ 
-                  duration: 0.6,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="flex h-24 w-24 items-center justify-center rounded-[2rem] bg-primary/20"
-              >
-                <IconUpload className="h-12 w-12 text-primary" />
-              </motion.div>
+              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-indigo-500/10 text-indigo-400">
+                <IconUpload className="h-10 w-10" />
+              </div>
               <div className="text-center">
-                <p className="text-xl font-semibold text-white mb-1">
-                  {t("servericon.dropHere") || "Drop your image here"}
+                <p className="text-lg font-bold text-white mb-1">
+                  {t("servericon.dropHere") || "Görseli buraya bırak"}
                 </p>
-                <p className="text-sm text-primary">
+                <p className="text-xs text-indigo-400 font-medium">
                   {t("servericon.dropFormats")}
                 </p>
               </div>
@@ -140,15 +128,16 @@ export default function ServerIconPage() {
           </motion.div>
         )}
       </AnimatePresence>
+
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
             {t("servericon.badge")}
           </span>
-          <h1 className="text-2xl font-bold text-white">{t("servericon.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-500">{t("servericon.description")}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("servericon.title")}</h1>
+          <p className="mt-1 text-sm text-zinc-300">{t("servericon.description")}</p>
         </div>
 
         <AnimatePresence mode="wait">
@@ -164,53 +153,27 @@ export default function ServerIconPage() {
                 onDragLeave={(e) => { e.stopPropagation(); }}
                 onDrop={(e) => { e.stopPropagation(); handleDrop(e); }}
                 onClick={() => inputRef.current?.click()}
-                className="relative cursor-pointer rounded-[2.5rem] border-2 border-dashed transition-all duration-300 px-6 py-16 flex flex-col items-center gap-4 overflow-hidden border-glass-border hover:border-primary/50 hover:shadow-[0_0_30px_rgba(111,81,218,0.15)] glass-panel"
+                className="cursor-pointer rounded-[2.5rem] bg-[#111115] hover:bg-[#16161b] transition-all p-10 flex flex-col items-center gap-4 text-center shadow-xl group"
               >
-                {dragging && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="absolute inset-0 bg-gradient-to-br from-primary/20 to-green-500/10 pointer-events-none"
-                  />
-                )}
-                
-                <motion.div
-                  animate={{ 
-                    scale: dragging ? 1.1 : 1,
-                    rotate: dragging ? 5 : 0
-                  }}
-                  transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  className="relative flex h-20 w-20 items-center justify-center rounded-[2rem] transition-colors glass-button"
-                >
-                  <IconUpload className="h-10 w-10 transition-colors text-zinc-500" />
-                  {dragging && (
-                    <motion.div
-                      initial={{ scale: 0 }}
-                      animate={{ scale: 1 }}
-                      className="absolute inset-0 rounded-[2rem] border-2 border-primary animate-pulse"
-                    />
-                  )}
-                </motion.div>
+                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-indigo-500/10 text-indigo-400 group-hover:scale-110 transition-transform">
+                  <IconUpload className="h-8 w-8" />
+                </div>
 
-                <div className="text-center relative z-10">
-                  <p className="text-base font-medium text-white mb-1">
+                <div>
+                  <p className="text-base font-bold text-white mb-1">
                     {t("servericon.dropText")}
                   </p>
-                  <p className="text-sm text-zinc-400">
-                    {t("servericon.dropOr") || "or"} <span className="text-primary font-medium">{t("servericon.dropBrowse")}</span>
+                  <p className="text-xs text-zinc-400">
+                    {t("servericon.dropOr") || "veya"} <span className="text-indigo-400 font-semibold">{t("servericon.dropBrowse")}</span>
                   </p>
-                  <p className="text-xs text-zinc-600 mt-2">{t("servericon.dropFormats")}</p>
+                  <p className="text-[11px] text-zinc-500 mt-2 font-mono">{t("servericon.dropFormats")}</p>
                 </div>
 
                 {processing && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    className="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary/10 border border-primary/20"
-                  >
-                    <IconSpinner className="h-4 w-4 text-primary" />
-                    <span className="text-sm text-primary">{t("servericon.processing")}</span>
-                  </motion.div>
+                  <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-indigo-500/10 text-indigo-400">
+                    <IconSpinner className="h-4 w-4" />
+                    <span className="text-xs font-semibold">{t("servericon.processing")}</span>
+                  </div>
                 )}
 
                 <input 
@@ -222,39 +185,44 @@ export default function ServerIconPage() {
                 />
               </div>
 
-              <div className="mt-4 flex items-center gap-3 text-xs text-zinc-600">
-                <div className="flex items-center gap-1.5">
-                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>{t("servericon.feature1") || "Automatic 64×64 resize"}</span>
+              <div className="mt-4 flex items-center justify-center gap-6 text-xs text-zinc-400">
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  <span>{t("servericon.feature1") || "Otomatik 64×64 boyutlandırma"}</span>
                 </div>
-                <div className="flex items-center gap-1.5">
-                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>{t("servericon.feature2") || "High quality output"}</span>
+                <div className="flex items-center gap-2">
+                  <div className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
+                  <span>{t("servericon.feature2") || "Kayıpsız piksel çıktısı"}</span>
                 </div>
               </div>
             </motion.div>
           ) : (
-            <motion.div key="result" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-5">
-              <div className="grid grid-cols-2 gap-4">
-                <SectionCard bodyClassName="p-4 flex flex-col items-center gap-3">
-                  <p className="text-xs text-zinc-500">{t("servericon.labelOriginal")}</p>
+            <motion.div key="result" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-4">
+              <div className="grid grid-cols-2 gap-3">
+                <div className="p-6 rounded-[2.5rem] bg-[#111115] shadow-xl flex flex-col items-center gap-3">
+                  <p className="text-xs text-zinc-300 font-semibold">{t("servericon.labelOriginal")}</p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={original!} alt="original" className="max-h-32 max-w-full rounded object-contain" />
-                  <p className="text-xs text-zinc-600 font-mono truncate max-w-full">{fileName}</p>
-                </SectionCard>
-                <Card className="border-primary/20 bg-primary/5 p-4 flex flex-col items-center gap-3">
-                  <p className="text-xs text-primary">{t("servericon.labelResult")}</p>
+                  <img src={original!} alt="original" className="max-h-28 max-w-full rounded-2xl object-contain bg-[#09090c] p-2" />
+                  <p className="text-xs text-zinc-400 font-mono truncate max-w-full">{fileName}</p>
+                </div>
+
+                <div className="p-6 rounded-[2.5rem] bg-[#111115] shadow-xl flex flex-col items-center gap-3 justify-center">
+                  <p className="text-xs text-indigo-400 font-semibold">{t("servericon.labelResult")}</p>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={preview} alt="server-icon" className="rounded" style={{ width: 64, height: 64, imageRendering: "pixelated" }} />
-                  <p className="text-xs text-zinc-500 font-mono">{t("servericon.resultMeta")}</p>
-                </Card>
+                  <img src={preview} alt="server-icon" className="rounded-2xl bg-[#09090c] p-2 shadow-inner" style={{ width: 64, height: 64, imageRendering: "pixelated" }} />
+                  <p className="text-xs text-zinc-300 font-mono font-semibold">{t("servericon.resultMeta")}</p>
+                </div>
               </div>
-              <Button variant="primaryNormal" onClick={handleDownload} className="w-full">
-                <IconDownload className="h-4 w-4" />
+
+              <Button variant="primary" onClick={handleDownload} className="w-full py-4 rounded-2xl font-bold text-xs shadow-lg">
+                <IconDownload className="h-4 w-4 mr-2" />
                 {t("servericon.downloadBtn")}
               </Button>
-              <button onClick={handleReset}
-                className="w-full rounded-full glass-button border-glass-border py-3 text-sm text-zinc-400 hover:text-white hover:border-primary/50 transition-all duration-300"
+
+              <button
+                type="button"
+                onClick={handleReset}
+                className="w-full rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] py-3.5 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
               >
                 {t("servericon.convertAnother")}
               </button>
@@ -262,7 +230,7 @@ export default function ServerIconPage() {
           )}
         </AnimatePresence>
 
-        <p className="mt-6 text-xs text-zinc-700 text-center">{t("servericon.footerNote")}</p>
+        <p className="mt-6 text-xs text-zinc-400 text-center leading-relaxed">{t("servericon.footerNote")}</p>
       </motion.div>
     </div>
   );

@@ -1,10 +1,19 @@
 export type VersionFormat = "nbt" | "components";
 
 export function getFormat(version: string): VersionFormat {
+  if (!version) return "components";
   const parts = version.split(".").map(Number);
-  const [, minor, patch = 0] = parts;
-  if (minor > 20) return "components";
-  if (minor === 20 && patch >= 5) return "components";
+  const major = parts[0] || 0;
+  const minor = parts[1] || 0;
+  const patch = parts[2] || 0;
+
+  // New Mojang year-based versions (e.g. 26.2, 26.1) or future majors
+  if (major >= 26 || major > 1) return "components";
+  // Classic Semver 1.x (1.20.5+ uses components)
+  if (major === 1) {
+    if (minor > 20) return "components";
+    if (minor === 20 && patch >= 5) return "components";
+  }
   return "nbt";
 }
 
@@ -235,7 +244,7 @@ export function buildGiveCommand(
     const nbt = parts.length > 0 ? `{${parts.join(",")}}` : "";
     return `/give ${p} minecraft:${itemId}${nbt} ${c}`;
   } else {
-    // 1.20.5 and above
+    // 1.20.5, 1.21.x, and 26.x modern Data Components
     const components: string[] = [];
 
     if (unbreakable) {
@@ -243,8 +252,12 @@ export function buildGiveCommand(
     }
 
     if (enchants.length > 0) {
+      // e.g. enchantments={levels:{"minecraft:sharpness":5}} or enchantments={levels:{sharpness:5}}
       const levels = enchants
-        .map((e) => `"${e.id}":${e.level}`)
+        .map((e) => {
+          const cleanId = e.id.replace(/^minecraft:/, "");
+          return `${cleanId}:${e.level}`;
+        })
         .join(",");
       components.push(`enchantments={levels:{${levels}}}`);
     }

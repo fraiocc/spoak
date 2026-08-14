@@ -8,7 +8,6 @@
     "mcping": "Статус сервера",
     "minimessage": "MiniMessage",
     "smalltext": "Мелкий текст",
-    "seedmap": "Карта сида",
     "settings": "Настройки",
     "nethercoords": "Координаты Незера",
     "playerprofile": "Профиль игрока",
@@ -16,11 +15,8 @@
     "givecmd": "Команда Give",
     "motd": "Генератор MOTD",
     "about": "О нас",
-    "sponsor": "Спонсор",
     "docs": "API Документация",
-    "status": "Статус",
-    "marketplace": "Маркетплейс",
-    "advancement": "Генератор достижений"
+    "status": "Статус"
   },
   "hero": {
     "badge": "Набор утилит для Minecraft",
@@ -41,9 +37,7 @@
     "playerprofile": "Поиск UUID и скинов",
     "servericon": "Генератор иконок 64×64",
     "givecmd": "Создание команд с чарами",
-    "seedmap": "Визуализация биомов",
-    "motd": "Создание MOTD",
-    "advancement": "Создание достижений"
+    "motd": "Создание MOTD"
   },
   "features": {
     "title": "Все, что вам нужно",
@@ -86,17 +80,9 @@
         "title": "Команда Give",
         "description": "Создавайте команды /give с чарами для любой версии Minecraft."
       },
-      "seedmap": {
-        "title": "Карта сида",
-        "description": "Визуализация биомов для любого сида Minecraft."
-      },
       "motd": {
         "title": "Генератор MOTD",
         "description": "Создавайте MOTD для сервера с цветами и предпросмотром."
-      },
-      "advancement": {
-        "title": "Генератор достижений",
-        "description": "Создавайте кастомные достижения и скачивайте датапак JSON."
       }
     }
   },
@@ -134,21 +120,30 @@
   "bat": {
     "badge": "Генератор BAT",
     "title": "Генератор скрипта запуска",
-    "description": "Создайте оптимизированный скрипт для запуска вашего сервера.",
-    "serverType": "Тип сервера",
+    "description": "Создайте оптимизированный скрипт для запуска вашего сервера на Windows или Linux.",
+    "osLabel": "Операционная система",
+    "serverType": "Ядро сервера",
+    "jarNameLabel": "Имя Jar файла",
+    "jarNamePlaceholder": "напр. server.jar или paper.jar",
+    "autoRestart": "Автоперезапуск",
+    "autoRestartDesc": "Автоматически перезапускает сервер при падении или остановке.",
     "version": "Версия Minecraft",
     "ram": "Выделение ОЗУ",
     "preview": "start.bat",
-    "downloadBtn": "Скачать start.bat"
+    "downloadBtn": "Скачать скрипт"
   },
   "serverjars": {
     "badge": "Ядра серверов",
     "title": "Скачать ядра",
-    "description": "Просмотр и загрузка сборок Paper и Leaf.",
+    "description": "Просмотр и загрузка сборок Paper, Purpur, Folia и Leaf.",
     "versionLabel": "Версия Minecraft",
+    "channelLabel": "Канал",
+    "allChannels": "Все",
+    "stableChannel": "Релиз (Stable)",
+    "experimentalChannel": "Beta / Snapshot",
     "loadingVersions": "Загрузка версий...",
     "loadingBuilds": "Загрузка сборок...",
-    "noBuilds": "Выберите версию, чтобы увидеть сборки.",
+    "noBuilds": "Сборки по данным критериям не найдены.",
     "errorVersions": "Не удалось загрузить версии. Убедитесь, что бэкенд работает.",
     "errorBuilds": "Для этой версии нет сборок.",
     "builds": "сборка",
@@ -170,15 +165,7 @@
     "software": "Ядро",
     "protocol": "Протокол",
     "latency": "Задержка",
-    "onlinePlayers": "Игроки онлайн",
-    "errorBackend": "Не удалось связаться с бэкендом.",
-    "showWidget": "Показать виджет",
-    "widgetTitle": "Виджет статуса сервера",
-    "widgetDesc": "Встройте этот виджет на свой сайт.",
-    "widgetPreview": "Предпросмотр",
-    "widgetCode": "Код виджета",
-    "widgetCopied": "Код скопирован",
-    "widgetAutoUpdate": "* Виджет обновляется каждые 10 минут"
+    "errorBackend": "Не удалось связаться с бэкендом."
   },
   "minimessage": {
     "badge": "MiniMessage",
@@ -211,18 +198,18 @@
   "about": {
     "badge": "О Spoak",
     "title": "Создано для Minecraft сообщества",
-    "description": "Spoak — это бесплатный набор инструментов с открытым исходным кодом. Никакой рекламы и регистраций.",
+    "description": "Spoak — это современный, производительный набор утилит с открытым исходным кодом для администраторов серверов, разработчиков и игроков.",
     "openSource": "Открытый исходный код",
-    "openSourceDesc": "Код доступен на GitHub — вклады, отчеты об ошибках приветствуются.",
-    "heranw": "Проект Fraio",
-    "heranwDesc": "Spoak разработан для сообщества Fraio. Fraio - это Towny сервер 1.21.4.",
-    "community": "Движимо сообществом",
-    "communityDesc": "Каждый инструмент создан из реальных потребностей. Есть идея? Откройте issue.",
+    "openSourceDesc": "Spoak полностью открыт. Код доступен на GitHub — вклад и предложения всегда приветствуются.",
+    "heranw": "Экосистема Fraio",
+    "heranwDesc": "Spoak поддерживается сообществом Fraio для развития современных инструментов Minecraft.",
+    "community": "Для сообщества",
+    "communityDesc": "Каждый инструмент создан для ускорения и упрощения работы серверов и игроков.",
     "viewGithub": "Смотреть на GitHub",
-    "visitHeraNW": "Присоединиться к Fraio",
+    "visitHeraNW": "Сайт Fraio",
     "tagline": "Spoak — это проект Fraio —",
-    "taglineSuffix": "поддерживается сообществом, навсегда бесплатен.",
-    "techStack": "Технологии"
+    "taglineSuffix": "всегда бесплатно для сообщества.",
+    "techStack": "Стек технологий"
   },
   "nethercoords": {
     "badge": "Координаты Незера",
@@ -333,51 +320,6 @@
       "doc": "Документация"
     }
   },
-  "sponsors": {
-    "badge": "Спонсоры",
-    "title": "Поддержите Spoak",
-    "description": "Spoak бесплатен и открыт. Рассмотрите возможность спонсирования.",
-    "whyTitle": "Зачем спонсировать?",
-    "whyDesc": "Ваша поддержка покрывает расходы на сервер и время разработки.",
-    "perks": [
-      "Spoak останется без рекламы",
-      "Поддержка текущей разработки",
-      "Ваше имя в списке спонсоров",
-      "Помощь в создании новых инструментов"
-    ],
-    "cta": "Спонсировать на GitHub",
-    "cryptoTitle": "Пожертвования в крипте",
-    "cryptoDesc": "Вы можете поддержать криптовалютой. Нажмите кнопку, чтобы скопировать адрес.",
-    "cryptoCopied": "Адрес скопирован!",
-    "donateBtn": "Донат Криптой",
-    "donateTitle": "Крипто Пожертвование",
-    "network": "Сеть",
-    "address": "Адрес",
-    "openWallet": "Открыть кошелек",
-    "qrHint": "Отсканируйте QR мобильным кошельком или нажмите Открыть",
-    "connectWallet": "Подключить кошелек",
-    "connectToSend": "Подключите кошелек для отправки ETH напрямую",
-    "balance": "Баланс",
-    "send": "Отправить",
-    "sending": "Отправка...",
-    "txSuccess": "Транзакция успешна!",
-    "txError": "Ошибка транзакции",
-    "thanks": "Спасибо всем, кто поддерживает этот проект ♥"
-  },
-  "seedmap": {
-    "badge": "Карта сида",
-    "title": "Просмотр карты сида",
-    "description": "Визуализация биомов для любого сида Minecraft.",
-    "betaWarning": "Этот инструмент находится в бете и может работать медленно. Мы активно работаем над улучшением производительности.",
-    "seedLabel": "Сид",
-    "seedPlaceholder": "например, -4804349823814383506",
-    "versionLabel": "Версия MC",
-    "generateBtn": "Сгенерировать",
-    "placeholder": "Введите сид и нажмите Сгенерировать",
-    "orbitHint": "Перетаскивайте для панорамирования · Скролл для зума",
-    "structures": "Структуры",
-    "error": "Не удалось сгенерировать карту. Убедитесь, что бэкенд работает."
-  },
   "motd": {
     "badge": "Генератор MOTD",
     "title": "Генератор MOTD сервера",
@@ -397,30 +339,6 @@
     "minimotdDesc": "Скопируйте это в файл MiniMOTD main.conf",
     "examples": "Пример",
     "selectFirst": "Сначала выделите текст"
-  },
-  "marketplace": {
-    "badge": "Маркетплейс",
-    "title": "Маркетплейс плагинов",
-    "description": "Смотрите плагины с Modrinth. Нажмите на плагин для перехода на Modrinth.",
-    "searchPlaceholder": "Поиск плагинов...",
-    "searchBtn": "Поиск",
-    "showing": "Показано {{from}}–{{to}} из {{total}} плагинов",
-    "downloads": "Скачивания",
-    "follows": "Подписчики",
-    "sort": {
-      "relevance": "По релевантности",
-      "downloads": "Самые скачиваемые",
-      "follows": "Самые отслеживаемые",
-      "newest": "Новейшие",
-      "updated": "Недавно обновленные"
-    },
-    "downloadTitle": "Скачать",
-    "gameVersion": "Версия игры",
-    "selectGameVersion": "Выберите версию",
-    "software": "Ядро (Лоадер)",
-    "selectSoftware": "Выберите ядро",
-    "downloadBtn": "Скачать",
-    "noVersionFound": "Подходящей версии не найдено"
   },
   "cli": {
     "badge": "Новинка · v0.1.0",
@@ -455,12 +373,13 @@
     "refresh": "Обновить",
     "autoRefresh": "Автообновление каждые 5 минут",
     "services": {
-      "health":   { "label": "Здоровье бэкенда",   "description": "Основной API сервер" },
-      "versions": { "label": "Версии Mojang",  "description": "Список версий Minecraft" },
-      "paper":    { "label": "PaperMC API",       "description": "Сборки серверов Paper" },
-      "leaf":     { "label": "Leaf API",          "description": "Сборки серверов Leaf" },
-      "mcping":   { "label": "Пинг MC",           "description": "Эндпоинт пинга Minecraft серверов" },
-      "seedmap":  { "label": "Карта сида",          "description": "Генерация тайлов биомов (cubiomes)" }
+      "health":   { "label": "Здоровье API",       "description": "Next.js API Route handler" },
+      "versions": { "label": "Версии Mojang",      "description": "Список версий Minecraft" },
+      "paper":    { "label": "PaperMC API",        "description": "Сборки серверов Paper" },
+      "folia":    { "label": "Folia API",          "description": "Сборки серверов Folia" },
+      "purpur":   { "label": "Purpur API",         "description": "Сборки серверов Purpur" },
+      "leaf":     { "label": "Leaf API",           "description": "Сборки серверов Leaf" },
+      "mcping":   { "label": "Пинг MC",            "description": "Эндпоинт пинга Minecraft серверов" }
     }
   },
   "errors": {
@@ -486,12 +405,11 @@
     "params": "Параметры",
     "example": "Пример",
     "techStack": "Технологии",
-    "techDesc": "Бэкенд написан на Rust с использованием Axum, Tokio и Reqwest.",
+    "techDesc": "API разработано на базе Next.js App Router Route Handlers на TypeScript с быстрым кэшированием и проксированием к Mojang, PaperMC, Purpur и Leaf.",
     "sections": {
       "serverjars": "Ядра серверов",
       "mcping": "Пинг серверов",
-      "player": "Профиль игрока",
-      "seedmap": "Карта сида"
+      "player": "Профиль игрока"
     },
     "endpoints": {
       "versions": {
@@ -533,7 +451,7 @@
     },
     "paramHost": "IP или домен сервера",
     "paramPort": "Порт сервера (по умолч.: 25565)",
-    "paramVersion": "Версия Minecraft (напр. 1.21.4)",
+    "paramVersion": "Версия Minecraft (напр. 26.2)",
     "paramUsername": "Имя пользователя Minecraft",
     "paramSeed": "Числовой сид или строка",
     "paramX": "Координата X центра (блок)",
@@ -543,35 +461,5 @@
     "envTitle": "Переменные среды",
     "envPort": "Порт сервера",
     "envDefault": "По умолчанию"
-  },
-  "advancement": {
-    "badge": "Достижения",
-    "title": "Генератор достижений",
-    "description": "Создайте кастомные достижения и сгенерируйте JSON датапака.",
-    "idLabel": "ID достижения",
-    "idPlaceholder": "например, my_pack:root",
-    "titleLabel": "Заголовок",
-    "titlePlaceholder": "например, Время приключений",
-    "descLabel": "Описание",
-    "descPlaceholder": "например, Исследуйте мир",
-    "iconLabel": "Иконка (ID предмета)",
-    "iconPlaceholder": "например, diamond_sword",
-    "frameLabel": "Тип рамки",
-    "frameTask": "Обычное (Task)",
-    "frameGoal": "Цель (Goal)",
-    "frameChallenge": "Испытание (Challenge)",
-    "bgLabel": "Текстура фона",
-    "bgOptional": "(необязательно, только для корневых)",
-    "bgPlaceholder": "например, minecraft:textures/gui/advancements/backgrounds/stone.png",
-    "toastLabel": "Показывать всплывающее уведомление (Toast)",
-    "toastDesc": "Показывать окно в правом верхнем углу",
-    "announceLabel": "Объявить в чате",
-    "announceDesc": "Показывать сообщение в чате при выполнении",
-    "hiddenLabel": "Скрыто",
-    "hiddenDesc": "Скрывать до выполнения",
-    "jsonLabel": "Datapack JSON",
-    "copyJson": "Копировать JSON",
-    "jsonCopied": "JSON скопирован в буфер",
-    "downloadZip": "Скачать как датапак (.zip)"
   }
 }

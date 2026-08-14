@@ -20,6 +20,7 @@ export default function ToolLink({ item, favs, onToggleFav, onClick }: Props) {
   const pathname = usePathname();
   const { quickAccess, multiTool, setOpenTool, addToolWindow } = useQuickAccessContext();
   const active = pathname === item.href;
+  const isFav = favs.includes(item.key);
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
   const tr = (key: string) => mounted ? t(key) : "";
 
@@ -43,20 +44,27 @@ export default function ToolLink({ item, favs, onToggleFav, onClick }: Props) {
       <Link
         href={item.href}
         onClick={handleClick}
-        className={`group flex items-center gap-3 rounded-md px-3 py-2 text-sm transition-colors ${
-          active ? "text-primary" : "text-zinc-500 hover:text-zinc-200"
+        className={`group flex items-center gap-3 rounded-2xl px-3 py-2.5 text-xs font-medium transition-colors ${
+          active
+            ? "bg-indigo-600 text-white font-semibold"
+            : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-200"
         }`}
       >
-        <span className={`shrink-0 transition-colors ${active ? "text-primary" : "text-zinc-600 group-hover:text-zinc-400"}`}>
+        <span className={`shrink-0 transition-colors ${active ? "text-white" : "text-zinc-500 group-hover:text-zinc-300"}`}>
           {item.icon}
         </span>
         <span className="truncate flex-1">{t(`nav.${item.key}`)}</span>
         <button
+          type="button"
           onClick={(e) => onToggleFav(item.key, e)}
-          className="opacity-0 group-hover:opacity-100 transition-opacity"
-          aria-label={favs.includes(item.key) ? tr("sidebar.removeFavorite") : tr("sidebar.addFavorite")}
+          className={`transition-opacity ${
+            isFav
+              ? "opacity-100 text-amber-400"
+              : "opacity-0 group-hover:opacity-100 text-zinc-600 hover:text-zinc-400"
+          }`}
+          aria-label={isFav ? tr("sidebar.removeFavorite") : tr("sidebar.addFavorite")}
         >
-          <IconStar filled={favs.includes(item.key)} className="h-4 w-4" />
+          <IconStar filled={isFav} className="h-3.5 w-3.5" />
         </button>
       </Link>
     </li>

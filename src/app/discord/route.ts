@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
 
 export function GET() {
-  redirect("https://discord.gg/heranw");
+  redirect("https://fraio.cc/discord");
 }

@@ -44,7 +44,7 @@ export default function Sidebar() {
 
   return (
     <>
-      <aside className="hidden md:flex w-[260px] shrink-0 flex-col h-[calc(100vh-2rem)] sticky top-4 ml-4 z-10 rounded-[2.5rem] glass-panel-heavy shadow-2xl overflow-hidden my-4 border border-glass-border">
+      <aside className="hidden md:flex w-[250px] shrink-0 flex-col h-[calc(100vh-2rem)] sticky top-4 ml-4 z-10 rounded-3xl bg-[#101014] shadow-xl overflow-hidden my-4">
         <DesktopSidebar
           toolItems={TOOL_ITEMS}
           favs={favs}

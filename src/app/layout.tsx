@@ -25,9 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ApiStatusProvider>
             <QuickAccessProvider>
               <ToastProvider>
-                <div className="fixed inset-0 z-[-1] bg-background">
-                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80vw] h-[80vh] max-w-[1000px] rounded-full bg-primary/5 blur-[120px] opacity-60 pointer-events-none" />
-                </div>
+                <div className="fixed inset-0 z-[-1] bg-background" />
                 
                 <div className="flex min-h-screen relative z-0">
                   <Sidebar />

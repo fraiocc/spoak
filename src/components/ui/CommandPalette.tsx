@@ -49,11 +49,8 @@ export default function CommandPalette({
     
     const pages: SearchItem[] = [
       { id: "home", title: t("nav.home"), href: "/", category: "page", keywords: ["anasayfa", "main"] },
-      { id: "cli", title: t("nav.cli"), href: "/cli", category: "page", keywords: ["command", "terminal"] },
-      { id: "marketplace", title: t("nav.marketplace"), href: "/marketplace", category: "page", keywords: ["market", "pazar"] },
       { id: "docs", title: t("nav.docs"), href: "/docs", category: "page", keywords: ["döküman", "guide", "documentation"] },
       { id: "about", title: t("nav.about"), href: "/about", category: "page", keywords: ["hakkında", "info"] },
-      { id: "sponsors", title: t("nav.sponsor"), href: "/sponsors", category: "page", keywords: ["sponsor", "destek", "support"] },
       { id: "status", title: t("nav.status"), href: "/status", category: "page", keywords: ["durum", "health", "api"] },
     ];
     
@@ -67,7 +64,6 @@ export default function CommandPalette({
 
   useLayoutEffect(() => {
     if (isOpen) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
       setQuery("");
       setTimeout(() => inputRef.current?.focus(), 50);
     }
@@ -116,64 +112,67 @@ export default function CommandPalette({
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh] px-4">
+      <div className="fixed inset-0 z-[100] flex items-start justify-center pt-[12vh] px-4">
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="absolute inset-0 bg-background/40 backdrop-blur-md"
+          className="fixed inset-0 bg-black/75 backdrop-blur-md"
           onClick={onClose}
         />
 
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: -20 }}
+          initial={{ opacity: 0, scale: 0.96, y: -16 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -20 }}
-          transition={{ duration: 0.2, type: "spring", stiffness: 300, damping: 30 }}
-          className="relative w-full max-w-2xl rounded-[2.5rem] glass-panel-heavy shadow-2xl overflow-hidden"
+          exit={{ opacity: 0, scale: 0.96, y: -16 }}
+          transition={{ duration: 0.2, type: "spring", stiffness: 350, damping: 30 }}
+          className="relative w-full max-w-2xl rounded-[2rem] bg-[#111115] shadow-2xl overflow-hidden border border-white/[0.04]"
         >
-          <div className="flex items-center gap-3 border-b border-glass-border bg-glass-40 px-6 py-5">
-            <IconSearch className="h-6 w-6 text-zinc-400 shrink-0" />
+          <div className="flex items-center gap-3 px-6 py-4.5 bg-[#141418] border-b border-white/[0.04]">
+            <IconSearch className="h-5 w-5 text-zinc-400 shrink-0" />
             <input
               ref={inputRef}
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={t("search.placeholder") || "Search tools, pages, docs..."}
-              className="flex-1 bg-transparent text-white placeholder-zinc-500 outline-none text-base"
+              placeholder={t("search.placeholder") || "Araç, sayfa, döküman ara..."}
+              className="flex-1 bg-transparent text-white placeholder-zinc-500 outline-none text-sm"
             />
             <button
+              type="button"
               onClick={onClose}
-              className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white transition-colors"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.05] text-zinc-400 hover:bg-white/[0.1] hover:text-white transition-colors"
             >
               <IconClose className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="max-h-[60vh] overflow-y-auto">
+          <div className="max-h-[55vh] overflow-y-auto p-3">
             {!query.trim() && recentSearches.length > 0 && (
-              <div className="p-3">
+              <div>
                 <div className="flex items-center justify-between px-3 py-2">
-                  <p className="text-xs font-semibold uppercase tracking-wider text-zinc-600">
-                    {t("search.recent") || "Recent"}
+                  <p className="text-xs font-semibold text-zinc-500">
+                    {t("search.recent") || "Son Aramalar"}
                   </p>
                   <button
+                    type="button"
                     onClick={onClearRecent}
-                    className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
+                    className="text-xs text-zinc-500 hover:text-zinc-300 transition-colors"
                   >
-                    {t("search.clear") || "Clear"}
+                    {t("search.clear") || "Temizle"}
                   </button>
                 </div>
-                <div className="space-y-1">
+                <div className="space-y-1 mt-1">
                   {recentSearches.map((search, i) => (
                     <button
                       key={i}
+                      type="button"
                       onClick={() => handleRecentClick(search)}
-                      className="w-full flex items-center gap-3 rounded-xl px-3 py-2.5 text-left hover:bg-white/5 transition-colors group"
+                      className="w-full flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-left hover:bg-white/[0.04] transition-colors group text-sm text-zinc-400 hover:text-white"
                     >
-                      <IconClock className="h-4 w-4 text-zinc-600 group-hover:text-zinc-400" />
-                      <span className="text-sm text-zinc-400 group-hover:text-white">{search}</span>
+                      <IconClock className="h-4 w-4 text-zinc-600 group-hover:text-zinc-400 shrink-0" />
+                      <span className="truncate">{search}</span>
                     </button>
                   ))}
                 </div>
@@ -182,49 +181,52 @@ export default function CommandPalette({
 
             {query.trim() && results.length === 0 && (
               <div className="p-8 text-center">
-                <p className="text-sm text-zinc-500">{t("search.noResults") || "No results found"}</p>
+                <p className="text-sm text-zinc-500">{t("search.noResults") || "Sonuç bulunamadı"}</p>
               </div>
             )}
 
             {results.length > 0 && (
-              <div className="p-3 space-y-1">
+              <div className="space-y-1">
                 {results.map((item, i) => (
                   <button
                     key={item.id}
+                    type="button"
                     onClick={() => handleSelect(item)}
-                    className={`w-full flex items-center gap-3 rounded-[1.25rem] px-4 py-3 text-left transition-colors ${
+                    className={`w-full flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition-colors ${
                       i === selectedIndex
-                        ? "bg-primary/20 text-primary-light"
-                        : "hover:bg-glass-20 text-zinc-400"
+                        ? "bg-indigo-600 text-white"
+                        : "hover:bg-white/[0.04] text-zinc-300"
                     }`}
                   >
                     {item.icon && (
-                      <div className={`flex h-10 w-10 items-center justify-center rounded-xl border shrink-0 ${
+                      <div className={`flex h-9 w-9 items-center justify-center rounded-xl shrink-0 ${
                         i === selectedIndex
-                          ? "border-primary/40 bg-primary/20 text-primary-light"
-                          : "border-glass-border bg-glass-20"
+                          ? "bg-white/20 text-white"
+                          : "bg-white/[0.04] text-zinc-400"
                       }`}>
                         {item.icon}
                       </div>
                     )}
                     <div className="flex-1 min-w-0">
-                      <p className={`text-sm font-medium ${i === selectedIndex ? "text-white" : "text-zinc-200"}`}>
+                      <p className={`text-sm font-medium ${i === selectedIndex ? "text-white font-semibold" : "text-zinc-200"}`}>
                         {item.title}
                       </p>
                       {item.description && (
-                        <p className="text-xs text-zinc-500 truncate mt-0.5">{item.description}</p>
+                        <p className={`text-xs truncate mt-0.5 ${i === selectedIndex ? "text-indigo-200" : "text-zinc-500"}`}>
+                          {item.description}
+                        </p>
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`text-xs px-2 py-0.5 rounded-lg ${
+                      <span className={`text-[11px] px-2 py-0.5 rounded-lg ${
                         i === selectedIndex
-                          ? "bg-primary/30 text-primary-light"
-                          : "bg-glass-20 text-zinc-500 border border-glass-border"
+                          ? "bg-white/20 text-white"
+                          : "bg-white/[0.04] text-zinc-500"
                       }`}>
                         {t(`search.category.${item.category}`)}
                       </span>
                       <IconChevronRight className={`h-3.5 w-3.5 ${
-                        i === selectedIndex ? "text-primary-light" : "text-zinc-600"
+                        i === selectedIndex ? "text-white" : "text-zinc-600"
                       }`} />
                     </div>
                   </button>
@@ -233,20 +235,20 @@ export default function CommandPalette({
             )}
           </div>
 
-          <div className="border-t border-glass-border bg-glass-40 px-6 py-4 flex items-center justify-between text-xs text-zinc-500">
+          <div className="px-6 py-3.5 bg-[#0e0e11] border-t border-white/[0.04] flex items-center justify-between text-xs text-zinc-500">
             <div className="flex items-center gap-4">
               <span className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">↑↓</kbd>
-                {t("search.navigate") || "Navigate"}
+                <kbd className="px-1.5 py-0.5 rounded-lg bg-white/[0.06] font-mono text-[10px]">↑↓</kbd>
+                {t("search.navigate") || "Gezin"}
               </span>
               <span className="flex items-center gap-1.5">
-                <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">↵</kbd>
-                {t("search.select") || "Select"}
+                <kbd className="px-1.5 py-0.5 rounded-lg bg-white/[0.06] font-mono text-[10px]">↵</kbd>
+                {t("search.select") || "Seç"}
               </span>
             </div>
             <span className="flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-white/5 border border-white/10">esc</kbd>
-              {t("search.close") || "Close"}
+              <kbd className="px-1.5 py-0.5 rounded-lg bg-white/[0.06] font-mono text-[10px]">esc</kbd>
+              {t("search.close") || "Kapat"}
             </span>
           </div>
         </motion.div>

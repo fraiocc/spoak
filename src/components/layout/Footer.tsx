@@ -7,16 +7,13 @@ import { IconGithub, IconDiscord, IconHeart } from "@/components/ui/Icons";
 
 const NAV_LINKS = [
   { href: "/tools",       key: "nav.tools" },
-  { href: "/marketplace", key: "nav.marketplace" },
   { href: "/docs",        key: "nav.docs" },
   { href: "/about",       key: "nav.about" },
-  { href: "/sponsors",    key: "nav.sponsor" },
 ];
 
 const SOCIAL_LINKS = [
-  { href: "https://github.com/spoakk", label: "GitHub",  icon: <IconGithub className="h-4 w-4" /> },
-  { href: "/discord",                   label: "Discord", icon: <IconDiscord className="h-4 w-4" /> },
-  { href: "/sponsors",                  label: "Sponsor", icon: <IconHeart className="h-4 w-4" /> },
+  { href: "https://github.com/fraiocc/spoak", label: "GitHub",  icon: <IconGithub className="h-4 w-4" /> },
+  { href: "/discord",                         label: "Discord", icon: <IconDiscord className="h-4 w-4" /> },
 ];
 
 export default function Footer() {
@@ -24,8 +21,8 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/8 bg-background">
-      <div className="mx-auto max-w-6xl px-6 py-10 flex flex-col gap-8">
+    <footer className="mt-12 bg-transparent">
+      <div className="mx-auto max-w-6xl px-6 py-12 flex flex-col gap-8">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <Link href="/" className="flex items-center gap-2.5 shrink-0">
             <Image src="/spoak.svg" alt="Spoak" width={24} height={24} />
@@ -37,7 +34,7 @@ export default function Footer() {
               <Link
                 key={href}
                 href={href}
-                className="text-sm text-zinc-500 hover:text-white transition-colors"
+                className="text-xs sm:text-sm text-zinc-500 hover:text-zinc-300 transition-colors"
               >
                 {t(key)}
               </Link>
@@ -52,7 +49,7 @@ export default function Footer() {
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
                 aria-label={label}
-                className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/8 text-zinc-500 hover:border-white/20 hover:text-white transition-colors"
+                className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/[0.04] text-zinc-400 hover:bg-white/[0.08] hover:text-white transition-colors"
               >
                 {icon}
               </a>
@@ -60,9 +57,9 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-6 border-t border-white/6">
-          <p className="text-xs text-zinc-600">{t("footer.tagline")}</p>
-          <p className="text-xs text-zinc-700">© {year} Spoak. {t("footer.rights")}</p>
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-6 border-t border-white/[0.03]">
+          <p className="text-xs text-zinc-500">{t("footer.tagline")}</p>
+          <p className="text-xs text-zinc-600">© {year} Spoak. {t("footer.rights")}</p>
         </div>
       </div>
     </footer>

@@ -1,5 +1,4 @@
 import type { NextConfig } from "next";
-import { withSentryConfig } from "@sentry/nextjs";
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000/api";
 const apiOrigin = (() => {
@@ -18,8 +17,8 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob: https://crafatar.com https://mc-heads.net https://cdn.modrinth.com http://textures.minecraft.net https://textures.minecraft.net https://img.buymeacoffee.com",
-      `connect-src 'self' ${apiOrigin} https://*.sentry.io https://api.modrinth.com https://relay.walletconnect.com wss://relay.walletconnect.com https://api.github.com`,
+      "img-src 'self' data: blob: https://crafatar.com https://mc-heads.net https://cdn.modrinth.com http://textures.minecraft.net https://textures.minecraft.net https://img.buymeacoffee.com https://cdn.fraio.cc",
+      `connect-src 'self' ${apiOrigin} https://api.modrinth.com https://api.github.com`,
       "font-src 'self' data:",
       "worker-src 'self' blob:",
       "frame-src 'none'",
@@ -41,12 +40,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withSentryConfig(nextConfig, {
-  org: process.env.SENTRY_ORG,
-  project: process.env.SENTRY_PROJECT,
-  silent: !process.env.CI,
-  widenClientFileUpload: true,
-  sourcemaps: {
-    disable: true,
-  },
-});
+export default nextConfig;

@@ -14,10 +14,10 @@ export function DiscordButton() {
     >
       <Link
         href="/discord"
-        className="flex h-16 w-16 items-center justify-center rounded-full glass-discord transition-all hover:scale-110 hover:shadow-[0_12px_40px_0_rgba(88,101,242,0.6)] active:scale-95"
+        className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#5865F2] hover:bg-[#4752C4] text-white shadow-lg transition-all hover:scale-105 active:scale-95"
         aria-label="Join our Discord server"
       >
-        <IconDiscord className="h-8 w-8 text-white drop-shadow-md" />
+        <IconDiscord className="h-7 w-7 text-white" />
       </Link>
     </motion.div>
   );

@@ -6,7 +6,6 @@ import { useTranslation } from "react-i18next";
 import { parseMiniMessage, stripMiniMessage, toLegacyHex, MiniSpan } from "@/lib/minimessage";
 import { useToast } from "@/components/ui/Toast";
 import { CopyButton } from "@/components/ui/CopyButton";
-import { SectionCard } from "@/components/ui/Card";
 import { GradientPicker } from "@/components/minimessage/GradientPicker";
 
 const EXAMPLES = [
@@ -17,22 +16,23 @@ const EXAMPLES = [
   "<aqua><underlined>Click here</underlined></aqua> <yellow>to vote!</yellow>",
 ];
 
-const NAMED_COLORS = [
-  { name: "red",          hex: "#FF5555" },
-  { name: "gold",         hex: "#FFAA00" },
-  { name: "yellow",       hex: "#FFFF55" },
-  { name: "green",        hex: "#55FF55" },
-  { name: "aqua",         hex: "#55FFFF" },
-  { name: "blue",         hex: "#5555FF" },
-  { name: "light_purple", hex: "#FF55FF" },
-  { name: "white",        hex: "#FFFFFF" },
-  { name: "gray",         hex: "#AAAAAA" },
-  { name: "dark_gray",    hex: "#555555" },
-  { name: "dark_red",     hex: "#AA0000" },
-  { name: "dark_green",   hex: "#00AA00" },
-  { name: "dark_aqua",    hex: "#00AAAA" },
-  { name: "dark_blue",    hex: "#0000AA" },
-  { name: "dark_purple",  hex: "#AA00AA" },
+const MODERN_COLORS = [
+  { name: "Crimson",    hex: "#ff4d6d" },
+  { name: "Coral",      hex: "#ff758f" },
+  { name: "Orange",     hex: "#ff9f1c" },
+  { name: "Amber",      hex: "#ffbf69" },
+  { name: "Gold",       hex: "#ffd166" },
+  { name: "Emerald",    hex: "#06d6a0" },
+  { name: "Mint",       hex: "#2ec4b6" },
+  { name: "Cyan",       hex: "#00b4d8" },
+  { name: "Sky",        hex: "#48cae4" },
+  { name: "Indigo",     hex: "#6366f1" },
+  { name: "Violet",     hex: "#8b5cf6" },
+  { name: "Purple",     hex: "#a855f7" },
+  { name: "Fuchsia",    hex: "#d946ef" },
+  { name: "Rose",       hex: "#f43f5e" },
+  { name: "Pure White", hex: "#ffffff" },
+  { name: "Zinc",       hex: "#a1a1aa" },
 ] as const;
 
 const FORMAT_BUTTONS = [
@@ -121,11 +121,11 @@ export default function MiniMessagePage() {
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(newCursor, newCursor); });
   };
 
-  const applyColor = (name: string) => {
+  const applyColor = (hex: string) => {
     const el = textareaRef.current; if (!el) return;
     const { text } = getSelection(el); const hasSel = text.length > 0;
     if (!hasSel) toast(t("minimessage.selectFirst"), "info");
-    const { newValue, newCursor } = wrapColorReplace(input, el, `<${name}>`, `</${name}>`, "text", hasSel);
+    const { newValue, newCursor } = wrapColorReplace(input, el, `<${hex}>`, `</${hex}>`, "text", hasSel);
     setInput(newValue);
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(newCursor, newCursor); });
   };
@@ -143,138 +143,164 @@ export default function MiniMessagePage() {
   const spanCount = `${spans.length} ${spans.length !== 1 ? t("minimessage.spansPlural") : t("minimessage.spans")}`;
 
   return (
-    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
+    <div className="min-h-screen px-6 py-10 md:py-12 max-w-4xl mx-auto">
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
 
         <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
             {t("minimessage.badge")}
           </span>
-          <h1 className="text-2xl font-bold text-white">{t("minimessage.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-500">{t("minimessage.description")}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("minimessage.title")}</h1>
+          <p className="mt-1 text-sm text-zinc-300">{t("minimessage.description")}</p>
         </div>
 
-        <SectionCard className="mb-5" bodyClassName="p-0">
-          <div className="px-4 pt-4 pb-3 border-b border-white/[0.07]">
-            <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("minimessage.format")}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {FORMAT_BUTTONS.map(({ label, title, open, close, cls }) => (
-                <button key={title} onClick={() => apply(open, close, "text")} title={title}
-                  className={`rounded-xl border border-glass-border glass-button px-4 py-2 text-xs text-zinc-300 hover:border-primary/50 hover:bg-primary/10 hover:text-white transition-all ${cls}`}
-                >{label}</button>
-              ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          <div className="rounded-[2.5rem] bg-[#111115] p-6 sm:p-7 flex flex-col gap-5">
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("minimessage.format") || "Biçim"}</p>
+              <div className="flex flex-wrap gap-2">
+                {FORMAT_BUTTONS.map(({ label, title, open, close, cls }) => (
+                  <button
+                    key={title}
+                    type="button"
+                    onClick={() => apply(open, close, "text")}
+                    title={title}
+                    aria-label={title}
+                    className={`rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] focus-visible:ring-2 focus-visible:ring-indigo-500 active:scale-95 px-4 py-2.5 text-xs font-semibold text-zinc-100 transition-all ${cls}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("minimessage.colors") || "Renkler"}</p>
+              <div className="flex flex-wrap gap-2.5">
+                {MODERN_COLORS.map(({ name, hex }) => (
+                  <button
+                    key={name}
+                    type="button"
+                    onClick={() => applyColor(hex)}
+                    title={`${name} (${hex})`}
+                    aria-label={`${name} (${hex})`}
+                    className="h-8 w-8 rounded-2xl hover:scale-110 active:scale-95 focus-visible:ring-2 focus-visible:ring-white transition-transform shadow-md"
+                    style={{ backgroundColor: hex }}
+                  />
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="px-4 pt-3 pb-3 border-b border-white/[0.07]">
-            <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("minimessage.colors")}</p>
-            <div className="flex flex-wrap gap-2">
-              {NAMED_COLORS.map(({ name, hex }) => (
-                <button key={name} onClick={() => applyColor(name)} title={name}
-                  className="h-7 w-7 rounded-xl border border-glass-border hover:scale-125 hover:border-white/50 transition-all shadow-sm"
-                  style={{ backgroundColor: hex }}
-                />
+          <div className="rounded-[2.5rem] bg-[#111115] p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <p className="text-xs font-semibold text-zinc-300 mb-3">{t("minimessage.gradient") || "Gradyan"}</p>
+              <GradientPicker
+                colors={gradientColors}
+                onChange={setGradientColors}
+                onApply={applyGradient}
+                applyLabel={t("minimessage.applyGradient")}
+              />
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-white/[0.04] flex items-center gap-2 overflow-x-auto">
+              <span className="text-xs text-zinc-300 font-semibold shrink-0">{t("minimessage.examples")}:</span>
+              {EXAMPLES.map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => setInput(EXAMPLES[i])}
+                  aria-label={`Example ${i + 1}`}
+                  className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors shrink-0 font-medium"
+                >
+                  #{i + 1}
+                </button>
               ))}
             </div>
           </div>
-
-          <div className="px-4 pt-3 pb-4">
-            <p className="text-[11px] font-medium text-zinc-500 uppercase tracking-wider mb-2.5">{t("minimessage.gradient")}</p>
-            <GradientPicker
-              colors={gradientColors}
-              onChange={setGradientColors}
-              onApply={applyGradient}
-              applyLabel={t("minimessage.applyGradient")}
-            />
-          </div>
-        </SectionCard>
-
-        <div className="mb-4 flex flex-wrap gap-1.5">
-          {EXAMPLES.map((_, i) => (
-            <button key={i} onClick={() => setInput(EXAMPLES[i])}
-              className="rounded-full border border-glass-border glass-button px-4 py-1.5 text-xs text-zinc-400 hover:border-primary/30 hover:text-white transition-colors"
-            >{t("minimessage.examples")} {i + 1}</button>
-          ))}
         </div>
 
-        <div className="mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <label className="text-xs font-medium text-zinc-400">{t("minimessage.inputLabel")}</label>
-            <CopyButton textToCopy={input} successMessage={t("common.copied")} className="text-xs text-zinc-500 hover:text-white transition-colors">
+        <div className="mb-6 rounded-[2.5rem] bg-[#111115] p-6 sm:p-8">
+          <div className="flex items-center justify-between mb-3">
+            <label htmlFor="minimessage-input" className="text-xs font-semibold text-zinc-300">{t("minimessage.inputLabel") || "MiniMessage Kodu"}</label>
+            <CopyButton textToCopy={input} successMessage={t("common.copied")} className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors">
               {t("common.copy")}
             </CopyButton>
           </div>
-          <textarea ref={textareaRef} value={input} onChange={(e) => setInput(e.target.value)}
-            rows={4} spellCheck={false}
-            className="w-full rounded-[2rem] glass-panel border border-glass-border px-6 py-5 text-sm text-zinc-200 font-mono placeholder-zinc-700 focus:border-primary/50 focus:outline-none transition-all shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] resize-none"
+          <textarea
+            id="minimessage-input"
+            ref={textareaRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            rows={4}
+            spellCheck={false}
+            className="w-full rounded-2xl bg-[#09090c] p-4 text-sm text-zinc-100 font-mono placeholder-zinc-500 focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all resize-none"
             placeholder="<red>Hello</red> <bold>World</bold>"
           />
         </div>
 
-        <SectionCard
-          className="mb-3"
-          header={
-            <>
-              <span className="text-xs font-medium text-zinc-400">{t("minimessage.preview")}</span>
-              <span className="text-xs text-zinc-600 font-mono">{spanCount}</span>
-            </>
-          }
-          bodyClassName="px-5 py-5 min-h-[64px] flex items-center"
-        >
-          <p className="text-base leading-relaxed break-all" style={{ fontFamily: 'MinecraftAlt, Minecraft, monospace' }}>
-            {spans.length > 0
-              ? spans.map((span, i) => <PreviewSpan key={i} span={span} />)
-              : <span className="text-zinc-700 text-sm">Start typing...</span>
-            }
-          </p>
-        </SectionCard>
+        <div className="mb-6 rounded-[2.5rem] bg-[#111115] p-6 sm:p-8 flex flex-col gap-4 shadow-xl">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-zinc-300">{t("minimessage.preview") || "Önizleme"}</span>
+            <span className="text-xs text-zinc-300 font-mono bg-white/[0.06] px-3 py-1 rounded-full">{spanCount}</span>
+          </div>
+          <div className="rounded-2xl bg-[#09090c] p-6 min-h-[90px] flex items-center">
+            <p className="text-lg sm:text-xl leading-relaxed break-all font-mono">
+              {spans.length > 0
+                ? spans.map((span, i) => <PreviewSpan key={i} span={span} />)
+                : <span className="text-zinc-500 text-sm">Start typing...</span>
+              }
+            </p>
+          </div>
+        </div>
 
-        {legacy && (
-          <SectionCard
-            className="mb-3"
-            header={
-              <>
-                <span className="text-xs font-medium text-zinc-400">Legacy Export (Hex)</span>
-                <CopyButton textToCopy={legacy} successMessage={t("common.copied")} className="text-xs text-zinc-500 hover:text-white transition-colors">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+          {legacy && (
+            <div className="rounded-[2.5rem] bg-[#111115] p-6 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-zinc-300">Legacy Hex Export</span>
+                <CopyButton textToCopy={legacy} successMessage={t("common.copied")} className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors">
                   {t("common.copy")}
                 </CopyButton>
-              </>
-            }
-            bodyClassName="px-5 py-3.5"
-          >
-            <p className="text-sm text-primary/80 font-mono break-all leading-relaxed">{legacy}</p>
-          </SectionCard>
-        )}
-
-        {plain && (
-          <SectionCard
-            className="mb-5"
-            header={<span className="text-xs font-medium text-zinc-400">{t("minimessage.plainText")}</span>}
-            bodyClassName="px-5 py-3.5"
-          >
-            <p className="text-sm text-zinc-500 font-mono break-all leading-relaxed">{plain}</p>
-          </SectionCard>
-        )}
-
-        <details className="group">
-          <summary className="cursor-pointer text-xs text-zinc-600 hover:text-zinc-400 transition-colors list-none flex items-center gap-1.5 select-none">
-            <svg className="h-3 w-3 transition-transform group-open:rotate-90 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
-            {t("minimessage.tagRef")}
-          </summary>
-          <SectionCard className="mt-2" bodyClassName="p-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2 gap-x-4 text-xs font-mono">
-              {TAG_REF.map(([tag, desc]) => (
-                <div key={tag} className="flex items-center gap-2">
-                  <span className="text-primary shrink-0">{tag}</span>
-                  <span className="text-zinc-600">{desc}</span>
-                </div>
-              ))}
+              </div>
+              <p className="text-xs sm:text-sm text-indigo-300 font-mono break-all leading-relaxed bg-[#09090c] p-3.5 rounded-2xl mt-2">{legacy}</p>
             </div>
-          </SectionCard>
-        </details>
+          )}
+
+          {plain && (
+            <div className="rounded-[2.5rem] bg-[#111115] p-6 flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-semibold text-zinc-300">{t("minimessage.plainText") || "Düz Metin"}</span>
+                <CopyButton textToCopy={plain} successMessage={t("common.copied")} className="rounded-xl bg-white/[0.05] hover:bg-white/[0.1] px-3 py-1.5 text-xs text-zinc-200 hover:text-white transition-colors">
+                  {t("common.copy")}
+                </CopyButton>
+              </div>
+              <p className="text-xs sm:text-sm text-zinc-100 font-mono break-all leading-relaxed bg-[#09090c] p-3.5 rounded-2xl mt-2">{plain}</p>
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-[2.5rem] bg-[#111115] p-6 sm:p-8">
+          <details className="group">
+            <summary className="cursor-pointer text-xs font-semibold text-zinc-300 hover:text-white transition-colors list-none flex items-center justify-between select-none">
+              <span>{t("minimessage.tagRef") || "Etiket Referansı"}</span>
+              <svg className="h-4 w-4 transition-transform group-open:rotate-90 text-zinc-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+              </svg>
+            </summary>
+            <div className="mt-5 pt-4 border-t border-white/[0.04]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-xs font-mono">
+                {TAG_REF.map(([tag, desc]) => (
+                  <div key={tag} className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.02]">
+                    <span className="text-indigo-400 font-bold">{tag}</span>
+                    <span className="text-zinc-200 font-sans">{desc}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </details>
+        </div>
 
       </motion.div>
     </div>

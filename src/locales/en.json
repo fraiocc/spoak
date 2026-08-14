@@ -8,19 +8,16 @@
     "mcping": "Server Status",
     "minimessage": "MiniMessage",
     "smalltext": "Small Text",
-    "seedmap": "Seed Map",
     "settings": "Settings",
     "nethercoords": "Nether Coords",
     "playerprofile": "Player Profile",
     "servericon": "Server Icon",
     "givecmd": "Give Command",
     "motd": "MOTD Generator",
+    "advancement": "Advancement Generator",
     "about": "About",
-    "sponsor": "Sponsor",
     "docs": "API Docs",
-    "status": "Status",
-    "marketplace": "Marketplace",
-    "advancement": "Advancement Generator"
+    "status": "Status"
   },
   "hero": {
     "badge": "Minecraft Utility Suite",
@@ -41,9 +38,7 @@
     "playerprofile": "Player UUID & skin lookup",
     "servericon": "64×64 server icon generator",
     "givecmd": "Command builder with enchantments",
-    "seedmap": "Biome visualization tool",
-    "motd": "Server MOTD creator",
-    "advancement": "Create custom advancements"
+    "motd": "Server MOTD creator"
   },
   "features": {
     "title": "Everything you need",
@@ -86,17 +81,9 @@
         "title": "Give Command",
         "description": "Build a /give command with enchantments for any Minecraft version."
       },
-      "seedmap": {
-        "title": "Seed Map",
-        "description": "Visualize biome distribution for any Minecraft seed. Enter a seed and generate the map."
-      },
       "motd": {
         "title": "MOTD Generator",
         "description": "Create server MOTD with colors and formatting. Live preview included."
-      },
-      "advancement": {
-        "title": "Advancement Generator",
-        "description": "Create custom Minecraft advancements with a visual builder and generate datapack JSON."
       }
     }
   },
@@ -134,21 +121,30 @@
   "bat": {
     "badge": "BAT Generator",
     "title": "Start Script Generator",
-    "description": "Generate an optimized Windows start script for your Minecraft server.",
-    "serverType": "Server Type",
+    "description": "Generate optimized Windows and Linux startup scripts for your Minecraft server.",
+    "osLabel": "Operating System",
+    "serverType": "Server Software",
+    "jarNameLabel": "Jar File Name",
+    "jarNamePlaceholder": "e.g. server.jar or paper.jar",
+    "autoRestart": "Auto-Restart Loop",
+    "autoRestartDesc": "Automatically restarts the server when it crashes or stops.",
     "version": "Minecraft Version",
     "ram": "RAM Allocation",
     "preview": "start.bat",
-    "downloadBtn": "Download start.bat"
+    "downloadBtn": "Download Script"
   },
   "serverjars": {
     "badge": "Server Jars",
     "title": "Download Server Jars",
-    "description": "Browse and download Paper and Leaf server builds.",
+    "description": "Browse and download Paper, Purpur, Folia and Leaf server builds.",
     "versionLabel": "Minecraft Version",
+    "channelLabel": "Channel",
+    "allChannels": "All",
+    "stableChannel": "Release (Stable)",
+    "experimentalChannel": "Beta / Snapshot",
     "loadingVersions": "Loading versions...",
     "loadingBuilds": "Fetching builds...",
-    "noBuilds": "Select a version to see builds.",
+    "noBuilds": "No builds found matching this criteria.",
     "errorVersions": "Failed to load versions. Make sure the backend is running.",
     "errorBuilds": "No builds found for this version.",
     "builds": "build",
@@ -170,15 +166,7 @@
     "software": "Software",
     "protocol": "Protocol",
     "latency": "Latency",
-    "onlinePlayers": "Online Players",
-    "errorBackend": "Failed to reach the backend. Make sure it's running.",
-    "showWidget": "Show Widget",
-    "widgetTitle": "Server Status Widget",
-    "widgetDesc": "Embed this widget on your website to display live server status.",
-    "widgetPreview": "Preview",
-    "widgetCode": "Embed Code",
-    "widgetCopied": "Widget code copied to clipboard",
-    "widgetAutoUpdate": "* Widget auto-updates every 10 minutes"
+    "errorBackend": "Failed to reach the backend. Make sure it's running."
   },
   "minimessage": {
     "badge": "MiniMessage",
@@ -210,19 +198,19 @@
   },
   "about": {
     "badge": "About Spoak",
-    "title": "Built for the Minecraft community",
-    "description": "Spoak is a free, open-source collection of utility tools for Minecraft server administrators and players. No ads, no login, no nonsense.",
+    "title": "Crafted for the Minecraft Community",
+    "description": "Spoak is a modern, high-performance, open-source Minecraft utility tool suite built for server administrators, developers, and players.",
     "openSource": "Open Source",
-    "openSourceDesc": "Spoak is fully open source. The code is on GitHub — contributions, bug reports and feature requests are always welcome.",
-    "heranw": "A Fraio Project",
-    "heranwDesc": "Spoak is developed for the Fraio community. Fraio is a premier 1.21.4 Towny Minecraft server.",
+    "openSourceDesc": "Spoak is fully open source. Hosted on GitHub — contributions, bug reports, and suggestions are always welcome.",
+    "heranw": "Fraio Ecosystem",
+    "heranwDesc": "Spoak is maintained and evolved by the Fraio community to empower Minecraft tooling.",
     "community": "Community Driven",
-    "communityDesc": "Every tool on Spoak was built from real needs in the Minecraft community. Have an idea? Open an issue.",
+    "communityDesc": "Every tool is designed from real server needs, refined for performance and ease of use.",
     "viewGithub": "View on GitHub",
-    "visitHeraNW": "Join Fraio",
+    "visitHeraNW": "Fraio Website",
     "tagline": "Spoak is a Fraio project —",
-    "taglineSuffix": "supported by the community, free forever.",
-    "techStack": "Tech Stack"
+    "taglineSuffix": "built for the community, forever free.",
+    "techStack": "Technology Stack"
   },
   "nethercoords": {
     "badge": "Nether Coords",
@@ -240,7 +228,13 @@
     "howDesc": "The Nether is 8× smaller — 1 block in the Nether equals 8 blocks in the Overworld.",
     "formulaOwToN": "OW → Nether: X ÷ 8, Z ÷ 8",
     "formulaNToOw": "Nether → OW: X × 8, Z × 8",
-    "yNote": "Y coordinate does not scale between dimensions."
+    "yNote": "Y-axis (height) is never scaled between dimensions.",
+    "distanceTitle": "3D Distance Calculator",
+    "distanceDesc": "Check how far apart two portals or locations are.",
+    "locationA": "Location A",
+    "locationB": "Location B",
+    "distanceBetween": "Distance between points",
+    "blocks": "blocks"
   },
   "playerprofile": {
     "badge": "Player Profile",
@@ -306,7 +300,11 @@
     "copyCommand": "Copy Command",
     "commandCopied": "Command copied",
     "loadingVersions": "Loading versions...",
-    "errorVersions": "Failed to load versions."
+    "errorVersions": "Failed to load versions.",
+    "loreLabel": "Item Lore",
+    "lorePlaceholder": "Enter lore here...\nEach line is a new lore line.",
+    "unbreakableLabel": "Unbreakable",
+    "unbreakableDesc": "Item will never lose durability."
   },
   "sidebar": {
     "favorites": "Favorites",
@@ -333,51 +331,6 @@
       "doc": "Doc"
     }
   },
-  "sponsors": {
-    "badge": "Sponsors",
-    "title": "Support Spoak",
-    "description": "Spoak is free and open source. If you find it useful, consider sponsoring to help keep it running and growing.",
-    "whyTitle": "Why sponsor?",
-    "whyDesc": "Your support helps cover server costs and development time, and keeps Spoak ad-free for everyone.",
-    "perks": [
-      "Keep Spoak free and ad-free",
-      "Support ongoing development",
-      "Get your name listed as a sponsor",
-      "Help us add more tools"
-    ],
-    "cta": "Sponsor on GitHub",
-    "cryptoTitle": "Crypto donations",
-    "cryptoDesc": "You can also support via cryptocurrency. Click the button to copy the address.",
-    "cryptoCopied": "Address copied!",
-    "donateBtn": "Donate with Crypto",
-    "donateTitle": "Crypto Donation",
-    "network": "Network",
-    "address": "Address",
-    "openWallet": "Open Wallet",
-    "qrHint": "Scan QR with your mobile wallet or click Open Wallet on desktop",
-    "connectWallet": "Connect Wallet",
-    "connectToSend": "Connect your wallet to send ETH directly",
-    "balance": "Balance",
-    "send": "Send",
-    "sending": "Sending...",
-    "txSuccess": "Transaction sent!",
-    "txError": "Transaction failed",
-    "thanks": "Thank you to everyone who supports this project ♥"
-  },
-  "seedmap": {
-    "badge": "Seed Map",
-    "title": "Seed Map Viewer",
-    "description": "Visualize biome distribution for any Minecraft seed. Enter a seed and generate the map.",
-    "betaWarning": "This tool is currently in beta and may experience performance issues. We're actively working on optimizations to improve speed and stability.",
-    "seedLabel": "Seed",
-    "seedPlaceholder": "e.g. -4804349823814383506",
-    "versionLabel": "MC Version",
-    "generateBtn": "Generate",
-    "placeholder": "Enter a seed and click Generate",
-    "orbitHint": "Drag to pan · Scroll to zoom",
-    "structures": "Structures",
-    "error": "Failed to generate map. Make sure the backend is running."
-  },
   "motd": {
     "badge": "MOTD Generator",
     "title": "Server MOTD Generator",
@@ -398,29 +351,17 @@
     "examples": "Example",
     "selectFirst": "Select some text first to apply formatting"
   },
-  "marketplace": {
-    "badge": "Marketplace",
-    "title": "Plugin Marketplace",
-    "description": "Browse Minecraft plugins from Modrinth. Click any plugin to view it on Modrinth.",
-    "searchPlaceholder": "Search plugins...",
-    "searchBtn": "Search",
-    "showing": "Showing {{from}}–{{to}} of {{total}} plugins",
-    "downloads": "Downloads",
-    "follows": "Follows",
-    "sort": {
-      "relevance": "Relevance",
-      "downloads": "Most Downloaded",
-      "follows": "Most Followed",
-      "newest": "Newest",
-      "updated": "Recently Updated"
-    },
-    "downloadTitle": "Download",
-    "gameVersion": "Game Version",
-    "selectGameVersion": "Select version",
-    "software": "Software (Loader)",
-    "selectSoftware": "Select loader",
-    "downloadBtn": "Download",
-    "noVersionFound": "No matching version found"
+  "news": {
+    "badge": "New Feature",
+    "advancementTitle": "Advancement",
+    "advancementHighlight": "Generator",
+    "featureVisual": "Visual advancement builder",
+    "featureZip": "Direct ZIP download",
+    "featureNoCoding": "No coding required",
+    "cardSubtitle": "Datapack JSON builder"
+  },
+  "advancement": {
+    "description": "Create custom Minecraft advancements and generate datapack JSON."
   },
   "cli": {
     "badge": "New · v0.1.0",
@@ -455,12 +396,13 @@
     "refresh": "Refresh",
     "autoRefresh": "Auto-refreshes every 5 minutes",
     "services": {
-      "health":   { "label": "Backend Health",   "description": "Core API server" },
+      "health":   { "label": "API Health",       "description": "Next.js API Route handler" },
       "versions": { "label": "Mojang Versions",  "description": "Minecraft version list from Mojang" },
       "paper":    { "label": "PaperMC API",       "description": "Paper server builds" },
+      "folia":    { "label": "Folia API",         "description": "Folia server builds" },
+      "purpur":   { "label": "Purpur API",        "description": "Purpur server builds" },
       "leaf":     { "label": "Leaf API",          "description": "Leaf server builds" },
-      "mcping":   { "label": "MC Ping",           "description": "Minecraft server ping endpoint" },
-      "seedmap":  { "label": "Seed Map",          "description": "Biome tile generation (cubiomes)" }
+      "mcping":   { "label": "MC Ping",           "description": "Minecraft server ping endpoint" }
     }
   },
   "errors": {
@@ -486,12 +428,11 @@
     "params": "Parameters",
     "example": "Example",
     "techStack": "Tech Stack",
-    "techDesc": "The backend is built with Rust using Axum, Tokio and Reqwest. It proxies requests to Mojang, PaperMC and Leaf APIs.",
+    "techDesc": "The API is built natively using Next.js App Router Route Handlers with TypeScript. It provides fast caching and proxies requests to Mojang, PaperMC, Purpur and Leaf APIs.",
     "sections": {
       "serverjars": "Server Jars",
       "mcping": "Server Ping",
-      "player": "Player Profile",
-      "seedmap": "Seed Map"
+      "player": "Player Profile"
     },
     "endpoints": {
       "versions": {
@@ -533,7 +474,7 @@
     },
     "paramHost": "Server hostname or IP",
     "paramPort": "Server port (default: 25565)",
-    "paramVersion": "Minecraft version (e.g. 1.21.4)",
+    "paramVersion": "Minecraft version (e.g. 26.2)",
     "paramUsername": "Minecraft username",
     "paramSeed": "Numeric seed or string (auto-hashed)",
     "paramX": "Center X coordinate (block)",
@@ -543,35 +484,5 @@
     "envTitle": "Environment Variables",
     "envPort": "Port the server listens on",
     "envDefault": "Default"
-  },
-  "advancement": {
-    "badge": "Advancement",
-    "title": "Advancement Generator",
-    "description": "Create custom Minecraft advancements and generate datapack JSON.",
-    "idLabel": "Advancement ID",
-    "idPlaceholder": "e.g. my_pack:root",
-    "titleLabel": "Title",
-    "titlePlaceholder": "e.g. Adventure Time",
-    "descLabel": "Description",
-    "descPlaceholder": "e.g. Explore the world",
-    "iconLabel": "Icon (Item ID)",
-    "iconPlaceholder": "e.g. diamond_sword",
-    "frameLabel": "Frame Type",
-    "frameTask": "Task",
-    "frameGoal": "Goal",
-    "frameChallenge": "Challenge",
-    "bgLabel": "Background Texture",
-    "bgOptional": "(optional, root only)",
-    "bgPlaceholder": "e.g. minecraft:textures/gui/advancements/backgrounds/stone.png",
-    "toastLabel": "Show Toast",
-    "toastDesc": "Show popup in top right corner",
-    "announceLabel": "Announce to Chat",
-    "announceDesc": "Show message in chat when completed",
-    "hiddenLabel": "Hidden",
-    "hiddenDesc": "Hide until completed",
-    "jsonLabel": "Datapack JSON",
-    "copyJson": "Copy JSON",
-    "jsonCopied": "JSON copied to clipboard",
-    "downloadZip": "Download as Datapack (.zip)"
   }
 }

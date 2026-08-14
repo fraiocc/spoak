@@ -2,9 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { Button } from "@/components/ui/Button";
 
 export default function NotFound() {
   const { t } = useTranslation();
@@ -12,52 +12,37 @@ export default function NotFound() {
   React.useEffect(() => { setMounted(true); }, []);
 
   return (
-    <div className="relative flex min-h-[calc(100vh-80px)] flex-col items-center justify-center px-6 overflow-hidden">
-      
-      {/* Background Glow */}
-      <div className="absolute inset-0 -z-10 pointer-events-none flex items-center justify-center">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] mix-blend-screen opacity-50" />
-      </div>
-
+    <div className="flex min-h-[calc(100vh-120px)] flex-col items-center justify-center px-4 sm:px-6">
       <motion.div
-        initial={{ opacity: 0, y: 20, scale: 0.95 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 w-full max-w-lg"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] as [number, number, number, number] }}
+        className="w-full max-w-md"
       >
-        <div className="glass-panel-heavy border border-glass-border rounded-[2.5rem] p-10 sm:p-14 flex flex-col items-center text-center shadow-[0_8px_32px_rgba(111,81,218,0.15)] relative overflow-hidden">
-          
-          <motion.div
-            initial={{ rotate: -10, scale: 0.8 }}
-            animate={{ rotate: 0, scale: 1 }}
-            transition={{ type: "spring", stiffness: 100, delay: 0.2 }}
-            className="mb-8"
-          >
-            <Image src="/spoak.svg" alt="Spoak" width={72} height={72} className="opacity-90 drop-shadow-[0_0_20px_rgba(111,81,218,0.5)]" />
-          </motion.div>
-
-          <div className="relative mb-6">
-            <h1 className="text-[7rem] sm:text-[9rem] font-black text-transparent bg-clip-text bg-gradient-to-b from-white/10 to-white/0 select-none leading-none tracking-tighter mix-blend-overlay">
-              404
-            </h1>
-            <div className="absolute inset-0 flex items-center justify-center pointer-events-none mt-2">
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight drop-shadow-md">
-                {mounted ? t("errors.notFound") : "Not found"}
-              </h2>
-            </div>
+        <div className="rounded-[2.5rem] bg-[#111115] p-8 sm:p-12 flex flex-col items-center text-center shadow-2xl shadow-black/40 relative overflow-hidden">
+          <div className="mb-6 p-4 rounded-3xl bg-white/[0.03]">
+            <Image src="/spoak.svg" alt="Spoak" width={56} height={56} className="shrink-0" />
           </div>
 
-          <p className="text-base text-zinc-400 max-w-[320px] mb-10 leading-relaxed font-light">
-            {mounted ? t("errors.notFoundDesc") : "The page you are looking for does not exist."}
+          <span className="inline-flex items-center gap-2 rounded-full bg-rose-500/10 px-3 py-1 text-xs font-semibold text-rose-400 mb-3">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+            404 Error
+          </span>
+
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2">
+            {mounted ? t("errors.notFound") : "Sayfa Bulunamadı"}
+          </h1>
+
+          <p className="text-sm text-zinc-300 max-w-[280px] mb-8 leading-relaxed">
+            {mounted ? t("errors.notFoundDesc") : "Aradığın sayfa mevcut değil ya da taşınmış olabilir."}
           </p>
 
-          <Button
+          <Link
             href="/"
-            variant="primary"
-            className="rounded-full px-8 py-3.5 text-[15px] font-semibold shadow-[0_0_20px_rgba(111,81,218,0.3)] hover:shadow-[0_0_30px_rgba(111,81,218,0.5)] transition-all"
+            className="w-full rounded-2xl bg-[#6366f1] hover:bg-[#4f46e5] text-white py-3.5 text-xs font-bold transition-all text-center"
           >
-            {mounted ? t("errors.goHome") : "Return Home"}
-          </Button>
+            {mounted ? t("errors.goHome") : "Ana Sayfaya Dön"}
+          </Link>
         </div>
       </motion.div>
     </div>

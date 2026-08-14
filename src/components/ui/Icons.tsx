@@ -522,3 +522,12 @@ export function IconAward({ className = "h-5 w-5" }: IconProps) {
     </svg>
   );
 }
+
+export function IconPlay({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg className={`shrink-0 ${className}`} {...baseProps}>
+      <polygon points="6 3 20 12 6 21 6 3" />
+    </svg>
+  );
+}
+

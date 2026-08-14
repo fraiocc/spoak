@@ -184,7 +184,7 @@ export function toLegacyHex(spans: MiniSpan[]): string {
   for (const span of spans) {
     let currentFmt = "";
     if (span.color) {
-      const nameMatch = Object.entries(NAMED_COLORS).find(([_, v]) => v.toLowerCase() === span.color!.toLowerCase());
+      const nameMatch = Object.entries(NAMED_COLORS).find(([, v]) => v.toLowerCase() === span.color!.toLowerCase());
       if (nameMatch) {
         currentFmt += NAMED_TO_LEGACY[nameMatch[0]] || "";
       } else {
