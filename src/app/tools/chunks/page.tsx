@@ -6,7 +6,20 @@ import { ToolShell } from "@/components/tools/ToolShell";
 import { CopyButton } from "@/components/tools/CopyButton";
 import { Panel } from "@/components/ui/Panel";
 import { Slider } from "@/components/ui/Slider";
+import { CategoryTabs, type TabOption } from "@/components/ui/CategoryTabs";
 import { cn } from "@/lib/utils";
+
+type PluginProfile = "vanilla" | "light" | "medium" | "heavy";
+
+const PROFILE_WEIGHTS: Record<
+  PluginProfile,
+  { baseMb: number; perPlayerMb: number; worldMb: number }
+> = {
+  vanilla: { baseMb: 1200, perPlayerMb: 55, worldMb: 120 },
+  light: { baseMb: 1800, perPlayerMb: 65, worldMb: 160 },
+  medium: { baseMb: 3000, perPlayerMb: 85, worldMb: 220 },
+  heavy: { baseMb: 4800, perPlayerMb: 110, worldMb: 300 },
+};
 
 export default function ChunksCalculatorPage() {
   const { t } = useTranslation();
@@ -14,21 +27,33 @@ export default function ChunksCalculatorPage() {
   const [viewDist, setViewDist] = useState(10);
   const [simDist, setSimDist] = useState(6);
   const [worlds, setWorlds] = useState(3);
+  const [profile, setProfile] = useState<PluginProfile>("medium");
 
   const effectiveSim = Math.min(simDist, viewDist);
   const chunksPerPlayer = (2 * viewDist + 1) ** 2;
   const simChunksPerPlayer = (2 * effectiveSim + 1) ** 2;
-  const spawnChunks = worlds * 289;
-  const estimatedLoaded = Math.round(spawnChunks + players * chunksPerPlayer * 0.68);
-  const estimatedRamGb = Math.max(
-    2,
-    Math.ceil(2 + players * 0.08 + (estimatedLoaded / 10000) * 1.6)
-  );
+  const viewOnlyPerPlayer = Math.max(0, chunksPerPlayer - simChunksPerPlayer);
+
+  const overlap = players <= 1 ? 1 : 0.68;
+  const totalSimChunks = Math.round(players * simChunksPerPlayer * overlap);
+  const totalViewOnlyChunks = Math.round(players * viewOnlyPerPlayer * overlap);
+  const estimatedLoaded = totalSimChunks + totalViewOnlyChunks;
+
+  const weights = PROFILE_WEIGHTS[profile];
+  const rawMb =
+    weights.baseMb +
+    worlds * weights.worldMb +
+    players * weights.perPlayerMb +
+    totalSimChunks * 0.38 +
+    totalViewOnlyChunks * 0.16;
+
+  const minRamGb = Math.max(2, Math.ceil((rawMb * 1.15) / 1024));
+  const maxRamGb = Math.max(minRamGb + 2, Math.ceil((rawMb * 1.32) / 1024));
 
   const loadLevel =
-    estimatedLoaded < 8000
+    totalSimChunks < 3500 && estimatedLoaded < 9000
       ? { label: t("chunks.loadLow"), color: "text-emerald-400" }
-      : estimatedLoaded < 22000
+      : totalSimChunks < 8500 && estimatedLoaded < 22000
         ? { label: t("chunks.loadMedium"), color: "text-amber-400" }
         : { label: t("chunks.loadHigh"), color: "text-red-400" };
 
@@ -41,6 +66,13 @@ export default function ChunksCalculatorPage() {
       ].join("\n"),
     [players, viewDist, effectiveSim]
   );
+
+  const profileTabs: TabOption<PluginProfile>[] = [
+    { id: "vanilla", label: t("chunks.profileVanilla") },
+    { id: "light", label: t("chunks.profileLight") },
+    { id: "medium", label: t("chunks.profileMedium") },
+    { id: "heavy", label: t("chunks.profileHeavy") },
+  ];
 
   const gridRadius = Math.min(viewDist, 12);
   const simGridRadius = Math.min(effectiveSim, gridRadius);
@@ -56,7 +88,7 @@ export default function ChunksCalculatorPage() {
           {[
             { label: t("chunks.perPlayer"), value: chunksPerPlayer.toLocaleString(), tone: "text-[var(--label)]" },
             { label: t("chunks.totalChunks"), value: estimatedLoaded.toLocaleString(), tone: "text-[var(--label)]" },
-            { label: t("chunks.recommendedRam"), value: `${estimatedRamGb} GB`, tone: "text-[var(--label)]" },
+            { label: t("chunks.recommendedRam"), value: `${minRamGb}–${maxRamGb} GB`, tone: "text-[var(--label)]" },
             { label: t("chunks.loadLevel"), value: loadLevel.label, tone: loadLevel.color },
           ].map((stat) => (
             <Panel key={stat.label} className="rounded-[24px] p-5 space-y-1.5">
@@ -72,6 +104,18 @@ export default function ChunksCalculatorPage() {
 
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           <Panel className="rounded-[28px] p-5 sm:p-7 space-y-6 lg:col-span-7">
+            <div className="space-y-2.5">
+              <p className="text-[13px] font-medium text-[var(--label-secondary)]">
+                {t("chunks.pluginProfile")}
+              </p>
+              <CategoryTabs
+                tabs={profileTabs}
+                value={profile}
+                onChange={setProfile}
+                layoutId="chunks-profile-pill"
+              />
+            </div>
+
             <Slider
               label={t("chunks.players")}
               value={players}
