@@ -1,272 +1,258 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, type FormEvent } from "react";
+import { Download, ExternalLink, Loader2, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { api, PlayerProfile } from "@/lib/api";
-import { IconDownload } from "@/components/ui/Icons";
-import { CopyButton } from "@/components/ui/CopyButton";
+import { ToolShell } from "@/components/tools/ToolShell";
+import { CopyButton } from "@/components/tools/CopyButton";
+import { SkinCanvas } from "@/components/tools/SkinCanvas";
 import { Button } from "@/components/ui/Button";
-import { SectionCard, Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
+import { Panel } from "@/components/ui/Panel";
+import { useToast } from "@/components/ui/Toast";
+import { CategoryTabs, type TabOption } from "@/components/ui/CategoryTabs";
+import { computeOfflineUuid } from "@/lib/offlineUuid";
 
-function InfoRow({ label, value, onCopy, copyLabel }: { label: string; value: string; onCopy?: () => void; copyLabel?: string }) {
-  return (
-    <div className="flex items-center justify-between py-3 border-b border-white/[0.04] last:border-0">
-      <span className="text-xs text-zinc-400 shrink-0 w-28">{label}</span>
-      <span className="text-sm text-white font-mono truncate flex-1 text-right">{value}</span>
-      {onCopy && (
-        <CopyButton onCopyAction={onCopy} className="ml-3 shrink-0 text-xs text-zinc-400 hover:text-white transition-colors">
-          {copyLabel}
-        </CopyButton>
-      )}
-    </div>
-  );
+interface PlayerProfileData {
+  uuid: string;
+  uuid_formatted: string;
+  username: string;
+  skin_url: string | null;
+  cape_url: string | null;
+  skin_model: string;
 }
 
-function HeadCanvas({ skinUrl }: { skinUrl: string | null }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rendererRef = useRef<import("@/lib/headRenderer").SkinHeadRenderer | null>(null);
-  const [isReady, setIsReady] = useState(false);
+type SkinSide = "front" | "back";
 
-  useEffect(() => {
-    if (!containerRef.current) return;
-    let mounted = true;
-    let renderer: import("@/lib/headRenderer").SkinHeadRenderer;
-
-    import("@/lib/headRenderer")
-      .then(({ SkinHeadRenderer }) => {
-        if (!mounted || !containerRef.current) return;
-        renderer = new SkinHeadRenderer(containerRef.current);
-        rendererRef.current = renderer;
-        setIsReady(true);
-      })
-      .catch((err) => {
-        console.error("HeadCanvas load error:", err);
-      });
-
-    return () => {
-      mounted = false;
-      if (renderer) {
-        renderer.dispose();
-        rendererRef.current = null;
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (isReady && skinUrl && rendererRef.current) {
-      rendererRef.current.loadSkin(skinUrl);
-    }
-  }, [skinUrl, isReady]);
-
-  return <div ref={containerRef} className="h-full w-full" />;
-}
-
-function BodyCanvas({ skinUrl, capeUrl, model }: { skinUrl: string | null; capeUrl: string | null; model: string }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const rendererRef = useRef<import("@/lib/skinRenderer").SkinRenderer | null>(null);
-  const [isReady, setIsReady] = useState(false);
-
-  useEffect(() => {
-    if (!containerRef.current) return;
-    let mounted = true;
-    let renderer: import("@/lib/skinRenderer").SkinRenderer;
-
-    import("@/lib/skinRenderer")
-      .then(({ SkinRenderer }) => {
-        if (!mounted || !containerRef.current) return;
-        renderer = new SkinRenderer(containerRef.current);
-        rendererRef.current = renderer;
-        setIsReady(true);
-      })
-      .catch((err) => {
-        console.error("BodyCanvas load error:", err);
-      });
-
-    return () => {
-      mounted = false;
-      if (renderer) {
-        renderer.dispose();
-        rendererRef.current = null;
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!isReady || !rendererRef.current || !skinUrl) return;
-    const renderer = rendererRef.current;
-    
-    renderer.setModelType(model === "slim" ? "alex" : "steve");
-    renderer.loadSkin(skinUrl);
-    
-    if (capeUrl) {
-      renderer.loadCape(capeUrl);
-    }
-  }, [skinUrl, capeUrl, model, isReady]);
-
-  return <div ref={containerRef} className="h-full w-full" />;
-}
+const PRESETS = ["Notch", "jeb_", "Dinnerbone", "Technoblade"] as const;
 
 export default function PlayerProfilePage() {
   const { t } = useTranslation();
-  const [input, setInput] = useState("");
+  const toast = useToast();
+  const [username, setUsername] = useState("");
   const [loading, setLoading] = useState(false);
-  const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [profile, setProfile] = useState<PlayerProfileData | null>(null);
+  const [side, setSide] = useState<SkinSide>("front");
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const name = input.trim();
-    if (!name) return;
-    setLoading(true); setError(null); setProfile(null);
+  async function lookup(name: string) {
+    const clean = name.trim();
+    if (!clean) return;
+    setUsername(clean);
+    setLoading(true);
+    setError(null);
     try {
-      const data = await api.player(name);
+      const res = await fetch(`/api/player/${encodeURIComponent(clean)}`);
+      const data = (await res.json()) as PlayerProfileData & { error?: string };
+      if (!res.ok) throw new Error(data.error || t("common.error"));
       setProfile(data);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "";
-      setError(
-        msg.includes("404") || msg.includes("not found")
-          ? t("playerprofile.notFound", { name })
-          : t("playerprofile.errorBackend")
-      );
+    } catch (err) {
+      const msg = (err as Error).message || t("common.error");
+      setProfile(null);
+      setError(msg);
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  const copyInfo = (val: string) => {
-    navigator.clipboard.writeText(val);
-  };
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    void lookup(username);
+  }
 
-  const handleDownload = async (url: string, filename: string) => {
-    try {
-      const res = await fetch(url);
-      const blob = await res.blob();
-      const blobUrl = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = blobUrl;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(blobUrl);
-    } catch {
-      window.open(url, "_blank");
-    }
-  };
+  const headCommand = profile
+    ? `/give @p minecraft:player_head[profile={name:"${profile.username}"}]`
+    : "";
+  const liveOfflineUuid = username.trim() ? computeOfflineUuid(username.trim()) : "";
+  const profileOfflineUuid = profile ? computeOfflineUuid(profile.username) : "";
+
+  const sideTabs: TabOption<SkinSide>[] = [
+    { id: "front", label: t("playerprofile.front") },
+    { id: "back", label: t("playerprofile.back") },
+  ];
 
   return (
-    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+    <ToolShell toolKey="playerprofile">
+      <div className="space-y-4">
+        <Panel className="rounded-[28px] p-5 sm:p-7 space-y-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+            <Input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              placeholder={t("playerprofile.placeholder")}
+              icon={<Search className="h-4 w-4" />}
+              className="font-mono"
+            />
+            <Button type="submit" variant="primary" size="lg" disabled={loading} className="shrink-0">
+              <span className="inline-flex items-center gap-2">
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>{loading ? t("playerprofile.searching") : t("playerprofile.lookup")}</span>
+              </span>
+            </Button>
+          </form>
 
-        <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            {t("playerprofile.badge")}
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("playerprofile.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-300">{t("playerprofile.description")}</p>
-        </div>
+          <div className="flex flex-wrap gap-2">
+            {PRESETS.map((preset) => (
+              <button
+                key={preset}
+                type="button"
+                onClick={() => void lookup(preset)}
+                className="rounded-full bg-white/[0.06] px-3.5 py-1.5 font-mc text-[12px] text-[var(--label-secondary)] transition-colors hover:bg-white/[0.11] hover:text-[var(--label)] cursor-pointer"
+              >
+                {preset}
+              </button>
+            ))}
+          </div>
 
-        <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={t("playerprofile.placeholder")}
-            maxLength={16}
-            className="flex-1 rounded-2xl bg-white/[0.04] hover:bg-white/[0.06] focus:bg-white/[0.08] px-5 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-colors"
-          />
-          <Button
-            variant="primary"
-            type="submit"
-            loading={loading}
-            disabled={!input.trim()}
-            className="rounded-2xl px-6"
-          >
-            {t("playerprofile.lookupBtn")}
-          </Button>
-        </form>
-
-        <AnimatePresence>
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mb-5 rounded-2xl bg-red-500/10 px-5 py-3.5 text-sm text-red-400 font-medium"
-            >
-              {error}
-            </motion.div>
+          {liveOfflineUuid && !profile && (
+            <div className="flex flex-col gap-3 rounded-[22px] bg-black/45 p-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-[12px] font-medium text-[var(--label-tertiary)]">
+                  {t("playerprofile.offlineCalc")}
+                </p>
+                <code className="block font-mono text-[13px] text-[var(--label)] break-all">
+                  {liveOfflineUuid}
+                </code>
+              </div>
+              <CopyButton text={liveOfflineUuid} variant="secondary" size="sm" className="shrink-0" />
+            </div>
           )}
-        </AnimatePresence>
+        </Panel>
 
-        <AnimatePresence>
-          {profile && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-4"
-            >
-              <div className="flex items-stretch gap-4 p-5 rounded-[2.5rem] bg-[#111115] shadow-xl">
-                <div className="h-32 w-32 shrink-0 bg-[#09090c] rounded-2xl overflow-hidden">
-                  <HeadCanvas skinUrl={profile.skin_url} />
+        {error && (
+          <Panel className="rounded-[24px] px-6 py-5 text-[14px] text-red-400">
+            {error}
+          </Panel>
+        )}
+
+        {profile && (
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+            <Panel className="rounded-[28px] p-6 sm:p-8 flex flex-col items-center justify-between gap-5 lg:col-span-4">
+              <CategoryTabs
+                tabs={sideTabs}
+                value={side}
+                onChange={setSide}
+                layoutId="skin-side-pill"
+              />
+
+              <div className="flex flex-col items-center gap-4">
+                <div className="flex h-64 w-44 items-center justify-center rounded-[24px] bg-black/55 p-4">
+                  <SkinCanvas
+                    skinUrl={profile.skin_url}
+                    capeUrl={profile.cape_url}
+                    model={profile.skin_model}
+                    mode="body"
+                    side={side}
+                    className="h-56 w-auto [image-rendering:pixelated]"
+                  />
                 </div>
-                <div className="flex-1 flex flex-col justify-center min-w-0">
-                  <p className="text-xl font-bold text-white tracking-tight">{profile.username}</p>
-                  <p className="text-xs text-zinc-400 font-mono mt-0.5 truncate">{profile.uuid_formatted}</p>
-                  <div className="flex gap-2 mt-3 flex-wrap">
-                    <span className="rounded-xl bg-white/[0.05] px-2.5 py-1 text-xs text-zinc-300 capitalize font-medium">
-                      {profile.skin_model}
-                    </span>
-                    {profile.cape_url && (
-                      <span className="rounded-xl bg-indigo-500/10 px-2.5 py-1 text-xs text-indigo-400 font-medium">
-                        {t("playerprofile.hasCape")}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                <div className="h-32 w-24 shrink-0 bg-[#09090c] rounded-2xl overflow-hidden">
-                  <BodyCanvas skinUrl={profile.skin_url} capeUrl={profile.cape_url} model={profile.skin_model} />
+                <div className="text-center space-y-1.5">
+                  <h2 className="font-mc text-[22px] text-[var(--label)]">
+                    {profile.username}
+                  </h2>
+                  <span className="inline-block rounded-full bg-white/[0.07] px-3 py-1 font-mono text-[12px] text-[var(--label-secondary)]">
+                    {profile.skin_model}
+                  </span>
                 </div>
               </div>
 
-              <div className="rounded-[2.5rem] bg-[#111115] p-6 shadow-xl space-y-1">
-                <InfoRow label={t("playerprofile.labelUsername")}  value={profile.username}       onCopy={() => copyInfo(profile.username)} copyLabel={t("common.copy")} />
-                <InfoRow label={t("playerprofile.labelUuid")}      value={profile.uuid_formatted} onCopy={() => copyInfo(profile.uuid_formatted)} copyLabel={t("common.copy")} />
-                <InfoRow label={t("playerprofile.labelUuidRaw")}   value={profile.uuid}           onCopy={() => copyInfo(profile.uuid)} copyLabel={t("common.copy")} />
-                <InfoRow label={t("playerprofile.labelSkinModel")} value={profile.skin_model} />
-                <InfoRow label={t("playerprofile.labelCape")}      value={profile.cape_url ? t("playerprofile.capeYes") : t("playerprofile.capeNone")} />
-              </div>
-
-              <div className={`grid gap-3 ${profile.skin_url && profile.cape_url ? "grid-cols-2" : "grid-cols-1"}`}>
+              <div className="flex flex-wrap justify-center gap-2.5 w-full">
                 {profile.skin_url && (
-                  <button
-                    type="button"
-                    onClick={() => handleDownload(profile.skin_url!, `${profile.username}_skin.png`)}
-                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] active:scale-95 text-xs font-semibold text-zinc-200 hover:text-white transition-all shadow-sm"
+                  <a
+                    href={`/api/player/skin?url=${encodeURIComponent(profile.skin_url)}`}
+                    download={`${profile.username}-skin.png`}
+                    className="ui-button-primary inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13px] font-semibold"
                   >
-                    <IconDownload className="h-4 w-4 text-indigo-400" />
+                    <Download className="h-4 w-4" />
                     <span>{t("playerprofile.downloadSkin")}</span>
-                  </button>
+                  </a>
                 )}
                 {profile.cape_url && (
-                  <button
-                    type="button"
-                    onClick={() => handleDownload(profile.cape_url!, `${profile.username}_cape.png`)}
-                    className="flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] active:scale-95 text-xs font-semibold text-zinc-200 hover:text-white transition-all shadow-sm"
+                  <a
+                    href={profile.cape_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ui-button inline-flex h-11 items-center gap-2 rounded-full px-5 text-[13px] font-semibold"
                   >
-                    <IconDownload className="h-4 w-4 text-indigo-400" />
-                    <span>{t("playerprofile.downloadCape")}</span>
-                  </button>
+                    <ExternalLink className="h-4 w-4" />
+                    <span>{t("playerprofile.openCape")}</span>
+                  </a>
                 )}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
+            </Panel>
+
+            <Panel className="rounded-[28px] p-5 sm:p-7 space-y-5 lg:col-span-8">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[18px]">
+                    <SkinCanvas
+                      skinUrl={profile.skin_url}
+                      model={profile.skin_model}
+                      mode="head"
+                      className="h-20 w-20 [image-rendering:pixelated]"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="font-mc text-[22px] text-[var(--label)]">
+                      {profile.username}
+                    </p>
+                    <p className="text-[13px] text-[var(--label-secondary)]">
+                      {t("playerprofile.model")}:{" "}
+                      <span className="font-mono text-[var(--label)]">{profile.skin_model}</span>
+                    </p>
+                  </div>
+                </div>
+
+                {profile.cape_url && (
+                  <a
+                    href={`/api/player/skin?url=${encodeURIComponent(profile.cape_url)}`}
+                    download={`${profile.username}-cape.png`}
+                    title={t("playerprofile.openCape")}
+                    className="flex items-center gap-3 rounded-[20px] bg-black/50 px-3.5 py-2 transition-colors hover:bg-black/70"
+                  >
+                    <SkinCanvas
+                      skinUrl={profile.skin_url}
+                      capeUrl={profile.cape_url}
+                      model={profile.skin_model}
+                      mode="cape"
+                      className="h-16 w-auto [image-rendering:pixelated]"
+                    />
+                    <span className="text-[12px] font-medium text-[var(--label-secondary)] pr-1">
+                      {t("playerprofile.openCape")}
+                    </span>
+                  </a>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                {[
+                  { label: t("playerprofile.uuid"), value: profile.uuid_formatted },
+                  { label: t("playerprofile.uuidTrimmed"), value: profile.uuid },
+                  { label: t("playerprofile.offlineUuid"), value: profileOfflineUuid },
+                  { label: t("playerprofile.headCommand"), value: headCommand },
+                ].map((row) => (
+                  <div
+                    key={row.label}
+                    className="flex flex-col gap-3 rounded-[22px] bg-black/50 p-4 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-[12px] font-medium text-[var(--label-tertiary)]">
+                        {row.label}
+                      </p>
+                      <code className="block font-mono text-[13px] text-[var(--label)] break-all">
+                        {row.value}
+                      </code>
+                    </div>
+                    <CopyButton text={row.value} variant="secondary" size="sm" className="shrink-0" />
+                  </div>
+                ))}
+              </div>
+            </Panel>
+          </div>
+        )}
+      </div>
+    </ToolShell>
   );
 }

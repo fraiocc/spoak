@@ -36,34 +36,37 @@ export async function GET(
   }
 
   try {
-    const idUrl = `https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(trimmed)}`;
-    const idResp = await fetch(idUrl, {
-      headers: { "User-Agent": "Spoak-Next/1.0" },
-      next: { revalidate: 300 },
-    });
+    const idResp = await fetch(
+      `https://api.mojang.com/users/profiles/minecraft/${encodeURIComponent(trimmed)}`,
+      {
+        headers: { "User-Agent": "Spoak/2.0" },
+        signal: AbortSignal.timeout(6000),
+      }
+    );
 
     if (idResp.status === 404) {
       return NextResponse.json({ error: `Player '${trimmed}' not found` }, { status: 404 });
     }
-
     if (!idResp.ok) {
       return NextResponse.json({ error: "Mojang API error" }, { status: 502 });
     }
 
-    const idData: MojangIdResponse = await idResp.json();
+    const idData = (await idResp.json()) as MojangIdResponse;
     const uuid = idData.id;
 
-    const sessionUrl = `https://sessionserver.mojang.com/session/minecraft/profile/${uuid}`;
-    const sessionResp = await fetch(sessionUrl, {
-      headers: { "User-Agent": "Spoak-Next/1.0" },
-      next: { revalidate: 300 },
-    });
+    const sessionResp = await fetch(
+      `https://sessionserver.mojang.com/session/minecraft/profile/${uuid}`,
+      {
+        headers: { "User-Agent": "Spoak/2.0" },
+        signal: AbortSignal.timeout(6000),
+      }
+    );
 
     if (!sessionResp.ok) {
       return NextResponse.json({ error: "Mojang session server error" }, { status: 502 });
     }
 
-    const session: SessionProfile = await sessionResp.json();
+    const session = (await sessionResp.json()) as SessionProfile;
     const texturesProp = session.properties?.find((p) => p.name === "textures");
 
     let skin_url: string | null = null;
@@ -73,17 +76,21 @@ export async function GET(
     if (texturesProp?.value) {
       try {
         const decoded = Buffer.from(texturesProp.value, "base64").toString("utf-8");
-        const payload: TexturesPayload = JSON.parse(decoded);
+        const payload = JSON.parse(decoded) as TexturesPayload;
         skin_url = payload.textures?.SKIN?.url || null;
         cape_url = payload.textures?.CAPE?.url || null;
         skin_model = payload.textures?.SKIN?.metadata?.model || "classic";
       } catch {
-        // Fallback to classic
+        return NextResponse.json({
+          uuid,
+          uuid_formatted: formatUuid(uuid),
+          username: session.name,
+          skin_url: null,
+          cape_url: null,
+          skin_model: "classic",
+        });
       }
     }
-
-    const avatar_url = `https://crafatar.com/avatars/${uuid}?size=128&overlay`;
-    const body_url = `https://crafatar.com/renders/body/${uuid}?size=256&overlay`;
 
     return NextResponse.json(
       {
@@ -93,8 +100,6 @@ export async function GET(
         skin_url,
         cape_url,
         skin_model,
-        avatar_url,
-        body_url,
       },
       {
         headers: {

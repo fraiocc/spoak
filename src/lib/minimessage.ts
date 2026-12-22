@@ -8,20 +8,49 @@ export interface MiniSpan {
   obfuscated?: boolean;
 }
 
-const NAMED_COLORS: Record<string, string> = {
-  black: "#000000", dark_blue: "#0000AA", dark_green: "#00AA00",
-  dark_aqua: "#00AAAA", dark_red: "#AA0000", dark_purple: "#AA00AA",
-  gold: "#FFAA00", gray: "#AAAAAA", dark_gray: "#555555",
-  blue: "#5555FF", green: "#55FF55", aqua: "#55FFFF",
-  red: "#FF5555", light_purple: "#FF55FF", yellow: "#FFFF55",
+export const NAMED_COLORS: Record<string, string> = {
+  black: "#000000",
+  dark_blue: "#0000AA",
+  dark_green: "#00AA00",
+  dark_aqua: "#00AAAA",
+  dark_red: "#AA0000",
+  dark_purple: "#AA00AA",
+  gold: "#FFAA00",
+  gray: "#AAAAAA",
+  dark_gray: "#555555",
+  blue: "#5555FF",
+  green: "#55FF55",
+  aqua: "#55FFFF",
+  red: "#FF5555",
+  light_purple: "#FF55FF",
+  yellow: "#FFFF55",
   white: "#FFFFFF",
+};
+
+const NAMED_TO_LEGACY: Record<string, string> = {
+  black: "&0",
+  dark_blue: "&1",
+  dark_green: "&2",
+  dark_aqua: "&3",
+  dark_red: "&4",
+  dark_purple: "&5",
+  gold: "&6",
+  gray: "&7",
+  dark_gray: "&8",
+  blue: "&9",
+  green: "&a",
+  aqua: "&b",
+  red: "&c",
+  light_purple: "&d",
+  yellow: "&e",
+  white: "&f",
 };
 
 function lerpHex(a: string, b: string, t: number): string {
   const parse = (h: string) => [
-    parseInt(h.slice(1, 3), 16),
-    parseInt(h.slice(3, 5), 16),
-    parseInt(h.slice(5, 7), 16),
+    Number.parseInt(h.slice(1, 3), 16),
+    Number.parseInt(h.slice(3, 5), 16),
+    Number.parseInt(h.slice(5, 7), 16),
   ];
   const [ar, ag, ab] = parse(a);
   const [br, bg, bb] = parse(b);
@@ -47,49 +76,6 @@ function resolveColor(tag: string): string | undefined {
   return undefined;
 }
 
-export function parseMiniMessage(input: string): MiniSpan[] {
-  const spans: MiniSpan[] = [];
-  const stack: StyleState[] = [];
-
-  let current: StyleState = {
-    bold: false, italic: false, underline: false,
-    strikethrough: false, obfuscated: false,
-  };
-
-  const processed = expandGradients(input);
-
-  const tagRegex = /<(\/?)([^>]+)>/g;
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = tagRegex.exec(processed)) !== null) {
-    if (match.index > lastIndex) {
-      const text = processed.slice(lastIndex, match.index);
-      if (text) spans.push({ text, ...styleSnapshot(current) });
-    }
-    lastIndex = tagRegex.lastIndex;
-
-    const closing = match[1] === "/";
-    const tagContent = match[2].trim();
-
-    if (closing) {
-      if (stack.length > 0) {
-        current = stack.pop()!;
-      }
-    } else {
-      stack.push({ ...current });
-      applyTag(tagContent, current);
-    }
-  }
-
-  if (lastIndex < processed.length) {
-    const text = processed.slice(lastIndex);
-    if (text) spans.push({ text, ...styleSnapshot(current) });
-  }
-
-  return spans;
-}
-
 function styleSnapshot(s: StyleState): Omit<MiniSpan, "text"> {
   return {
     color: s.color,
@@ -103,19 +89,37 @@ function styleSnapshot(s: StyleState): Omit<MiniSpan, "text"> {
 
 function applyTag(tag: string, state: StyleState) {
   const t = tag.toLowerCase();
-  if (t === "bold" || t === "b") { state.bold = true; return; }
-  if (t === "italic" || t === "i" || t === "em") { state.italic = true; return; }
-  if (t === "underlined" || t === "u") { state.underline = true; return; }
-  if (t === "strikethrough" || t === "st") { state.strikethrough = true; return; }
-  if (t === "obfuscated" || t === "obf") { state.obfuscated = true; return; }
+  if (t === "bold" || t === "b") {
+    state.bold = true;
+    return;
+  }
+  if (t === "italic" || t === "i" || t === "em") {
+    state.italic = true;
+    return;
+  }
+  if (t === "underlined" || t === "u") {
+    state.underline = true;
+    return;
+  }
+  if (t === "strikethrough" || t === "st") {
+    state.strikethrough = true;
+    return;
+  }
+  if (t === "obfuscated" || t === "obf") {
+    state.obfuscated = true;
+    return;
+  }
   if (t === "reset") {
-    state.bold = false; state.italic = false; state.underline = false;
-    state.strikethrough = false; state.obfuscated = false;
+    state.bold = false;
+    state.italic = false;
+    state.underline = false;
+    state.strikethrough = false;
+    state.obfuscated = false;
     state.color = undefined;
     return;
   }
   const color = resolveColor(tag);
-  if (color) { state.color = color; return; }
+  if (color) state.color = color;
 }
 
 function expandGradients(input: string): string {
@@ -132,10 +136,11 @@ function expandGradients(input: string): string {
     const args = result.slice(start + "<gradient".length, tagEnd);
     const content = result.slice(tagEnd + 1, closeIdx);
 
-    const colors = args.split(":").map((s: string) => s.trim()).filter(Boolean).map((c: string) => {
-      const resolved = resolveColor(c);
-      return resolved ?? "#ffffff";
-    });
+    const colors = args
+      .split(":")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .map((c) => resolveColor(c) ?? "#ffffff");
 
     let replacement: string;
     if (colors.length < 2) {
@@ -154,7 +159,7 @@ function expandGradients(input: string): string {
           const color = lerpHex(
             colors[Math.min(idx, colors.length - 1)],
             colors[Math.min(idx + 1, colors.length - 1)],
-            localT,
+            localT
           );
           built += `<${color}>${plainText[i]}</${color}>`;
         }
@@ -167,41 +172,75 @@ function expandGradients(input: string): string {
   return result;
 }
 
-export function stripMiniMessage(input: string): string {
-  return input.replace(/<[^>]+>/g, "");
-}
+export function parseMiniMessage(input: string): MiniSpan[] {
+  const spans: MiniSpan[] = [];
+  const stack: StyleState[] = [];
 
-const NAMED_TO_LEGACY: Record<string, string> = {
-  black: "&0", dark_blue: "&1", dark_green: "&2", dark_aqua: "&3", dark_red: "&4",
-  dark_purple: "&5", gold: "&6", gray: "&7", dark_gray: "&8", blue: "&9",
-  green: "&a", aqua: "&b", red: "&c", light_purple: "&d", yellow: "&e", white: "&f"
-};
+  let current: StyleState = {
+    bold: false,
+    italic: false,
+    underline: false,
+    strikethrough: false,
+    obfuscated: false,
+  };
+
+  const processed = expandGradients(input);
+  const tagRegex = /<(\/?)([^>]+)>/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = tagRegex.exec(processed)) !== null) {
+    if (match.index > lastIndex) {
+      const text = processed.slice(lastIndex, match.index);
+      if (text) spans.push({ text, ...styleSnapshot(current) });
+    }
+    lastIndex = tagRegex.lastIndex;
+
+    const closing = match[1] === "/";
+    const tagContent = match[2].trim();
+
+    if (closing) {
+      if (stack.length > 0) current = stack.pop()!;
+    } else {
+      stack.push({ ...current });
+      applyTag(tagContent, current);
+    }
+  }
+
+  if (lastIndex < processed.length) {
+    const text = processed.slice(lastIndex);
+    if (text) spans.push({ text, ...styleSnapshot(current) });
+  }
+
+  return spans;
+}
 
 export function toLegacyHex(spans: MiniSpan[]): string {
   let result = "";
   let lastColor = "";
 
   for (const span of spans) {
-    let currentFmt = "";
+    let fmt = "";
     if (span.color) {
-      const nameMatch = Object.entries(NAMED_COLORS).find(([, v]) => v.toLowerCase() === span.color!.toLowerCase());
+      const nameMatch = Object.entries(NAMED_COLORS).find(
+        ([, v]) => v.toLowerCase() === span.color!.toLowerCase()
+      );
       if (nameMatch) {
-        currentFmt += NAMED_TO_LEGACY[nameMatch[0]] || "";
+        fmt += NAMED_TO_LEGACY[nameMatch[0]] || "";
       } else {
-        currentFmt += `&#${span.color.replace("#", "").toLowerCase()}`;
+        fmt += `&#${span.color.replace("#", "").toLowerCase()}`;
       }
     } else if (lastColor) {
-      currentFmt += "&r"; 
+      fmt += "&r";
     }
-    
-    if (span.bold) currentFmt += "&l";
-    if (span.italic) currentFmt += "&o";
-    if (span.underline) currentFmt += "&n";
-    if (span.strikethrough) currentFmt += "&m";
-    if (span.obfuscated) currentFmt += "&k";
 
-    result += currentFmt + span.text;
-    
+    if (span.bold) fmt += "&l";
+    if (span.italic) fmt += "&o";
+    if (span.underline) fmt += "&n";
+    if (span.strikethrough) fmt += "&m";
+    if (span.obfuscated) fmt += "&k";
+
+    result += fmt + span.text;
     if (span.color) lastColor = span.color;
   }
   return result;

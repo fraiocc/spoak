@@ -1,91 +1,115 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { IconCheckCircle, IconXCircle, IconInfoCircle } from "@/components/ui/Icons";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { AlertCircle, CheckCircle2, Info } from "lucide-react";
 
-interface Toast {
+type ToastKind = "success" | "error" | "info";
+
+interface ToastItem {
   id: number;
+  kind: ToastKind;
   message: string;
-  type: "success" | "error" | "info";
 }
 
-interface ToastContextValue {
-  toast: (message: string, type?: Toast["type"]) => void;
+interface ToastApi {
+  show: (message: string, kind?: ToastKind) => void;
+  success: (message: string) => void;
+  error: (message: string) => void;
+  info: (message: string) => void;
 }
 
-const ToastContext = createContext<ToastContextValue>({ toast: () => {} });
+const ToastContext = createContext<ToastApi | null>(null);
 
-export function useToast() {
-  return useContext(ToastContext);
-}
+const ICONS: Record<ToastKind, typeof Info> = {
+  success: CheckCircle2,
+  error: AlertCircle,
+  info: Info,
+};
 
-let _id = 0;
+const ICON_COLORS: Record<ToastKind, string> = {
+  success: "text-emerald-400",
+  error: "text-red-400",
+  info: "text-[var(--label-secondary)]",
+};
 
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [toasts, setToasts] = useState<Toast[]>([]);
+  const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const nextId = useRef(1);
 
-  const toast = useCallback((message: string, type: Toast["type"] = "success") => {
-    const id = ++_id;
-    setToasts((prev) => [...prev, { id, message, type }]);
-    setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3000);
+  const dismiss = useCallback((id: number) => {
+    setToasts((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
+  const show = useCallback(
+    (message: string, kind: ToastKind = "info") => {
+      const id = nextId.current++;
+      setToasts((prev) => [...prev.slice(-2), { id, kind, message }]);
+      window.setTimeout(() => dismiss(id), 3200);
+    },
+    [dismiss]
+  );
+
+  const api = useMemo<ToastApi>(
+    () => ({
+      show,
+      success: (msg) => show(msg, "success"),
+      error: (msg) => show(msg, "error"),
+      info: (msg) => show(msg, "info"),
+    }),
+    [show]
+  );
+
   return (
-    <ToastContext.Provider value={{ toast }}>
+    <ToastContext.Provider value={api}>
       {children}
-
-      <div className="fixed top-3 left-1/2 -translate-x-1/2 z-[9999] flex md:hidden flex-col items-center gap-2 pointer-events-none w-auto max-w-[90vw]">
-        <AnimatePresence>
-          {toasts.map((t) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: -24, scale: 0.85 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -16, scale: 0.85 }}
-              transition={{ type: "spring", stiffness: 500, damping: 30 }}
-              className={`pointer-events-auto flex items-center gap-2.5 rounded-full px-4 py-2.5 text-xs font-medium shadow-2xl backdrop-blur-2xl border ${
-                t.type === "success"
-                  ? "bg-[#0c120f]/95 border-emerald-500/25 text-emerald-300"
-                  : t.type === "error"
-                  ? "bg-[#140b0d]/95 border-red-500/25 text-red-300"
-                  : "bg-[#0e0e12]/95 border-white/[0.08] text-zinc-200"
-              }`}
-            >
-              {t.type === "success" && <IconCheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />}
-              {t.type === "error" && <IconXCircle className="h-4 w-4 text-red-400 shrink-0" />}
-              {t.type === "info" && <IconInfoCircle className="h-4 w-4 text-indigo-400 shrink-0" />}
-              <span className="truncate max-w-[70vw]">{t.message}</span>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
-
-      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 z-[9999] hidden md:flex flex-col items-center gap-2.5 pointer-events-none w-auto">
-        <AnimatePresence>
-          {toasts.map((t) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: 24, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 16, scale: 0.9 }}
-              transition={{ type: "spring", stiffness: 450, damping: 30 }}
-              className={`pointer-events-auto flex items-center gap-3 rounded-2xl px-5 py-3 text-sm font-medium shadow-2xl backdrop-blur-xl border ${
-                t.type === "success"
-                  ? "bg-[#121915]/95 border-emerald-500/20 text-emerald-300"
-                  : t.type === "error"
-                  ? "bg-[#1a1214]/95 border-red-500/20 text-red-300"
-                  : "bg-[#141418]/95 border-white/[0.08] text-zinc-200"
-              }`}
-            >
-              {t.type === "success" && <IconCheckCircle className="h-4 w-4 text-emerald-400 shrink-0" />}
-              {t.type === "error" && <IconXCircle className="h-4 w-4 text-red-400 shrink-0" />}
-              {t.type === "info" && <IconInfoCircle className="h-4 w-4 text-indigo-400 shrink-0" />}
-              <span>{t.message}</span>
-            </motion.div>
-          ))}
+      <div
+        aria-live="polite"
+        className="pointer-events-none fixed z-[70] flex flex-col gap-2 top-4 inset-x-4 items-center md:top-auto md:inset-x-auto md:bottom-5 md:right-5 md:items-end"
+      >
+        <AnimatePresence initial={false}>
+          {toasts.map((item) => {
+            const Icon = ICONS[item.kind];
+            return (
+              <motion.button
+                key={item.id}
+                type="button"
+                layout
+                initial={{ opacity: 0, y: -12, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, scale: 0.95 }}
+                transition={{ type: "spring", stiffness: 460, damping: 34 }}
+                onClick={() => dismiss(item.id)}
+                className="ui-sidebar pointer-events-auto inline-flex max-w-sm items-center gap-2.5 rounded-full px-4 py-3 text-left text-[13px] font-medium text-[var(--label)] cursor-pointer"
+              >
+                <Icon className={`h-4 w-4 shrink-0 ${ICON_COLORS[item.kind]}`} />
+                <span className="leading-snug">{item.message}</span>
+              </motion.button>
+            );
+          })}
         </AnimatePresence>
       </div>
     </ToastContext.Provider>
   );
+}
+
+export function useToast(): ToastApi {
+  const ctx = useContext(ToastContext);
+  if (!ctx) {
+    return {
+      show: () => {},
+      success: () => {},
+      error: () => {},
+      info: () => {},
+    };
+  }
+  return ctx;
 }

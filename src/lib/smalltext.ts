@@ -1,8 +1,30 @@
-const MAP: Record<string, string> = {
-  a: "ᴀ", b: "ʙ", c: "ᴄ", d: "ᴅ", e: "ᴇ", f: "ꜰ", g: "ɢ",
-  h: "ʜ", i: "ɪ", j: "ᴊ", k: "ᴋ", l: "ʟ", m: "ᴍ", n: "ɴ",
-  o: "ᴏ", p: "ᴘ", q: "ǫ", r: "ʀ", s: "ѕ", t: "ᴛ", u: "ᴜ",
-  v: "ᴠ", w: "ᴡ", x: "x", y: "ʏ", z: "ᴢ",
+const SMALL_CAPS_MAP: Record<string, string> = {
+  a: "ᴀ",
+  b: "ʙ",
+  c: "ᴄ",
+  d: "ᴅ",
+  e: "ᴇ",
+  f: "ꜰ",
+  g: "ɢ",
+  h: "ʜ",
+  i: "ɪ",
+  j: "ᴊ",
+  k: "ᴋ",
+  l: "ʟ",
+  m: "ᴍ",
+  n: "ɴ",
+  o: "ᴏ",
+  p: "ᴘ",
+  q: "ǫ",
+  r: "ʀ",
+  s: "ѕ",
+  t: "ᴛ",
+  u: "ᴜ",
+  v: "ᴠ",
+  w: "ᴡ",
+  x: "x",
+  y: "ʏ",
+  z: "ᴢ",
 };
 
 export function toSmallText(input: string, capitalizeFirst: boolean): string {
@@ -18,14 +40,13 @@ export function toSmallText(input: string, capitalizeFirst: boolean): string {
       continue;
     }
 
-    if (char === " ") {
-      result += " ";
+    if (char === " " || char === "\n") {
+      result += char;
       if (capitalizeFirst) isFirst = true;
       continue;
     }
 
-    result += MAP[lower] ?? char;
-
+    result += SMALL_CAPS_MAP[lower] ?? char;
     if (/[a-z]/i.test(char)) isFirst = false;
   }
 

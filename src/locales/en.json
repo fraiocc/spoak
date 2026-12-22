@@ -1,488 +1,342 @@
 {
-  "nav": {
-    "home": "Home",
-    "cli": "CLI",
-    "tools": "Tools",
-    "bat": "BAT Generator",
-    "serverjars": "Server Jars",
-    "mcping": "Server Status",
-    "minimessage": "MiniMessage",
-    "smalltext": "Small Text",
-    "settings": "Settings",
-    "nethercoords": "Nether Coords",
-    "playerprofile": "Player Profile",
-    "servericon": "Server Icon",
-    "givecmd": "Give Command",
-    "motd": "MOTD Generator",
-    "advancement": "Advancement Generator",
-    "about": "About",
-    "docs": "API Docs",
-    "status": "Status"
-  },
-  "hero": {
-    "badge": "Minecraft Utility Suite",
-    "cliBadge": "Spoak CLI is now live",
-    "title": "Tools for every",
-    "titleHighlight": "Minecraft admin",
-    "description": "Server jars, start scripts, server status, text formatting — everything in one place. Free, no login required.",
-    "cta": "Browse Tools",
-    "ctaSecondary": "Check Server Status"
-  },
-  "quickLinks": {
-    "serverjars": "Paper & Leaf builds",
-    "bat": "Optimized start scripts",
-    "mcping": "Java server ping tool",
-    "minimessage": "Text formatting editor",
-    "smalltext": "Unicode small caps converter",
-    "nethercoords": "Portal coordinate calculator",
-    "playerprofile": "Player UUID & skin lookup",
-    "servericon": "64×64 server icon generator",
-    "givecmd": "Command builder with enchantments",
-    "motd": "Server MOTD creator"
-  },
-  "features": {
-    "title": "Everything you need",
-    "subtitle": "A growing collection of tools built for Minecraft server admins and players.",
-    "openTool": "Open tool",
-    "tools": {
-      "serverjars": {
-        "title": "Server Jars",
-        "description": "Browse and download Paper and Leaf server builds. Versions sourced directly from official APIs."
-      },
-      "bat": {
-        "title": "BAT Generator",
-        "description": "Generate optimized Windows start scripts for Paper and Leaf servers with Aikar's JVM flags."
-      },
-      "mcping": {
-        "title": "Server Status",
-        "description": "Ping any Java server without query protocol. Get version, player count, MOTD and latency."
-      },
-      "minimessage": {
-        "title": "MiniMessage Editor",
-        "description": "Write and preview MiniMessage formatted text with colors, gradients and formatting tags."
-      },
-      "smalltext": {
-        "title": "Small Text",
-        "description": "Convert normal text to small caps unicode characters. Optional capitalize-first mode."
-      },
-      "nethercoords": {
-        "title": "Nether Coords",
-        "description": "Calculate portal coordinates between Overworld and Nether using the 8:1 ratio."
-      },
-      "playerprofile": {
-        "title": "Player Profile",
-        "description": "Look up any Java Edition player — UUID, skin, cape and more."
-      },
-      "servericon": {
-        "title": "Server Icon",
-        "description": "Convert any image to a 64×64 server-icon.png ready for Minecraft."
-      },
-      "givecmd": {
-        "title": "Give Command",
-        "description": "Build a /give command with enchantments for any Minecraft version."
-      },
-      "motd": {
-        "title": "MOTD Generator",
-        "description": "Create server MOTD with colors and formatting. Live preview included."
-      }
-    }
-  },
-  "stats": {
-    "toolsLabel": "Tools Available",
-    "freeValue": "100%",
-    "freeLabel": "Free Forever",
-    "loginValue": "0",
-    "loginLabel": "Login Required"
-  },
-  "footer": {
-    "tagline": "Built for the community, by the community.",
-    "rights": "All rights reserved."
-  },
-  "settings": {
-    "title": "Settings",
-    "language": "Language",
-    "languageDesc": "Interface language",
-    "quickAccess": "Quick Access Mode",
-    "quickAccessDesc": "Open tools in modal instead of navigating to page",
-    "multiTool": "Multi-Tool Mode",
-    "multiToolDesc": "Open multiple tools in separate windows (requires Quick Access)",
-    "version": "Version",
-    "versionDesc": "Spoak Frontend"
+  "brand": {
+    "name": "Spoak",
+    "tagline": "Minecraft server operator toolkit."
   },
   "common": {
     "copy": "Copy",
-    "copied": "Copied!",
+    "copied": "Copied",
     "download": "Download",
-    "close": "Close",
+    "downloaded": "Downloaded {{file}}",
     "loading": "Loading...",
-    "error": "An error occurred.",
-    "help": "Help"
+    "error": "Something went wrong.",
+    "empty": "No results."
   },
-  "bat": {
-    "badge": "BAT Generator",
-    "title": "Start Script Generator",
-    "description": "Generate optimized Windows and Linux startup scripts for your Minecraft server.",
-    "osLabel": "Operating System",
-    "serverType": "Server Software",
-    "jarNameLabel": "Jar File Name",
-    "jarNamePlaceholder": "e.g. server.jar or paper.jar",
-    "autoRestart": "Auto-Restart Loop",
-    "autoRestartDesc": "Automatically restarts the server when it crashes or stops.",
-    "version": "Minecraft Version",
-    "ram": "RAM Allocation",
-    "preview": "start.bat",
-    "downloadBtn": "Download Script"
+  "nav": {
+    "home": "Index",
+    "tools": "Tools",
+    "favorites": "Pinned",
+    "search": "Filter...",
+    "commandHint": "Jump to",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language"
+  },
+  "hero": {
+    "indexLabel": "TOOLKIT / V2",
+    "title": "Sharp utilities for Minecraft servers.",
+    "description": "Server jars, startup flags, live pings, MOTD rendering, MiniMessage, and player lookup. Zero accounts. Direct output.",
+    "cta": "Server Jars",
+    "ctaSecondary": "MC Ping"
+  },
+  "meta": {
+    "tools": "16 Tools",
+    "access": "No Login",
+    "edition": "Java Edition"
+  },
+  "filter": {
+    "all": "All",
+    "empty": "Nothing matches that filter."
+  },
+  "palette": {
+    "placeholder": "Type a tool name...",
+    "empty": "No results.",
+    "esc": "ESC"
+  },
+  "categories": {
+    "server": "Server",
+    "text": "Text",
+    "visual": "Assets",
+    "utility": "Utility"
+  },
+  "tools": {
+    "serverjars": {
+      "name": "Server Jars",
+      "description": "Paper, Folia, Purpur, and Leaf builds."
+    },
+    "bat": {
+      "name": "Start Script",
+      "description": "Tuned .bat and .sh JVM startup flags."
+    },
+    "mcping": {
+      "name": "MC Ping",
+      "description": "Live status, latency, version, and MOTD."
+    },
+    "minimessage": {
+      "name": "MiniMessage",
+      "description": "Adventure tags and gradient preview."
+    },
+    "motd": {
+      "name": "MOTD Builder",
+      "description": "Authentic Minecraft server list preview."
+    },
+    "smalltext": {
+      "name": "Small Text",
+      "description": "Unicode small caps converter."
+    },
+    "playerprofile": {
+      "name": "Player Profile",
+      "description": "UUIDs, skins, capes, and avatars."
+    },
+    "servericon": {
+      "name": "Server Icon",
+      "description": "Crop and export 64×64 PNG icons."
+    },
+    "givecmd": {
+      "name": "Give Command",
+      "description": "Java Edition /give command builder."
+    },
+    "nethercoords": {
+      "name": "Nether Coords",
+      "description": "Overworld ↔ Nether 1:8 portal math."
+    },
+    "loganalyzer": {
+      "name": "Log Analyzer",
+      "description": "Pinpoint crashing plugins, errors, and warnings in latest.log."
+    },
+    "yamlcheck": {
+      "name": "YAML Validator",
+      "description": "Catch indentation, tab, and syntax errors in plugin configs."
+    },
+    "chunks": {
+      "name": "Chunk & RAM",
+      "description": "Estimate loaded chunks and optimal view-distance settings."
+    },
+    "luckperms": {
+      "name": "LuckPerms",
+      "description": "Generate group, user, temp permission, and meta commands."
+    },
+    "tellraw": {
+      "name": "Tellraw & Title",
+      "description": "Compose clickable chat announcements, titles, and actionbars."
+    },
+    "firework": {
+      "name": "Firework Designer",
+      "description": "Design custom firework rockets with live burst preview."
+    }
   },
   "serverjars": {
-    "badge": "Server Jars",
-    "title": "Download Server Jars",
-    "description": "Browse and download Paper, Purpur, Folia and Leaf server builds.",
-    "versionLabel": "Minecraft Version",
-    "channelLabel": "Channel",
-    "allChannels": "All",
-    "stableChannel": "Release (Stable)",
-    "experimentalChannel": "Beta / Snapshot",
-    "loadingVersions": "Loading versions...",
-    "loadingBuilds": "Fetching builds...",
-    "noBuilds": "No builds found matching this criteria.",
-    "errorVersions": "Failed to load versions. Make sure the backend is running.",
-    "errorBuilds": "No builds found for this version.",
-    "builds": "build",
-    "buildsPlural": "builds",
-    "seeAll": "See all {{count}} builds",
-    "showLess": "Show less"
+    "software": "Software",
+    "version": "Minecraft Version",
+    "builds": "Available Builds",
+    "latest": "Latest",
+    "buildLabel": "Build #{{id}}",
+    "noBuilds": "No builds published for {{software}} {{version}} yet.",
+    "downloadLatest": "Download Latest"
+  },
+  "bat": {
+    "platform": "Platform",
+    "windows": "Windows (.bat)",
+    "linux": "Linux / macOS (.sh)",
+    "memory": "Memory (RAM)",
+    "jarName": "JAR Filename",
+    "aikar": "Aikar's G1GC Flags",
+    "aikarHint": "Recommended garbage collection tuning for Paper/Purpur.",
+    "autoRestart": "Auto Restart",
+    "autoRestartHint": "Automatically restarts the server if it crashes or stops.",
+    "nogui": "Disable GUI (--nogui)",
+    "preview": "Generated Script",
+    "downloadFile": "Download {{file}}"
   },
   "mcping": {
-    "badge": "Server Status",
-    "title": "MC Server Ping",
-    "description": "Check any Java server — no query protocol needed.",
-    "placeholder": "play.example.com or play.example.com:25565",
-    "pingBtn": "Ping",
+    "placeholder": "play.hypixel.net or ip:port",
+    "ping": "Ping Server",
     "pinging": "Pinging...",
     "online": "Online",
     "offline": "Offline",
     "players": "Players",
-    "version": "Version",
-    "software": "Software",
-    "protocol": "Protocol",
     "latency": "Latency",
-    "errorBackend": "Failed to reach the backend. Make sure it's running."
+    "version": "Version",
+    "protocol": "Protocol",
+    "software": "Software",
+    "motd": "Server MOTD",
+    "playerList": "Sample Players",
+    "offlineDesc": "Could not reach {{host}}:{{port}}. Check the address, port, or firewall."
   },
   "minimessage": {
-    "badge": "MiniMessage",
-    "title": "MiniMessage Editor",
-    "description": "Select text in the editor, then click a tool to apply formatting.",
-    "format": "Format",
-    "colors": "Colors",
-    "gradient": "Gradient",
-    "applyGradient": "Apply",
-    "examples": "Example",
-    "inputLabel": "MiniMessage",
-    "preview": "Preview",
-    "spans": "span",
-    "spansPlural": "spans",
-    "plainText": "Plain text",
-    "tagRef": "Tag Reference",
-    "selectFirst": "Select some text first to apply formatting"
-  },
-  "smalltext": {
-    "badge": "Small Text",
-    "title": "Small Text Converter",
-    "description": "Convert normal text to small caps unicode characters.",
-    "toggleLabel": "Capitalize first letter",
-    "toggleDesc": "Each word starts with a normal uppercase letter",
-    "inputLabel": "Input",
-    "outputLabel": "Output",
-    "outputPlaceholder": "Output will appear here...",
-    "charMap": "Character Map"
-  },
-  "about": {
-    "badge": "About Spoak",
-    "title": "Crafted for the Minecraft Community",
-    "description": "Spoak is a modern, high-performance, open-source Minecraft utility tool suite built for server administrators, developers, and players.",
-    "openSource": "Open Source",
-    "openSourceDesc": "Spoak is fully open source. Hosted on GitHub — contributions, bug reports, and suggestions are always welcome.",
-    "heranw": "Fraio Ecosystem",
-    "heranwDesc": "Spoak is maintained and evolved by the Fraio community to empower Minecraft tooling.",
-    "community": "Community Driven",
-    "communityDesc": "Every tool is designed from real server needs, refined for performance and ease of use.",
-    "viewGithub": "View on GitHub",
-    "visitHeraNW": "Fraio Website",
-    "tagline": "Spoak is a Fraio project —",
-    "taglineSuffix": "built for the community, forever free.",
-    "techStack": "Technology Stack"
-  },
-  "nethercoords": {
-    "badge": "Nether Coords",
-    "title": "Nether Portal Calculator",
-    "description": "Enter coordinates in either dimension — the other is calculated instantly.",
-    "overworld": "Overworld",
-    "nether": "Nether",
-    "coordX": "X",
-    "coordZ": "Z",
-    "netherX": "Nether X",
-    "netherZ": "Nether Z",
-    "overworldX": "Overworld X",
-    "overworldZ": "Overworld Z",
-    "howItWorks": "How it works",
-    "howDesc": "The Nether is 8× smaller — 1 block in the Nether equals 8 blocks in the Overworld.",
-    "formulaOwToN": "OW → Nether: X ÷ 8, Z ÷ 8",
-    "formulaNToOw": "Nether → OW: X × 8, Z × 8",
-    "yNote": "Y-axis (height) is never scaled between dimensions.",
-    "distanceTitle": "3D Distance Calculator",
-    "distanceDesc": "Check how far apart two portals or locations are.",
-    "locationA": "Location A",
-    "locationB": "Location B",
-    "distanceBetween": "Distance between points",
-    "blocks": "blocks"
-  },
-  "playerprofile": {
-    "badge": "Player Profile",
-    "title": "Player Lookup",
-    "description": "Look up any Java Edition player — UUID, skin, cape and more.",
-    "placeholder": "Enter username...",
-    "lookupBtn": "Look up",
-    "lookingUp": "Looking up...",
-    "notFound": "Player \"{{name}}\" not found.",
-    "errorBackend": "Failed to reach backend.",
-    "hasCape": "Has Cape",
-    "labelUsername": "Username",
-    "labelUuid": "UUID",
-    "labelUuidRaw": "UUID (raw)",
-    "labelSkinModel": "Skin model",
-    "labelCape": "Cape",
-    "capeYes": "Yes",
-    "capeNone": "None",
-    "downloadSkin": "Download Skin",
-    "downloadCape": "Download Cape"
-  },
-  "servericon": {
-    "badge": "Server Icon",
-    "title": "Server Icon Generator",
-    "description": "Convert any image to a 64×64 server-icon.png ready for Minecraft.",
-    "dropText": "Drop your image here or",
-    "dropHere": "Drop your image here",
-    "dropOr": "or",
-    "dropBrowse": "browse",
-    "dropFormats": "PNG, JPG, SVG, ICO supported",
-    "processing": "Processing...",
-    "labelOriginal": "Original",
-    "labelResult": "Result",
-    "resultMeta": "64×64 · PNG",
-    "downloadBtn": "Download server-icon.png",
-    "convertAnother": "Convert another image",
-    "footerNote": "Minecraft requires server-icon.png to be exactly 64×64 pixels in PNG format.",
-    "errorType": "Unsupported file type. Use PNG, JPG, SVG or ICO.",
-    "errorProcess": "Failed to process image.",
-    "downloaded": "Downloaded server-icon.png",
-    "feature1": "Automatic 64×64 resize",
-    "feature2": "High quality output"
-  },
-  "givecmd": {
-    "badge": "Give Command",
-    "title": "Give Command Generator",
-    "description": "Build a /give command with enchantments for any Minecraft version.",
-    "versionLabel": "Minecraft Version",
-    "formatComponents": "Components (1.20.5+)",
-    "formatNbt": "NBT (≤1.20.4)",
-    "playerLabel": "Player",
-    "countLabel": "Count",
-    "categoryLabel": "Item Category",
-    "itemLabel": "Item",
-    "customNameLabel": "Custom Name",
-    "customNameOptional": "(optional)",
-    "customNamePlaceholder": "e.g. Excalibur",
-    "enchantmentsLabel": "Enchantments",
-    "enchantmentsSelected": "{{count}} selected",
-    "noEnchantments": "No enchantments available for this item type.",
-    "maxLevel": "max {{level}}",
-    "commandLabel": "Command",
-    "copyCommand": "Copy Command",
-    "commandCopied": "Command copied",
-    "loadingVersions": "Loading versions...",
-    "errorVersions": "Failed to load versions.",
-    "loreLabel": "Item Lore",
-    "lorePlaceholder": "Enter lore here...\nEach line is a new lore line.",
-    "unbreakableLabel": "Unbreakable",
-    "unbreakableDesc": "Item will never lose durability."
-  },
-  "sidebar": {
-    "favorites": "Favorites",
-    "search": "Search",
-    "searchPlaceholder": "Search tools...",
-    "noToolsFound": "No tools found.",
-    "addFavorite": "Add to favorites",
-    "removeFavorite": "Remove from favorites",
-    "apiStatus": "API",
-    "apiOnline": "Online",
-    "apiOffline": "Offline"
-  },
-  "search": {
-    "placeholder": "Search tools, pages, docs...",
-    "recent": "Recent",
-    "clear": "Clear",
-    "noResults": "No results found",
-    "navigate": "Navigate",
-    "select": "Select",
-    "close": "Close",
-    "category": {
-      "tool": "Tool",
-      "page": "Page",
-      "doc": "Doc"
-    }
+    "preview": "Live Preview",
+    "input": "MiniMessage Input",
+    "gradient": "Quick Gradient",
+    "applyGradient": "Insert Gradient",
+    "styles": "Formatting",
+    "legacyOutput": "Legacy / Hex Output",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underline": "Underline",
+    "strike": "Strike",
+    "reset": "Reset"
   },
   "motd": {
-    "badge": "MOTD Generator",
-    "title": "Server MOTD Generator",
-    "description": "Create a custom Message of the Day for your Minecraft server with colors and formatting.",
-    "line1Label": "Line 1",
-    "line2Label": "Line 2",
-    "line1Placeholder": "Welcome to my server!",
-    "line2Placeholder": "Join us for fun!",
-    "format": "Format",
-    "colors": "Colors",
-    "gradient": "Gradient",
-    "applyGradient": "Apply",
-    "preview": "Preview",
-    "previewDesc": "How it looks in the server list",
-    "output": "Output Format",
-    "vanillaDesc": "Copy this line to your server.properties file",
-    "minimotdDesc": "Copy this to your MiniMOTD main.conf file",
-    "examples": "Example",
-    "selectFirst": "Select some text first to apply formatting"
+    "preview": "Server List Preview",
+    "line1": "Line 1",
+    "line2": "Line 2",
+    "serverName": "Server Name",
+    "colors": "Colors & Formatting",
+    "center": "Center lines",
+    "output": "server.properties Output",
+    "formatLegacy": "server.properties (\\u00A7)",
+    "formatAmp": "Ampersand (&)"
   },
-  "news": {
-    "badge": "New Feature",
-    "advancementTitle": "Advancement",
-    "advancementHighlight": "Generator",
-    "featureVisual": "Visual advancement builder",
-    "featureZip": "Direct ZIP download",
-    "featureNoCoding": "No coding required",
-    "cardSubtitle": "Datapack JSON builder"
+  "smalltext": {
+    "input": "Input Text",
+    "output": "Small Caps Output",
+    "placeholder": "Type anything to convert...",
+    "capitalizeFirst": "Keep first letter uppercase",
+    "minecraftPreview": "Minecraft Preview",
+    "presets": "Quick Examples"
   },
-  "advancement": {
-    "description": "Create custom Minecraft advancements and generate datapack JSON."
+  "playerprofile": {
+    "placeholder": "Enter Minecraft username...",
+    "lookup": "Look Up",
+    "searching": "Searching...",
+    "uuid": "UUID",
+    "uuidTrimmed": "Trimmed UUID",
+    "model": "Skin Model",
+    "downloadSkin": "Download Skin",
+    "openCape": "View Cape",
+    "headCommand": "Give Head Command",
+    "offlineUuid": "Offline UUID (Cracked)",
+    "offlineCalc": "Instant Offline UUID",
+    "front": "Front",
+    "back": "Back"
   },
-  "cli": {
-    "badge": "New · v0.1.0",
-    "title": "Spoak",
-    "titleHighlight": "CLI",
-    "description": "All Spoak tools in your terminal. Single binary, no runtime required. Auto-downloads and updates the backend on first run.",
-    "viewDetails": "View Details",
-    "statsDescription": "Use Spoak tools in your terminal",
-    "installLabel": "Install",
-    "installCmd": "iwr -useb https://raw.githubusercontent.com/Spoakk/cli/main/install.ps1 | iex",
-    "orDownload": "Or download the binary from",
-    "githubReleases": "GitHub Releases",
-    "downloadBinary": "Download Binary",
-    "viewGithub": "View on GitHub",
-    "features": {
-      "runtime": { "title": "Zero runtime", "desc": "Single binary — no Node, no Python, no dependencies." },
-      "updates": { "title": "Auto-updates", "desc": "Checks GitHub Releases on every run and updates silently." }
-    },
-    "pingDesc": "Ping any Java server — version, MOTD with full color support, player count and latency.",
-    "playerDesc": "UUID, skin model, skin & cape URLs.",
-    "jarsDesc": "All Minecraft versions, color-coded by major release.",
-    "helpDesc": "Type {cmd} in interactive mode to see all commands."
+  "servericon": {
+    "upload": "Choose an image",
+    "uploadHint": "PNG, JPG, or WebP — automatically cropped to 64×64 PNG.",
+    "zoom": "Zoom",
+    "pixelated": "Crisp pixel scaling",
+    "rounded": "Rounded corners",
+    "preview": "Server List Preview",
+    "download": "Download server-icon.png"
   },
-  "status": {
-    "badge": "System Status",
-    "title": "API Status",
-    "description": "Live status of all Spoak backend services.",
-    "allOperational": "All systems operational",
-    "degraded": "Some services are unavailable",
-    "checking": "Checking services...",
-    "lastChecked": "Last checked at",
-    "refresh": "Refresh",
-    "autoRefresh": "Auto-refreshes every 5 minutes",
-    "services": {
-      "health":   { "label": "API Health",       "description": "Next.js API Route handler" },
-      "versions": { "label": "Mojang Versions",  "description": "Minecraft version list from Mojang" },
-      "paper":    { "label": "PaperMC API",       "description": "Paper server builds" },
-      "folia":    { "label": "Folia API",         "description": "Folia server builds" },
-      "purpur":   { "label": "Purpur API",        "description": "Purpur server builds" },
-      "leaf":     { "label": "Leaf API",          "description": "Leaf server builds" },
-      "mcping":   { "label": "MC Ping",           "description": "Minecraft server ping endpoint" }
-    }
+  "givecmd": {
+    "format": "Command Format",
+    "formatSnbt": "1.21.5+ / 26.x (SNBT)",
+    "formatModern": "1.20.5 – 1.21.4",
+    "formatLegacy": "1.20.4 & older (NBT)",
+    "target": "Target Player",
+    "category": "Category",
+    "item": "Item",
+    "customName": "Custom Name",
+    "nameColor": "Name Color",
+    "bold": "Bold",
+    "italic": "Italic",
+    "lore": "Lore (one per line)",
+    "count": "Amount",
+    "unbreakable": "Unbreakable",
+    "glint": "Force Enchantment Glint",
+    "rarity": "Rarity",
+    "enchantments": "Enchantments",
+    "tooltipPreview": "Item Tooltip Preview",
+    "output": "Generated Command"
   },
-  "errors": {
-    "notFound": "Page not found",
-    "notFoundDesc": "The page you're looking for doesn't exist or has been moved.",
-    "serverError": "Something went wrong",
-    "serverErrorDesc": "An unexpected error occurred. You can try again or go back to the home page.",
-    "criticalError": "A critical error occurred",
-    "criticalErrorDesc": "The application encountered an unexpected error.",
-    "retry": "Try again",
-    "goHome": "Go to home page",
-    "errorCode": "Error code"
+  "nethercoords": {
+    "overworld": "Overworld",
+    "nether": "Nether",
+    "swap": "Swap dimensions",
+    "tpCommand": "Teleport Command",
+    "portalNote": "Divide Overworld X and Z by 8 for Nether. Y height does not scale."
   },
-  "docs": {
-    "badge": "API Reference",
-    "title": "Backend API Docs",
-    "description": "Complete reference for the Spoak backend REST API. Base URL: http://localhost:4000/api",
-    "baseUrl": "Base URL",
-    "method": "Method",
-    "endpoint": "Endpoint",
-    "description_col": "Description",
-    "response": "Response",
-    "params": "Parameters",
-    "example": "Example",
-    "techStack": "Tech Stack",
-    "techDesc": "The API is built natively using Next.js App Router Route Handlers with TypeScript. It provides fast caching and proxies requests to Mojang, PaperMC, Purpur and Leaf APIs.",
-    "sections": {
-      "serverjars": "Server Jars",
-      "mcping": "Server Ping",
-      "player": "Player Profile"
-    },
-    "endpoints": {
-      "versions": {
-        "summary": "Get all Minecraft release versions",
-        "detail": "Returns a list of stable Minecraft Java Edition release versions sourced from the Mojang version manifest. Sorted newest first."
-      },
-      "paperBuilds": {
-        "summary": "Get Paper builds for a version",
-        "detail": "Returns all available Paper server builds for the given Minecraft version. Sorted newest first."
-      },
-      "paperLatest": {
-        "summary": "Get latest stable Paper build",
-        "detail": "Returns the latest stable Paper build for the given version."
-      },
-      "leafBuilds": {
-        "summary": "Get Leaf builds for a version",
-        "detail": "Returns all available Leaf server builds for the given Minecraft version, sourced from the Leaf API."
-      },
-      "mcping": {
-        "summary": "Ping a Minecraft server",
-        "detail": "Pings a Java Edition server using the Server List Ping protocol. Works without query protocol enabled. Returns version, player count, MOTD, favicon and latency."
-      },
-      "player": {
-        "summary": "Look up a player profile",
-        "detail": "Fetches a player's UUID, username, skin URL, cape URL and skin model from the Mojang API."
-      },
-      "seedmapVersions": {
-        "summary": "Get supported seed map versions",
-        "detail": "Returns the list of Minecraft versions supported by the biome generator."
-      },
-      "seedmapTile": {
-        "summary": "Generate a biome tile",
-        "detail": "Returns raw biome data as a binary octet-stream. Each biome ID is encoded as a signed 16-bit little-endian integer. Tile is size×size biome IDs sampled at scale 4 (1 sample per 4 blocks)."
-      },
-      "seedmapStructures": {
-        "summary": "Find structures near a position",
-        "detail": "Returns a list of structure markers (village, monument, mansion, etc.) within the given radius around the specified coordinates."
-      }
-    },
-    "paramHost": "Server hostname or IP",
-    "paramPort": "Server port (default: 25565)",
-    "paramVersion": "Minecraft version (e.g. 26.2)",
-    "paramUsername": "Minecraft username",
-    "paramSeed": "Numeric seed or string (auto-hashed)",
-    "paramX": "Center X coordinate (block)",
-    "paramZ": "Center Z coordinate (block)",
-    "paramSize": "Tile size in biome samples (32–256, default: 128)",
-    "paramRadius": "Search radius in blocks (256–4096, default: 1024)",
-    "envTitle": "Environment Variables",
-    "envPort": "Port the server listens on",
-    "envDefault": "Default"
+  "loganalyzer": {
+    "pastePlaceholder": "Paste latest.log or crash-report here...",
+    "upload": "Upload .log",
+    "loadSample": "Load Sample",
+    "clear": "Clear",
+    "errors": "Errors",
+    "warnings": "Warnings",
+    "lines": "Total Lines",
+    "diagnosis": "Detected Issues",
+    "noIssues": "No known server crashes detected in this log.",
+    "filterAll": "All",
+    "filterErrors": "Errors",
+    "filterWarns": "Warnings"
+  },
+  "yamlcheck": {
+    "input": "YAML Configuration",
+    "upload": "Upload .yml",
+    "fixTabs": "Convert Tabs → Spaces",
+    "loadSample": "Load Sample",
+    "valid": "Valid YAML — zero syntax issues found.",
+    "issuesFound": "{{count}} issue(s) found",
+    "lineCol": "Line {{line}}, Col {{col}}",
+    "tabsFixed": "Converted all tabs to 2 spaces"
+  },
+  "chunks": {
+    "players": "Online Players",
+    "viewDistance": "View Distance",
+    "simDistance": "Simulation Distance",
+    "worlds": "Active Worlds",
+    "perPlayer": "Chunks / Player",
+    "totalChunks": "Est. Loaded Chunks",
+    "recommendedRam": "Recommended RAM",
+    "loadLevel": "Server Load",
+    "loadLow": "Light",
+    "loadMedium": "Balanced",
+    "loadHigh": "Heavy",
+    "visual": "Radius Preview",
+    "simRadius": "Simulation",
+    "viewRadius": "View",
+    "configOutput": "server.properties Snippet"
+  },
+  "luckperms": {
+    "targetType": "Target",
+    "group": "Group",
+    "user": "User",
+    "targetName": "Group or Player Name",
+    "action": "Action",
+    "permission": "Permission Node",
+    "parentGroup": "Parent Group",
+    "metaValue": "Prefix / Suffix Value",
+    "priority": "Priority",
+    "allow": "Allow (true)",
+    "duration": "Duration",
+    "serverCtx": "Server Context (optional)",
+    "worldCtx": "World Context (optional)",
+    "output": "Generated Command",
+    "addQueue": "Add to Batch",
+    "batch": "Command Batch ({{count}})",
+    "clearBatch": "Clear"
+  },
+  "tellraw": {
+    "mode": "Display Mode",
+    "target": "Target",
+    "format": "Syntax",
+    "preview": "In-Game Preview",
+    "segments": "Text Segments",
+    "addSegment": "Add Segment",
+    "text": "Text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "underlined": "Underline",
+    "clickAction": "Click Action",
+    "clickValue": "Action Value",
+    "hoverText": "Hover Tooltip (optional)",
+    "none": "None",
+    "openUrl": "Open URL",
+    "runCmd": "Run Command",
+    "suggestCmd": "Suggest Command",
+    "copyClip": "Copy to Clipboard",
+    "output": "Generated Command"
+  },
+  "firework": {
+    "preview": "Live Burst Preview",
+    "launch": "Launch Preview",
+    "shape": "Explosion Shape",
+    "small_ball": "Small Ball",
+    "large_ball": "Large Ball",
+    "star": "Star",
+    "creeper": "Creeper",
+    "burst": "Burst",
+    "flight": "Flight Duration",
+    "count": "Amount",
+    "flicker": "Twinkle / Flicker",
+    "trail": "Trail",
+    "colors": "Primary Colors",
+    "fadeColors": "Fade Colors",
+    "addColor": "Add Color",
+    "output": "Generated /give Command"
+  },
+  "footer": {
+    "note": "Spoak — Minecraft Utility Index"
   }
 }

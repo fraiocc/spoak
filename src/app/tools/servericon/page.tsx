@@ -1,237 +1,218 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { Download, Upload } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useToast } from "@/components/ui/Toast";
-import { IconUpload, IconDownload, IconSpinner } from "@/components/ui/Icons";
+import { ToolShell } from "@/components/tools/ToolShell";
 import { Button } from "@/components/ui/Button";
-
-const ACCEPTED = ["image/png", "image/jpeg", "image/jpg", "image/svg+xml", "image/x-icon", "image/vnd.microsoft.icon"];
-const SIZE = 64;
-
-function convertToServerIcon(file: File): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const canvas = document.createElement("canvas");
-      canvas.width = SIZE; canvas.height = SIZE;
-      const ctx = canvas.getContext("2d")!;
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = "high";
-      ctx.drawImage(img, 0, 0, SIZE, SIZE);
-      URL.revokeObjectURL(url);
-      resolve(canvas.toDataURL("image/png"));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Failed to load image")); };
-    img.src = url;
-  });
-}
+import { Panel } from "@/components/ui/Panel";
+import { Slider } from "@/components/ui/Slider";
+import { Toggle } from "@/components/ui/Toggle";
+import { useToast } from "@/components/ui/Toast";
 
 export default function ServerIconPage() {
   const { t } = useTranslation();
-  const { toast } = useToast();
-  const [preview, setPreview] = useState<string | null>(null);
-  const [original, setOriginal] = useState<string | null>(null);
-  const [fileName, setFileName] = useState<string>("");
-  const [dragging, setDragging] = useState(false);
-  const [processing, setProcessing] = useState(false);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const toast = useToast();
+  const [imageUrl, setImageUrl] = useState<string | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(100);
+  const [pixelated, setPixelated] = useState(false);
+  const [rounded, setRounded] = useState(false);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const processFile = useCallback(async (file: File) => {
-    if (!ACCEPTED.includes(file.type) && !file.name.match(/\.(ico|png|jpe?g|svg)$/i)) {
-      toast(t("servericon.errorType"), "error");
-      return;
-    }
-    setProcessing(true);
-    setFileName(file.name);
-    const origUrl = URL.createObjectURL(file);
-    setOriginal(origUrl);
-    try {
-      const result = await convertToServerIcon(file);
-      setPreview(result);
-    } catch {
-      toast(t("servericon.errorProcess"), "error");
-    } finally {
-      setProcessing(false);
-    }
-  }, [t, toast]);
-
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+  function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (file) processFile(file);
-    e.target.value = "";
-  };
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setImageUrl(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
+  }
 
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(false);
-    const file = e.dataTransfer.files?.[0];
-    if (file) processFile(file);
-  };
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas || !imageUrl) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
 
-  const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault();
-    setDragging(true);
-  };
+    const img = new Image();
+    img.onload = () => {
+      ctx.clearRect(0, 0, 64, 64);
+      ctx.save();
 
-  const handleDragLeave = (e: React.DragEvent) => {
-    if (e.currentTarget === e.target) {
-      setDragging(false);
-    }
-  };
+      if (rounded) {
+        const r = 12;
+        ctx.beginPath();
+        ctx.moveTo(r, 0);
+        ctx.arcTo(64, 0, 64, 64, r);
+        ctx.arcTo(64, 64, 0, 64, r);
+        ctx.arcTo(0, 64, 0, 0, r);
+        ctx.arcTo(0, 0, 64, 0, r);
+        ctx.closePath();
+        ctx.clip();
+      }
 
-  const handleDownload = () => {
-    if (!preview) return;
+      ctx.imageSmoothingEnabled = !pixelated;
+      ctx.imageSmoothingQuality = "high";
+
+      const scale = Math.max(64 / img.width, 64 / img.height) * (zoom / 100);
+      const drawW = img.width * scale;
+      const drawH = img.height * scale;
+      const dx = (64 - drawW) / 2;
+      const dy = (64 - drawH) / 2;
+
+      ctx.drawImage(img, dx, dy, drawW, drawH);
+      ctx.restore();
+      setPreviewUrl(canvas.toDataURL("image/png"));
+    };
+    img.src = imageUrl;
+  }, [imageUrl, zoom, pixelated, rounded]);
+
+  function downloadIcon() {
+    if (!previewUrl) return;
     const a = document.createElement("a");
-    a.href = preview;
+    a.href = previewUrl;
     a.download = "server-icon.png";
     a.click();
-    toast(t("servericon.downloaded"));
-  };
-
-  const handleReset = () => { setPreview(null); setOriginal(null); setFileName(""); };
+    toast.success(t("common.downloaded", { file: "server-icon.png" }));
+  }
 
   return (
-    <div 
-      className="relative min-h-screen px-6 py-10 md:py-12 max-w-xl mx-auto"
-      onDragOver={handleDragOver}
-      onDragLeave={handleDragLeave}
-      onDrop={handleDrop}
+    <ToolShell
+      toolKey="servericon"
+      action={
+        previewUrl ? (
+          <Button variant="primary" size="lg" onClick={downloadIcon}>
+            <span className="inline-flex items-center gap-2">
+              <Download className="h-4 w-4" />
+              <span>{t("servericon.download")}</span>
+            </span>
+          </Button>
+        ) : undefined
+      }
     >
-      <AnimatePresence>
-        {dragging && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm pointer-events-none"
+      <canvas ref={canvasRef} width={64} height={64} className="hidden" />
+
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <Panel className="rounded-[28px] p-5 sm:p-7 space-y-6 lg:col-span-6">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={handleFileChange}
+            className="hidden"
+          />
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="flex w-full flex-col items-center justify-center gap-3 rounded-[24px] bg-white/[0.04] px-6 py-12 text-center transition-colors hover:bg-white/[0.08] cursor-pointer"
           >
-            <motion.div
-              initial={{ scale: 0.95, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              className="flex flex-col items-center gap-4 px-10 py-12 rounded-[2.5rem] bg-[#111115] shadow-2xl"
-            >
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-indigo-500/10 text-indigo-400">
-                <IconUpload className="h-10 w-10" />
-              </div>
-              <div className="text-center">
-                <p className="text-lg font-bold text-white mb-1">
-                  {t("servericon.dropHere") || "Görseli buraya bırak"}
-                </p>
-                <p className="text-xs text-indigo-400 font-medium">
-                  {t("servericon.dropFormats")}
-                </p>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <span className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-white/[0.08] text-[var(--label)]">
+              <Upload className="h-6 w-6" />
+            </span>
+            <div className="space-y-1">
+              <p className="font-display text-[17px] font-semibold text-[var(--label)]">
+                {t("servericon.upload")}
+              </p>
+              <p className="text-[13px] text-[var(--label-secondary)]">
+                {t("servericon.uploadHint")}
+              </p>
+            </div>
+          </button>
 
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
+          <Slider
+            label={t("servericon.zoom")}
+            value={zoom}
+            min={100}
+            max={250}
+            step={5}
+            unit="%"
+            onChange={setZoom}
+          />
 
-        <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            {t("servericon.badge")}
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("servericon.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-300">{t("servericon.description")}</p>
-        </div>
+          <div className="space-y-2">
+            <Toggle
+              label={t("servericon.pixelated")}
+              checked={pixelated}
+              onChange={setPixelated}
+            />
+            <Toggle
+              label={t("servericon.rounded")}
+              checked={rounded}
+              onChange={setRounded}
+            />
+          </div>
+        </Panel>
 
-        <AnimatePresence mode="wait">
-          {!preview ? (
-            <motion.div 
-              key="dropzone" 
-              initial={{ opacity: 0 }} 
-              animate={{ opacity: 1 }} 
-              exit={{ opacity: 0 }}
-            >
-              <div
-                onDragOver={(e) => { e.preventDefault(); e.stopPropagation(); setDragging(true); }}
-                onDragLeave={(e) => { e.stopPropagation(); }}
-                onDrop={(e) => { e.stopPropagation(); handleDrop(e); }}
-                onClick={() => inputRef.current?.click()}
-                className="cursor-pointer rounded-[2.5rem] bg-[#111115] hover:bg-[#16161b] transition-all p-10 flex flex-col items-center gap-4 text-center shadow-xl group"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-indigo-500/10 text-indigo-400 group-hover:scale-110 transition-transform">
-                  <IconUpload className="h-8 w-8" />
-                </div>
+        <Panel className="rounded-[28px] p-5 sm:p-7 flex flex-col justify-between gap-6 lg:col-span-6">
+          <div className="space-y-5">
+            <p className="text-[13px] font-medium text-[var(--label-secondary)]">
+              {t("servericon.preview")}
+            </p>
 
-                <div>
-                  <p className="text-base font-bold text-white mb-1">
-                    {t("servericon.dropText")}
-                  </p>
-                  <p className="text-xs text-zinc-400">
-                    {t("servericon.dropOr") || "veya"} <span className="text-indigo-400 font-semibold">{t("servericon.dropBrowse")}</span>
-                  </p>
-                  <p className="text-[11px] text-zinc-500 mt-2 font-mono">{t("servericon.dropFormats")}</p>
-                </div>
-
-                {processing && (
-                  <div className="flex items-center gap-2 px-4 py-2 rounded-2xl bg-indigo-500/10 text-indigo-400">
-                    <IconSpinner className="h-4 w-4" />
-                    <span className="text-xs font-semibold">{t("servericon.processing")}</span>
-                  </div>
+            <div className="flex items-center justify-center rounded-[24px] bg-black/55 py-10">
+              <div className="flex h-32 w-32 items-center justify-center overflow-hidden rounded-[20px] bg-white/[0.06]">
+                {previewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={previewUrl}
+                    alt="64x64 preview"
+                    className="h-32 w-32 [image-rendering:pixelated]"
+                  />
+                ) : (
+                  <span className="font-mono text-[13px] text-[var(--label-tertiary)]">
+                    64 × 64
+                  </span>
                 )}
-
-                <input 
-                  ref={inputRef} 
-                  type="file" 
-                  accept=".png,.jpg,.jpeg,.svg,.ico" 
-                  className="hidden" 
-                  onChange={handleFile} 
-                />
               </div>
+            </div>
 
-              <div className="mt-4 flex items-center justify-center gap-6 text-xs text-zinc-400">
-                <div className="flex items-center gap-2">
-                  <div className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-                  <span>{t("servericon.feature1") || "Otomatik 64×64 boyutlandırma"}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <div className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-                  <span>{t("servericon.feature2") || "Kayıpsız piksel çıktısı"}</span>
-                </div>
+            <div className="flex items-center gap-4 rounded-[22px] bg-black/55 p-4">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-white/[0.06]">
+                {previewUrl ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={previewUrl}
+                    alt="server-icon"
+                    className="h-16 w-16 [image-rendering:pixelated]"
+                  />
+                ) : (
+                  <span className="font-mono text-[11px] text-[var(--label-tertiary)]">
+                    PNG
+                  </span>
+                )}
               </div>
-            </motion.div>
-          ) : (
-            <motion.div key="result" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="space-y-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-6 rounded-[2.5rem] bg-[#111115] shadow-xl flex flex-col items-center gap-3">
-                  <p className="text-xs text-zinc-300 font-semibold">{t("servericon.labelOriginal")}</p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={original!} alt="original" className="max-h-28 max-w-full rounded-2xl object-contain bg-[#09090c] p-2" />
-                  <p className="text-xs text-zinc-400 font-mono truncate max-w-full">{fileName}</p>
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-mc text-[15px] text-white">play.spoak.dev</span>
+                  <span className="font-mc text-[13px] text-[var(--label-secondary)]">128/200</span>
                 </div>
-
-                <div className="p-6 rounded-[2.5rem] bg-[#111115] shadow-xl flex flex-col items-center gap-3 justify-center">
-                  <p className="text-xs text-indigo-400 font-semibold">{t("servericon.labelResult")}</p>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={preview} alt="server-icon" className="rounded-2xl bg-[#09090c] p-2 shadow-inner" style={{ width: 64, height: 64, imageRendering: "pixelated" }} />
-                  <p className="text-xs text-zinc-300 font-mono font-semibold">{t("servericon.resultMeta")}</p>
-                </div>
+                <p className="font-mc text-[14px] text-[var(--label-secondary)] truncate">
+                  Minecraft Server · 64×64 server-icon.png
+                </p>
               </div>
+            </div>
+          </div>
 
-              <Button variant="primary" onClick={handleDownload} className="w-full py-4 rounded-2xl font-bold text-xs shadow-lg">
-                <IconDownload className="h-4 w-4 mr-2" />
-                {t("servericon.downloadBtn")}
-              </Button>
-
-              <button
-                type="button"
-                onClick={handleReset}
-                className="w-full rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] py-3.5 text-xs font-semibold text-zinc-300 hover:text-white transition-colors"
-              >
-                {t("servericon.convertAnother")}
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        <p className="mt-6 text-xs text-zinc-400 text-center leading-relaxed">{t("servericon.footerNote")}</p>
-      </motion.div>
-    </div>
+          <Button
+            variant="primary"
+            size="lg"
+            disabled={!previewUrl}
+            onClick={downloadIcon}
+            className="w-full disabled:opacity-40"
+          >
+            <span className="inline-flex items-center gap-2">
+              <Download className="h-4 w-4" />
+              <span>{t("servericon.download")}</span>
+            </span>
+          </Button>
+        </Panel>
+      </div>
+    </ToolShell>
   );
 }

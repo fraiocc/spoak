@@ -1,187 +1,216 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, type FormEvent } from "react";
+import { Loader2, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { api, ServerStatus } from "@/lib/api";
+import { ToolShell } from "@/components/tools/ToolShell";
 import { Button } from "@/components/ui/Button";
-import { CopyButton } from "@/components/ui/CopyButton";
-import { SectionCard } from "@/components/ui/Card";
-import { MotdText } from "@/components/mcping/MotdText";
+import { Input } from "@/components/ui/Input";
+import { Panel } from "@/components/ui/Panel";
+import { useToast } from "@/components/ui/Toast";
+import { BrandMark } from "@/components/ui/BrandMark";
+import { renderMcText } from "@/lib/mcFormat";
+import type { ServerStatus } from "@/app/api/_utils/mcping";
+import { cn } from "@/lib/utils";
 
-function StatCard({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-2xl bg-white/[0.03] px-5 py-4">
-      <p className="text-xs text-zinc-400 mb-1">{label}</p>
-      <p className="text-sm font-semibold text-white truncate">{value}</p>
-    </div>
-  );
-}
+const PRESETS = ["mc.hypixel.net", "play.wynncraft.com", "play.cubecraft.net", "2b2t.org"] as const;
 
 export default function McPingPage() {
   const { t } = useTranslation();
-  const [input, setInput] = useState("");
+  const toast = useToast();
+  const [address, setAddress] = useState("");
   const [loading, setLoading] = useState(false);
-  const [result, setResult] = useState<ServerStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const [status, setStatus] = useState<ServerStatus | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const raw = input.trim();
-    if (!raw) return;
-    const lastColon = raw.lastIndexOf(":");
-    let host = raw;
-    let port: number | undefined;
-    if (lastColon > 0 && lastColon < raw.length - 1) {
-      const maybePort = parseInt(raw.slice(lastColon + 1), 10);
-      if (!isNaN(maybePort)) { host = raw.slice(0, lastColon); port = maybePort; }
-    }
-    setLoading(true); setError(null); setResult(null);
+  async function runPing(target: string) {
+    const clean = target.trim();
+    if (!clean) return;
+    setAddress(clean);
+    setLoading(true);
+    setError(null);
     try {
-      const data = await api.mcping(host, port);
-      setResult(data);
-    } catch (err) { 
-      const message = err instanceof Error ? err.message : t("mcping.errorBackend");
-      setError(message);
+      const res = await fetch(`/api/mcping?host=${encodeURIComponent(clean)}`);
+      const data = (await res.json()) as ServerStatus & { error?: string };
+      if (!res.ok) throw new Error(data.error || t("common.error"));
+      setStatus(data);
+      if (!data.online) {
+        toast.info(t("mcping.offline"));
+      }
+    } catch (err) {
+      const msg = (err as Error).message || t("common.error");
+      setStatus(null);
+      setError(msg);
+      toast.error(msg);
+    } finally {
+      setLoading(false);
     }
-    finally { setLoading(false); }
-  };
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault();
+    void runPing(address);
+  }
+
+  const motdLines = (status?.description || "").split("\n").slice(0, 2);
 
   return (
-    <div className="min-h-screen px-6 py-10 md:py-12 max-w-2xl mx-auto">
-      <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-        <div className="mb-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/10 px-3.5 py-1 text-xs font-semibold text-indigo-400 mb-3">
-            <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
-            {t("mcping.badge")}
-          </span>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">{t("mcping.title")}</h1>
-          <p className="mt-1 text-sm text-zinc-400">{t("mcping.description")}</p>
-        </div>
+    <ToolShell toolKey="mcping">
+      <div className="space-y-4">
+        <Panel className="rounded-[28px] p-5 sm:p-7 space-y-4">
+          <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
+            <Input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              placeholder={t("mcping.placeholder")}
+              icon={<Search className="h-4 w-4" />}
+              className="font-mono"
+            />
+            <Button type="submit" variant="primary" size="lg" disabled={loading} className="shrink-0">
+              <span className="inline-flex items-center gap-2">
+                {loading && <Loader2 className="h-4 w-4 animate-spin" />}
+                <span>{loading ? t("mcping.pinging") : t("mcping.ping")}</span>
+              </span>
+            </Button>
+          </form>
 
-        <form onSubmit={handleSubmit} className="flex gap-2 mb-6">
-          <input
-            ref={inputRef}
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            placeholder={t("mcping.placeholder")}
-            className="flex-1 rounded-2xl bg-white/[0.04] hover:bg-white/[0.06] focus:bg-white/[0.08] px-5 py-3 text-sm text-white placeholder-zinc-500 outline-none transition-colors"
-          />
-          <Button
-            variant="primary"
-            type="submit"
-            loading={loading}
-            disabled={!input.trim()}
-            className="rounded-2xl px-6"
-          >
-            {t("mcping.pingBtn")}
-          </Button>
-        </form>
+          <div className="flex flex-wrap gap-2">
+            {PRESETS.map((host) => (
+              <button
+                key={host}
+                type="button"
+                onClick={() => void runPing(host)}
+                className="rounded-full bg-white/[0.06] px-3.5 py-1.5 font-mono text-[12px] text-[var(--label-secondary)] transition-colors hover:bg-white/[0.11] hover:text-[var(--label)] cursor-pointer"
+              >
+                {host}
+              </button>
+            ))}
+          </div>
+        </Panel>
 
-        <AnimatePresence>
-          {error && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className="mb-5 rounded-2xl bg-red-500/10 px-5 py-3.5 text-sm text-red-400 font-medium"
-            >
-              {error}
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {error && (
+          <Panel className="rounded-[24px] px-6 py-5 text-[14px] text-red-400">
+            {error}
+          </Panel>
+        )}
 
-        <AnimatePresence>
-          {result && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.3 }}
-              className="space-y-3"
-            >
-              <div className={`flex items-center gap-4 rounded-3xl p-6 transition-colors ${
-                result.online ? "bg-white/[0.04]" : "bg-red-500/10"
-              }`}>
-                <span className={`h-3 w-3 rounded-full shrink-0 ${result.online ? "bg-emerald-400" : "bg-red-400"}`} />
-                <div className="flex-1 min-w-0">
-                  <p className="text-base font-semibold text-white truncate">{result.online ? t("mcping.online") : t("mcping.offline")}</p>
-                  <p className="text-xs text-zinc-400 font-mono mt-0.5">{result.host}:{result.port}</p>
+        {status && (
+          <div className="space-y-4">
+            <Panel className="rounded-[28px] p-5 sm:p-7 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-[18px] bg-black/50">
+                    {status.favicon ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={status.favicon}
+                        alt={status.host}
+                        className="h-16 w-16 object-cover [image-rendering:pixelated]"
+                      />
+                    ) : (
+                      <BrandMark className="h-9 w-9" />
+                    )}
+                  </div>
+                  <div className="min-w-0">
+                    <h2 className="font-mono text-[18px] sm:text-[22px] font-semibold text-[var(--label)] truncate">
+                      {status.host}
+                      {status.port !== 25565 ? `:${status.port}` : ""}
+                    </h2>
+                    <div className="mt-1 inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1 text-[12px] font-medium">
+                      <span
+                        className={cn(
+                          "h-2 w-2 rounded-full",
+                          status.online ? "bg-emerald-400" : "bg-red-400"
+                        )}
+                      />
+                      <span className="text-[var(--label)]">
+                        {status.online ? t("mcping.online") : t("mcping.offline")}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                {result.online && (
-                  <span className="text-xs text-zinc-300 font-mono bg-white/[0.04] px-2.5 py-1 rounded-lg">
-                    {result.latency_ms}ms
-                  </span>
+
+                {status.online && (
+                  <div className="flex items-center gap-3 rounded-full bg-white/[0.06] px-4 py-2 font-mono text-[13px]">
+                    <span className="text-[var(--label)]">{status.latency_ms} ms</span>
+                    <span className="inline-flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+                      <span className="w-[2.5px] h-[5px] rounded-full bg-emerald-400" />
+                      <span className="w-[2.5px] h-[8px] rounded-full bg-emerald-400" />
+                      <span className="w-[2.5px] h-[11px] rounded-full bg-emerald-400" />
+                      <span className="w-[2.5px] h-[14px] rounded-full bg-emerald-400" />
+                    </span>
+                  </div>
                 )}
               </div>
 
-              {result.online && (
-                <>
-                  {(result.favicon || result.description) && (
-                    <SectionCard bodyClassName="p-5">
-                      <div className="flex items-start gap-4 relative">
-                        {result.favicon && (
-                          /* eslint-disable-next-line @next/next/no-img-element */
-                          <img
-                            src={result.favicon}
-                            alt="Server icon"
-                            className="h-14 w-14 rounded-2xl shrink-0 bg-black/40"
-                            style={{ imageRendering: "pixelated" }}
-                          />
-                        )}
-                        {result.description && (
-                          <div className="flex-1 pr-8 min-w-0">
-                            <MotdText 
-                              text={result.description} 
-                              className="text-xs sm:text-sm font-mono whitespace-pre-wrap leading-relaxed" 
-                            />
-                          </div>
-                        )}
-                        {result.description && (
-                          <div className="absolute top-0 right-0">
-                            <CopyButton 
-                              textToCopy={result.description.replace(/(§x(?:§[0-9a-fA-F]){6}|[§&]#[0-9a-fA-F]{6}|§[0-9a-fk-orxA-FK-ORX])/g, '')} 
-                              className="rounded-xl bg-white/[0.04] hover:bg-white/[0.08] p-2 text-zinc-400 hover:text-white transition-colors"
-                              title="Copy MOTD"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    </SectionCard>
-                  )}
-
-                  <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                    {result.players_online !== null && (
-                      <StatCard label={t("mcping.players")} value={`${result.players_online} / ${result.players_max}`} />
-                    )}
-                    {result.version && <StatCard label={t("mcping.version")} value={result.version} />}
-                    {result.software && <StatCard label={t("mcping.software")} value={result.software} />}
-                    {result.protocol !== null && <StatCard label={t("mcping.protocol")} value={result.protocol!} />}
-                    <StatCard label={t("mcping.latency")} value={`${result.latency_ms}ms`} />
-                  </div>
-
-                  {result.players.length > 0 && (
-                    <SectionCard bodyClassName="p-5">
-                      <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wider mb-3">
-                        {t("mcping.onlinePlayers")}
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {result.players.map((name) => (
-                          <span key={name} className="rounded-xl bg-white/[0.04] px-3 py-1.5 text-xs text-zinc-300">
-                            {name}
-                          </span>
-                        ))}
-                      </div>
-                    </SectionCard>
-                  )}
-                </>
+              {status.online ? (
+                <div className="rounded-[22px] bg-black/55 p-5 space-y-1">
+                  <p className="mb-2 text-[12px] font-medium text-[var(--label-tertiary)]">
+                    {t("mcping.motd")}
+                  </p>
+                  {motdLines.map((line, i) => (
+                    <div key={i} className="font-mc text-[15px] sm:text-[16px] leading-snug break-words">
+                      {renderMcText(line)}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-[14px] text-[var(--label-secondary)]">
+                  {t("mcping.offlineDesc", { host: status.host, port: status.port })}
+                </p>
               )}
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    </div>
+            </Panel>
+
+            {status.online && (
+              <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+                {[
+                  {
+                    label: t("mcping.players"),
+                    value:
+                      status.players_online !== null && status.players_max !== null
+                        ? `${status.players_online.toLocaleString()} / ${status.players_max.toLocaleString()}`
+                        : "—",
+                  },
+                  { label: t("mcping.latency"), value: `${status.latency_ms} ms` },
+                  { label: t("mcping.version"), value: status.version || "—" },
+                  {
+                    label: t("mcping.software"),
+                    value: status.software || (status.protocol ? `Proto ${status.protocol}` : "—"),
+                  },
+                ].map((stat) => (
+                  <Panel key={stat.label} className="rounded-[24px] p-5 space-y-1.5">
+                    <span className="text-[12px] font-medium text-[var(--label-tertiary)]">
+                      {stat.label}
+                    </span>
+                    <p className="font-mono text-[17px] font-semibold text-[var(--label)] truncate">
+                      {stat.value}
+                    </p>
+                  </Panel>
+                ))}
+              </div>
+            )}
+
+            {status.online && status.players.length > 0 && (
+              <Panel className="rounded-[28px] p-5 sm:p-7 space-y-3">
+                <p className="text-[13px] font-medium text-[var(--label-secondary)]">
+                  {t("mcping.playerList")}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {status.players.map((player) => (
+                    <span
+                      key={player}
+                      className="rounded-full bg-white/[0.06] px-3.5 py-1.5 font-mono text-[13px] text-[var(--label)]"
+                    >
+                      {player}
+                    </span>
+                  ))}
+                </div>
+              </Panel>
+            )}
+          </div>
+        )}
+      </div>
+    </ToolShell>
   );
 }

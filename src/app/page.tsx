@@ -1,17 +1,5 @@
-import HeroSection from "@/components/home/HeroSection";
-import StatsSection from "@/components/home/StatsSection";
-import NewsSection from "@/components/home/NewsSection";
-import FeaturesSection from "@/components/home/FeaturesSection";
-import Footer from "@/components/layout/Footer";
+import { ToolsHome } from "@/components/home/ToolsHome";
 
 export default function HomePage() {
-  return (
-    <main className="min-h-screen bg-background">
-      <HeroSection />
-      <StatsSection />
-      <NewsSection />
-      <FeaturesSection />
-      <Footer />
-    </main>
-  );
+  return <ToolsHome />;
 }

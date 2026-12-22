@@ -20,8 +20,17 @@ const TOTAL_TIMEOUT = 4000;
 const MAX_FAVICON_SIZE = 32 * 1024;
 
 const KNOWN_SOFTWARE = [
-  "Paper", "Leaf", "Purpur", "Spigot", "CraftBukkit", "Folia",
-  "Velocity", "Waterfall", "BungeeCord", "Fabric", "Forge",
+  "Paper",
+  "Leaf",
+  "Purpur",
+  "Spigot",
+  "CraftBukkit",
+  "Folia",
+  "Velocity",
+  "Waterfall",
+  "BungeeCord",
+  "Fabric",
+  "Forge",
 ];
 
 function writeVarInt(value: number): Buffer {
@@ -74,26 +83,36 @@ const COLOR_CODES: Record<string, string> = {
   white: "f",
 };
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function extractDescription(val: any): string {
+interface McComponent {
+  color?: string;
+  bold?: boolean;
+  italic?: boolean;
+  underlined?: boolean;
+  strikethrough?: boolean;
+  text?: string;
+  extra?: unknown[];
+}
+
+function extractDescription(val: unknown): string {
   if (!val) return "";
   if (typeof val === "string") return val;
   if (typeof val === "object") {
+    const comp = val as McComponent;
     let res = "";
-    if (val.color) {
-      if (val.color.startsWith("#")) {
-        res += `§${val.color}`;
-      } else if (COLOR_CODES[val.color]) {
-        res += `§${COLOR_CODES[val.color]}`;
+    if (comp.color) {
+      if (comp.color.startsWith("#")) {
+        res += `§${comp.color}`;
+      } else if (COLOR_CODES[comp.color]) {
+        res += `§${COLOR_CODES[comp.color]}`;
       }
     }
-    if (val.bold) res += "§l";
-    if (val.italic) res += "§o";
-    if (val.underlined) res += "§n";
-    if (val.strikethrough) res += "§m";
-    if (val.text) res += val.text;
-    if (Array.isArray(val.extra)) {
-      for (const part of val.extra) {
+    if (comp.bold) res += "§l";
+    if (comp.italic) res += "§o";
+    if (comp.underlined) res += "§n";
+    if (comp.strikethrough) res += "§m";
+    if (comp.text) res += comp.text;
+    if (Array.isArray(comp.extra)) {
+      for (const part of comp.extra) {
         res += "§r" + extractDescription(part);
       }
     }
@@ -104,40 +123,56 @@ function extractDescription(val: any): string {
 
 function extractSoftware(versionName?: string | null): string | null {
   if (!versionName) return null;
-  return KNOWN_SOFTWARE.find((sw) => versionName.includes(sw)) || null;
+  return KNOWN_SOFTWARE.find((sw) => versionName.includes(sw)) ?? null;
 }
 
-async function resolveMinecraftAddress(host: string, port: number): Promise<{ targetHost: string; targetPort: number }> {
-  // If port is default 25565, try resolving SRV record first (_minecraft._tcp.host)
+async function resolveMinecraftAddress(
+  host: string,
+  port: number
+): Promise<{ targetHost: string; targetPort: number }> {
   if (port === 25565) {
     try {
       const records = await dns.resolveSrv(`_minecraft._tcp.${host}`);
-      if (records && records.length > 0) {
+      if (records.length > 0) {
         return { targetHost: records[0].name, targetPort: records[0].port };
       }
     } catch {
-      // SRV not found, proceed with A/AAAA
+      return { targetHost: host, targetPort: port };
     }
   }
   return { targetHost: host, targetPort: port };
 }
 
+interface ExternalStatusResponse {
+  online?: boolean;
+  version?: { name_clean?: string; name_raw?: string; protocol?: number };
+  software?: string;
+  motd?: { raw?: string; clean?: string };
+  players?: {
+    online?: number;
+    max?: number;
+    list?: Array<{ name_clean?: string; name_raw?: string }>;
+  };
+  icon?: string;
+  round_trip_latency?: number;
+}
+
 async function fetchExternalStatus(host: string, port: number): Promise<ServerStatus | null> {
   try {
     const target = port === 25565 ? host : `${host}:${port}`;
-    const res = await fetch(`https://api.mcstatus.io/v2/status/java/${encodeURIComponent(target)}`, {
-      headers: { "User-Agent": "Spoak-Next/1.0" },
-      signal: AbortSignal.timeout(3000),
-    });
-
+    const res = await fetch(
+      `https://api.mcstatus.io/v2/status/java/${encodeURIComponent(target)}`,
+      {
+        headers: { "User-Agent": "Spoak/2.0" },
+        signal: AbortSignal.timeout(3000),
+      }
+    );
     if (!res.ok) return null;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const data: any = await res.json();
+    const data = (await res.json()) as ExternalStatusResponse;
     if (!data.online) return null;
 
     const players = Array.isArray(data.players?.list)
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      ? data.players.list.map((p: any) => p.name_clean || p.name_raw || "").filter(Boolean)
+      ? data.players.list.map((p) => p.name_clean || p.name_raw || "").filter(Boolean)
       : [];
 
     return {
@@ -195,8 +230,6 @@ export async function pingMinecraftServer(host: string, port: number): Promise<S
 
     socket.connect(targetPort, targetHost, () => {
       const latency = Date.now() - start;
-
-      // Build handshake packet: [packet_id: 0x00, protocol: 767, host (original hostname), port: u16, next_state: 1]
       const portBuf = Buffer.alloc(2);
       portBuf.writeUInt16BE(targetPort);
 
@@ -208,11 +241,11 @@ export async function pingMinecraftServer(host: string, port: number): Promise<S
         writeVarInt(1),
       ]);
 
-      const handshakePacket = Buffer.concat([writeVarInt(handshakeBody.length), handshakeBody]);
-
-      // Status Request packet: [length: 1, packet_id: 0x00]
+      const handshakePacket = Buffer.concat([
+        writeVarInt(handshakeBody.length),
+        handshakeBody,
+      ]);
       const statusRequestPacket = Buffer.from([1, 0x00]);
-
       socket.write(Buffer.concat([handshakePacket, statusRequestPacket]));
 
       socket.on("data", (data) => {
@@ -221,22 +254,34 @@ export async function pingMinecraftServer(host: string, port: number): Promise<S
         try {
           const offset = { pos: 0 };
           const packetLen = readVarInt(incomingBuffer, offset);
-          if (incomingBuffer.length < offset.pos + packetLen) {
-            return; // Wait for full packet
-          }
+          if (incomingBuffer.length < offset.pos + packetLen) return;
 
-          const _packetId = readVarInt(incomingBuffer, offset);
+          readVarInt(incomingBuffer, offset);
           const jsonLen = readVarInt(incomingBuffer, offset);
-          const jsonStr = incomingBuffer.slice(offset.pos, offset.pos + jsonLen).toString("utf8");
+          const jsonStr = incomingBuffer
+            .subarray(offset.pos, offset.pos + jsonLen)
+            .toString("utf8");
 
           socket.destroy();
 
-          const json = JSON.parse(jsonStr);
+          const json = JSON.parse(jsonStr) as {
+            version?: { name?: string; protocol?: number };
+            favicon?: string;
+            players?: {
+              online?: number;
+              max?: number;
+              sample?: Array<{ name?: string }>;
+            };
+            description?: unknown;
+          };
+
           const versionName = json.version?.name || null;
-          const favicon = json.favicon && json.favicon.length <= MAX_FAVICON_SIZE ? json.favicon : null;
+          const favicon =
+            json.favicon && json.favicon.length <= MAX_FAVICON_SIZE
+              ? json.favicon
+              : null;
           const players = Array.isArray(json.players?.sample)
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
-            ? json.players.sample.map((p: any) => p.name || "").filter(Boolean)
+            ? json.players.sample.map((p) => p.name || "").filter(Boolean)
             : [];
 
           finalize({
@@ -254,7 +299,7 @@ export async function pingMinecraftServer(host: string, port: number): Promise<S
             latency_ms: latency,
           });
         } catch {
-          // Incomplete buffer, keep reading
+          return;
         }
       });
     });
@@ -274,11 +319,8 @@ export async function pingMinecraftServer(host: string, port: number): Promise<S
     });
   });
 
-  if (tcpResult.online) {
-    return tcpResult;
-  }
+  if (tcpResult.online) return tcpResult;
 
-  // Fallback to high-speed public status API if local socket cannot directly reach Cloudflare/DDoS protected network
   const fallback = await fetchExternalStatus(host, port);
-  return fallback || tcpResult;
+  return fallback ?? tcpResult;
 }

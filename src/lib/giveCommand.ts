@@ -1,21 +1,12 @@
-export type VersionFormat = "nbt" | "components";
+export type VersionFormat = "snbt" | "components" | "nbt";
+export type ItemRarity = "common" | "uncommon" | "rare" | "epic";
 
-export function getFormat(version: string): VersionFormat {
-  if (!version) return "components";
-  const parts = version.split(".").map(Number);
-  const major = parts[0] || 0;
-  const minor = parts[1] || 0;
-  const patch = parts[2] || 0;
-
-  // New Mojang year-based versions (e.g. 26.2, 26.1) or future majors
-  if (major >= 26 || major > 1) return "components";
-  // Classic Semver 1.x (1.20.5+ uses components)
-  if (major === 1) {
-    if (minor > 20) return "components";
-    if (minor === 20 && patch >= 5) return "components";
-  }
-  return "nbt";
-}
+export const RARITY_COLORS: Record<ItemRarity, string> = {
+  common: "#ffffff",
+  uncommon: "#ffff55",
+  rare: "#55ffff",
+  epic: "#ff55ff",
+};
 
 export interface EnchantEntry {
   id: string;
@@ -31,161 +22,115 @@ export interface ItemEntry {
 }
 
 export const ENCHANTMENTS: EnchantEntry[] = [
-  { id: "minecraft:sharpness",        label: "Sharpness",          maxLevel: 5,  applicable: ["sword","axe"] },
-  { id: "minecraft:smite",            label: "Smite",              maxLevel: 5,  applicable: ["sword","axe"] },
-  { id: "minecraft:bane_of_arthropods",label:"Bane of Arthropods", maxLevel: 5,  applicable: ["sword","axe"] },
-  { id: "minecraft:knockback",        label: "Knockback",          maxLevel: 2,  applicable: ["sword"] },
-  { id: "minecraft:fire_aspect",      label: "Fire Aspect",        maxLevel: 2,  applicable: ["sword"] },
-  { id: "minecraft:looting",          label: "Looting",            maxLevel: 3,  applicable: ["sword"] },
-  { id: "minecraft:sweeping_edge",    label: "Sweeping Edge",      maxLevel: 3,  applicable: ["sword"] },
-
-  { id: "minecraft:power",            label: "Power",              maxLevel: 5,  applicable: ["bow"] },
-  { id: "minecraft:punch",            label: "Punch",              maxLevel: 2,  applicable: ["bow"] },
-  { id: "minecraft:flame",            label: "Flame",              maxLevel: 1,  applicable: ["bow"] },
-  { id: "minecraft:infinity",         label: "Infinity",           maxLevel: 1,  applicable: ["bow"] },
-  { id: "minecraft:multishot",        label: "Multishot",          maxLevel: 1,  applicable: ["crossbow"] },
-  { id: "minecraft:quick_charge",     label: "Quick Charge",       maxLevel: 3,  applicable: ["crossbow"] },
-  { id: "minecraft:piercing",         label: "Piercing",           maxLevel: 4,  applicable: ["crossbow"] },
-
-  { id: "minecraft:efficiency",       label: "Efficiency",         maxLevel: 5,  applicable: ["pickaxe","axe","shovel","hoe","shears"] },
-  { id: "minecraft:silk_touch",       label: "Silk Touch",         maxLevel: 1,  applicable: ["pickaxe","axe","shovel","hoe","shears"] },
-  { id: "minecraft:fortune",          label: "Fortune",            maxLevel: 3,  applicable: ["pickaxe","axe","shovel","hoe"] },
-
-  { id: "minecraft:protection",       label: "Protection",         maxLevel: 4,  applicable: ["helmet","chestplate","leggings","boots"] },
-  { id: "minecraft:fire_protection",  label: "Fire Protection",    maxLevel: 4,  applicable: ["helmet","chestplate","leggings","boots"] },
-  { id: "minecraft:blast_protection", label: "Blast Protection",   maxLevel: 4,  applicable: ["helmet","chestplate","leggings","boots"] },
-  { id: "minecraft:projectile_protection",label:"Projectile Protection",maxLevel:4,applicable:["helmet","chestplate","leggings","boots"]},
-  { id: "minecraft:thorns",           label: "Thorns",             maxLevel: 3,  applicable: ["helmet","chestplate","leggings","boots"] },
-  { id: "minecraft:feather_falling",  label: "Feather Falling",    maxLevel: 4,  applicable: ["boots"] },
-  { id: "minecraft:depth_strider",    label: "Depth Strider",      maxLevel: 3,  applicable: ["boots"] },
-  { id: "minecraft:frost_walker",     label: "Frost Walker",       maxLevel: 2,  applicable: ["boots"] },
-  { id: "minecraft:soul_speed",       label: "Soul Speed",         maxLevel: 3,  applicable: ["boots"] },
-  { id: "minecraft:swift_sneak",      label: "Swift Sneak",        maxLevel: 3,  applicable: ["leggings"] },
-  { id: "minecraft:respiration",      label: "Respiration",        maxLevel: 3,  applicable: ["helmet"] },
-  { id: "minecraft:aqua_affinity",    label: "Aqua Affinity",      maxLevel: 1,  applicable: ["helmet"] },
-  
-  { id: "minecraft:unbreaking",       label: "Unbreaking",         maxLevel: 3,  applicable: ["sword","axe","pickaxe","shovel","hoe","bow","crossbow","helmet","chestplate","leggings","boots","fishing_rod","trident","shears","flint_and_steel","carrot_on_a_stick","warped_fungus_on_a_stick","elytra","shield","mace"] },
-  { id: "minecraft:mending",          label: "Mending",            maxLevel: 1,  applicable: ["sword","axe","pickaxe","shovel","hoe","bow","crossbow","helmet","chestplate","leggings","boots","fishing_rod","trident","shears","flint_and_steel","carrot_on_a_stick","warped_fungus_on_a_stick","elytra","shield","mace"] },
-  { id: "minecraft:curse_of_vanishing",label:"Curse of Vanishing", maxLevel: 1,  applicable: ["sword","axe","pickaxe","shovel","hoe","bow","crossbow","helmet","chestplate","leggings","boots","fishing_rod","trident","shears","flint_and_steel","elytra","shield","mace"] },
-  { id: "minecraft:curse_of_binding", label: "Curse of Binding",   maxLevel: 1,  applicable: ["helmet","chestplate","leggings","boots","elytra"] },
-  
-  { id: "minecraft:loyalty",          label: "Loyalty",            maxLevel: 3,  applicable: ["trident"] },
-  { id: "minecraft:impaling",         label: "Impaling",           maxLevel: 5,  applicable: ["trident"] },
-  { id: "minecraft:riptide",          label: "Riptide",            maxLevel: 3,  applicable: ["trident"] },
-  { id: "minecraft:channeling",       label: "Channeling",         maxLevel: 1,  applicable: ["trident"] },
-  { id: "minecraft:luck_of_the_sea",  label: "Luck of the Sea",    maxLevel: 3,  applicable: ["fishing_rod"] },
-  { id: "minecraft:lure",             label: "Lure",               maxLevel: 3,  applicable: ["fishing_rod"] },
-
-  { id: "minecraft:density",          label: "Density",            maxLevel: 5,  applicable: ["mace"] },
-  { id: "minecraft:breach",           label: "Breach",             maxLevel: 4,  applicable: ["mace"] },
-  { id: "minecraft:wind_burst",       label: "Wind Burst",         maxLevel: 3,  applicable: ["mace"] },
+  { id: "minecraft:sharpness", label: "Sharpness", maxLevel: 5, applicable: ["sword", "axe"] },
+  { id: "minecraft:smite", label: "Smite", maxLevel: 5, applicable: ["sword", "axe"] },
+  { id: "minecraft:bane_of_arthropods", label: "Bane of Arthropods", maxLevel: 5, applicable: ["sword", "axe"] },
+  { id: "minecraft:knockback", label: "Knockback", maxLevel: 2, applicable: ["sword"] },
+  { id: "minecraft:fire_aspect", label: "Fire Aspect", maxLevel: 2, applicable: ["sword"] },
+  { id: "minecraft:looting", label: "Looting", maxLevel: 3, applicable: ["sword"] },
+  { id: "minecraft:sweeping_edge", label: "Sweeping Edge", maxLevel: 3, applicable: ["sword"] },
+  { id: "minecraft:power", label: "Power", maxLevel: 5, applicable: ["bow"] },
+  { id: "minecraft:punch", label: "Punch", maxLevel: 2, applicable: ["bow"] },
+  { id: "minecraft:flame", label: "Flame", maxLevel: 1, applicable: ["bow"] },
+  { id: "minecraft:infinity", label: "Infinity", maxLevel: 1, applicable: ["bow"] },
+  { id: "minecraft:multishot", label: "Multishot", maxLevel: 1, applicable: ["crossbow"] },
+  { id: "minecraft:quick_charge", label: "Quick Charge", maxLevel: 3, applicable: ["crossbow"] },
+  { id: "minecraft:piercing", label: "Piercing", maxLevel: 4, applicable: ["crossbow"] },
+  { id: "minecraft:efficiency", label: "Efficiency", maxLevel: 5, applicable: ["pickaxe", "axe", "shovel"] },
+  { id: "minecraft:silk_touch", label: "Silk Touch", maxLevel: 1, applicable: ["pickaxe", "axe", "shovel"] },
+  { id: "minecraft:fortune", label: "Fortune", maxLevel: 3, applicable: ["pickaxe", "axe", "shovel"] },
+  { id: "minecraft:protection", label: "Protection", maxLevel: 4, applicable: ["helmet", "chestplate", "leggings", "boots"] },
+  { id: "minecraft:fire_protection", label: "Fire Protection", maxLevel: 4, applicable: ["helmet", "chestplate", "leggings", "boots"] },
+  { id: "minecraft:blast_protection", label: "Blast Protection", maxLevel: 4, applicable: ["helmet", "chestplate", "leggings", "boots"] },
+  { id: "minecraft:projectile_protection", label: "Projectile Protection", maxLevel: 4, applicable: ["helmet", "chestplate", "leggings", "boots"] },
+  { id: "minecraft:thorns", label: "Thorns", maxLevel: 3, applicable: ["helmet", "chestplate", "leggings", "boots"] },
+  { id: "minecraft:feather_falling", label: "Feather Falling", maxLevel: 4, applicable: ["boots"] },
+  { id: "minecraft:depth_strider", label: "Depth Strider", maxLevel: 3, applicable: ["boots"] },
+  { id: "minecraft:soul_speed", label: "Soul Speed", maxLevel: 3, applicable: ["boots"] },
+  { id: "minecraft:swift_sneak", label: "Swift Sneak", maxLevel: 3, applicable: ["leggings"] },
+  { id: "minecraft:respiration", label: "Respiration", maxLevel: 3, applicable: ["helmet"] },
+  { id: "minecraft:aqua_affinity", label: "Aqua Affinity", maxLevel: 1, applicable: ["helmet"] },
+  {
+    id: "minecraft:unbreaking",
+    label: "Unbreaking",
+    maxLevel: 3,
+    applicable: ["sword", "axe", "pickaxe", "shovel", "bow", "crossbow", "helmet", "chestplate", "leggings", "boots", "trident", "elytra", "shield", "mace"],
+  },
+  {
+    id: "minecraft:mending",
+    label: "Mending",
+    maxLevel: 1,
+    applicable: ["sword", "axe", "pickaxe", "shovel", "bow", "crossbow", "helmet", "chestplate", "leggings", "boots", "trident", "elytra", "shield", "mace"],
+  },
+  { id: "minecraft:loyalty", label: "Loyalty", maxLevel: 3, applicable: ["trident"] },
+  { id: "minecraft:impaling", label: "Impaling", maxLevel: 5, applicable: ["trident"] },
+  { id: "minecraft:riptide", label: "Riptide", maxLevel: 3, applicable: ["trident"] },
+  { id: "minecraft:channeling", label: "Channeling", maxLevel: 1, applicable: ["trident"] },
+  { id: "minecraft:density", label: "Density", maxLevel: 5, applicable: ["mace"] },
+  { id: "minecraft:breach", label: "Breach", maxLevel: 4, applicable: ["mace"] },
+  { id: "minecraft:wind_burst", label: "Wind Burst", maxLevel: 3, applicable: ["mace"] },
 ];
 
 export const ITEM_CATEGORIES: Record<string, string> = {
   sword: "Sword",
+  mace: "Mace",
   axe: "Axe",
   pickaxe: "Pickaxe",
   shovel: "Shovel",
-  hoe: "Hoe",
   bow: "Bow",
   crossbow: "Crossbow",
   trident: "Trident",
-  mace: "Mace",
   helmet: "Helmet",
   chestplate: "Chestplate",
   leggings: "Leggings",
   boots: "Boots",
   elytra: "Elytra",
   shield: "Shield",
-  fishing_rod: "Fishing Rod",
-  shears: "Shears",
-  flint_and_steel: "Flint and Steel",
 };
 
 export const ITEMS_BY_CATEGORY: Record<string, ItemEntry[]> = {
   sword: [
-    { id: "wooden_sword",   label: "Wooden Sword",   category: "sword" },
-    { id: "stone_sword",    label: "Stone Sword",    category: "sword" },
-    { id: "iron_sword",     label: "Iron Sword",     category: "sword" },
-    { id: "golden_sword",   label: "Golden Sword",   category: "sword" },
-    { id: "diamond_sword",  label: "Diamond Sword",  category: "sword" },
-    { id: "netherite_sword",label: "Netherite Sword",category: "sword" },
+    { id: "iron_sword", label: "Iron Sword", category: "sword" },
+    { id: "diamond_sword", label: "Diamond Sword", category: "sword" },
+    { id: "netherite_sword", label: "Netherite Sword", category: "sword" },
   ],
+  mace: [{ id: "mace", label: "Mace", category: "mace" }],
   axe: [
-    { id: "wooden_axe",    label: "Wooden Axe",    category: "axe" },
-    { id: "stone_axe",     label: "Stone Axe",     category: "axe" },
-    { id: "iron_axe",      label: "Iron Axe",      category: "axe" },
-    { id: "golden_axe",    label: "Golden Axe",    category: "axe" },
-    { id: "diamond_axe",   label: "Diamond Axe",   category: "axe" },
+    { id: "iron_axe", label: "Iron Axe", category: "axe" },
+    { id: "diamond_axe", label: "Diamond Axe", category: "axe" },
     { id: "netherite_axe", label: "Netherite Axe", category: "axe" },
   ],
   pickaxe: [
-    { id: "wooden_pickaxe",    label: "Wooden Pickaxe",    category: "pickaxe" },
-    { id: "stone_pickaxe",     label: "Stone Pickaxe",     category: "pickaxe" },
-    { id: "iron_pickaxe",      label: "Iron Pickaxe",      category: "pickaxe" },
-    { id: "golden_pickaxe",    label: "Golden Pickaxe",    category: "pickaxe" },
-    { id: "diamond_pickaxe",   label: "Diamond Pickaxe",   category: "pickaxe" },
+    { id: "iron_pickaxe", label: "Iron Pickaxe", category: "pickaxe" },
+    { id: "diamond_pickaxe", label: "Diamond Pickaxe", category: "pickaxe" },
     { id: "netherite_pickaxe", label: "Netherite Pickaxe", category: "pickaxe" },
   ],
   shovel: [
-    { id: "wooden_shovel",    label: "Wooden Shovel",    category: "shovel" },
-    { id: "stone_shovel",     label: "Stone Shovel",     category: "shovel" },
-    { id: "iron_shovel",      label: "Iron Shovel",      category: "shovel" },
-    { id: "golden_shovel",    label: "Golden Shovel",    category: "shovel" },
-    { id: "diamond_shovel",   label: "Diamond Shovel",   category: "shovel" },
+    { id: "diamond_shovel", label: "Diamond Shovel", category: "shovel" },
     { id: "netherite_shovel", label: "Netherite Shovel", category: "shovel" },
   ],
-  hoe: [
-    { id: "wooden_hoe",    label: "Wooden Hoe",    category: "hoe" },
-    { id: "stone_hoe",     label: "Stone Hoe",     category: "hoe" },
-    { id: "iron_hoe",      label: "Iron Hoe",      category: "hoe" },
-    { id: "golden_hoe",    label: "Golden Hoe",    category: "hoe" },
-    { id: "diamond_hoe",   label: "Diamond Hoe",   category: "hoe" },
-    { id: "netherite_hoe", label: "Netherite Hoe", category: "hoe" },
-  ],
-  bow:      [{ id: "bow",      label: "Bow",      category: "bow" }],
+  bow: [{ id: "bow", label: "Bow", category: "bow" }],
   crossbow: [{ id: "crossbow", label: "Crossbow", category: "crossbow" }],
-  trident:  [{ id: "trident",  label: "Trident",  category: "trident" }],
-  mace:     [{ id: "mace",     label: "Mace",     category: "mace" }],
+  trident: [{ id: "trident", label: "Trident", category: "trident" }],
   helmet: [
-    { id: "leather_helmet",    label: "Leather Helmet",    category: "helmet" },
-    { id: "chainmail_helmet",  label: "Chainmail Helmet",  category: "helmet" },
-    { id: "iron_helmet",       label: "Iron Helmet",       category: "helmet" },
-    { id: "golden_helmet",     label: "Golden Helmet",     category: "helmet" },
-    { id: "diamond_helmet",    label: "Diamond Helmet",    category: "helmet" },
-    { id: "netherite_helmet",  label: "Netherite Helmet",  category: "helmet" },
-    { id: "turtle_helmet",     label: "Turtle Helmet",     category: "helmet" },
+    { id: "diamond_helmet", label: "Diamond Helmet", category: "helmet" },
+    { id: "netherite_helmet", label: "Netherite Helmet", category: "helmet" },
+    { id: "turtle_helmet", label: "Turtle Helmet", category: "helmet" },
   ],
   chestplate: [
-    { id: "leather_chestplate",   label: "Leather Chestplate",   category: "chestplate" },
-    { id: "chainmail_chestplate", label: "Chainmail Chestplate", category: "chestplate" },
-    { id: "iron_chestplate",      label: "Iron Chestplate",      category: "chestplate" },
-    { id: "golden_chestplate",    label: "Golden Chestplate",    category: "chestplate" },
-    { id: "diamond_chestplate",   label: "Diamond Chestplate",   category: "chestplate" },
+    { id: "diamond_chestplate", label: "Diamond Chestplate", category: "chestplate" },
     { id: "netherite_chestplate", label: "Netherite Chestplate", category: "chestplate" },
-    { id: "elytra",               label: "Elytra",               category: "chestplate" },
   ],
   leggings: [
-    { id: "leather_leggings",   label: "Leather Leggings",   category: "leggings" },
-    { id: "chainmail_leggings", label: "Chainmail Leggings", category: "leggings" },
-    { id: "iron_leggings",      label: "Iron Leggings",      category: "leggings" },
-    { id: "golden_leggings",    label: "Golden Leggings",    category: "leggings" },
-    { id: "diamond_leggings",   label: "Diamond Leggings",   category: "leggings" },
+    { id: "diamond_leggings", label: "Diamond Leggings", category: "leggings" },
     { id: "netherite_leggings", label: "Netherite Leggings", category: "leggings" },
   ],
   boots: [
-    { id: "leather_boots",   label: "Leather Boots",   category: "boots" },
-    { id: "chainmail_boots", label: "Chainmail Boots", category: "boots" },
-    { id: "iron_boots",      label: "Iron Boots",      category: "boots" },
-    { id: "golden_boots",    label: "Golden Boots",    category: "boots" },
-    { id: "diamond_boots",   label: "Diamond Boots",   category: "boots" },
+    { id: "diamond_boots", label: "Diamond Boots", category: "boots" },
     { id: "netherite_boots", label: "Netherite Boots", category: "boots" },
   ],
-  elytra:         [{ id: "elytra",           label: "Elytra",           category: "elytra" }],
-  shield:         [{ id: "shield",           label: "Shield",           category: "shield" }],
-  fishing_rod:    [{ id: "fishing_rod",      label: "Fishing Rod",      category: "fishing_rod" }],
-  shears:         [{ id: "shears",           label: "Shears",           category: "shears" }],
-  flint_and_steel:[{ id: "flint_and_steel",  label: "Flint and Steel",  category: "flint_and_steel" }],
+  elytra: [{ id: "elytra", label: "Elytra", category: "elytra" }],
+  shield: [{ id: "shield", label: "Shield", category: "shield" }],
 };
 
 export interface SelectedEnchant {
@@ -193,87 +138,157 @@ export interface SelectedEnchant {
   level: number;
 }
 
-export function buildGiveCommand(
-  player: string,
-  itemId: string,
-  enchants: SelectedEnchant[],
-  customName: string,
-  lore: string[],
-  unbreakable: boolean,
-  count: number,
-  format: VersionFormat,
-): string {
-  const p = player || "@p";
-  const c = Math.max(1, count);
+export interface GiveOptions {
+  player: string;
+  itemId: string;
+  enchants: SelectedEnchant[];
+  customName: string;
+  nameColor: string;
+  nameBold: boolean;
+  nameItalic: boolean;
+  lore: string[];
+  unbreakable: boolean;
+  glint: boolean;
+  rarity: ItemRarity;
+  count: number;
+  format: VersionFormat;
+}
 
-  if (enchants.length === 0 && !customName && lore.filter(l => l.trim()).length === 0 && !unbreakable) {
-    return `/give ${p} minecraft:${itemId} ${c}`;
+function escapeStr(s: string): string {
+  return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+}
+
+export function toRoman(n: number): string {
+  const map: [number, string][] = [
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"],
+  ];
+  let out = "";
+  let rem = n;
+  for (const [val, sym] of map) {
+    while (rem >= val) {
+      out += sym;
+      rem -= val;
+    }
+  }
+  return out || String(n);
+}
+
+export function buildGiveCommand(opts: GiveOptions): string {
+  const p = opts.player.trim() || "@p";
+  const c = Math.max(1, Math.min(64, opts.count));
+  const validLore = opts.lore.map((l) => l.trim()).filter(Boolean);
+  const hasName = Boolean(opts.customName.trim());
+
+  if (
+    opts.enchants.length === 0 &&
+    !hasName &&
+    validLore.length === 0 &&
+    !opts.unbreakable &&
+    !opts.glint &&
+    opts.rarity === "common"
+  ) {
+    return `/give ${p} minecraft:${opts.itemId} ${c}`;
   }
 
-  if (format === "nbt") {
-    // 1.20.4 and below
-    const parts: string[] = [];
+  if (opts.format === "snbt") {
+    const comps: string[] = [];
 
-    if (unbreakable) {
-      parts.push("Unbreakable:1b");
+    if (hasName) {
+      const fields = [`text:"${escapeStr(opts.customName.trim())}"`];
+      if (opts.nameColor && opts.nameColor.toLowerCase() !== "#ffffff") {
+        fields.push(`color:"${opts.nameColor}"`);
+      }
+      if (opts.nameBold) fields.push("bold:true");
+      fields.push(`italic:${opts.nameItalic ? "true" : "false"}`);
+      comps.push(`custom_name={${fields.join(",")}}`);
     }
 
-    if (enchants.length > 0) {
-      const enchList = enchants
-        .map((e) => `{id:"${e.id}",lvl:${e.level}s}`)
-        .join(",");
-      parts.push(`Enchantments:[${enchList}]`);
-    }
-
-    const displayParts: string[] = [];
-    if (customName) {
-      const escaped = customName.replace(/"/g, '\\"');
-      displayParts.push(`Name:'{"text":"${escaped}","italic":false}'`);
-    }
-    
-    const validLore = lore.filter(l => l.trim());
     if (validLore.length > 0) {
-      const loreEscaped = validLore.map(l => `'{"text":"${l.replace(/"/g, '\\"')}","italic":false}'`);
-      displayParts.push(`Lore:[${loreEscaped.join(",")}]`);
+      const lines = validLore.map(
+        (l) => `{text:"${escapeStr(l)}",color:"gray",italic:false}`
+      );
+      comps.push(`lore=[${lines.join(",")}]`);
     }
 
-    if (displayParts.length > 0) {
-      parts.push(`display:{${displayParts.join(",")}}`);
+    if (opts.enchants.length > 0) {
+      const pairs = opts.enchants.map((e) => `"${e.id}":${e.level}`).join(",");
+      comps.push(`enchantments={${pairs}}`);
     }
 
-    const nbt = parts.length > 0 ? `{${parts.join(",")}}` : "";
-    return `/give ${p} minecraft:${itemId}${nbt} ${c}`;
-  } else {
-    // 1.20.5, 1.21.x, and 26.x modern Data Components
-    const components: string[] = [];
+    if (opts.unbreakable) comps.push("unbreakable={}");
+    if (opts.glint) comps.push("enchantment_glint_override=true");
+    if (opts.rarity !== "common") comps.push(`rarity="${opts.rarity}"`);
 
-    if (unbreakable) {
-      components.push("unbreakable={}");
-    }
-
-    if (enchants.length > 0) {
-      // e.g. enchantments={levels:{"minecraft:sharpness":5}} or enchantments={levels:{sharpness:5}}
-      const levels = enchants
-        .map((e) => {
-          const cleanId = e.id.replace(/^minecraft:/, "");
-          return `${cleanId}:${e.level}`;
-        })
-        .join(",");
-      components.push(`enchantments={levels:{${levels}}}`);
-    }
-
-    if (customName) {
-      const escaped = customName.replace(/"/g, '\\"');
-      components.push(`custom_name='{"text":"${escaped}","italic":false}'`);
-    }
-
-    const validLore = lore.filter(l => l.trim());
-    if (validLore.length > 0) {
-      const loreEscaped = validLore.map(l => `'{"text":"${l.replace(/"/g, '\\"')}","italic":false}'`);
-      components.push(`lore=[${loreEscaped.join(",")}]`);
-    }
-
-    const comp = components.length > 0 ? `[${components.join(",")}]` : "";
-    return `/give ${p} minecraft:${itemId}${comp} ${c}`;
+    return `/give ${p} minecraft:${opts.itemId}[${comps.join(",")}] ${c}`;
   }
+
+  if (opts.format === "components") {
+    const comps: string[] = [];
+
+    if (hasName) {
+      const obj: Record<string, unknown> = {
+        text: opts.customName.trim(),
+        italic: opts.nameItalic,
+      };
+      if (opts.nameColor && opts.nameColor.toLowerCase() !== "#ffffff") {
+        obj.color = opts.nameColor;
+      }
+      if (opts.nameBold) obj.bold = true;
+      comps.push(`custom_name='${JSON.stringify(obj)}'`);
+    }
+
+    if (validLore.length > 0) {
+      const lines = validLore.map(
+        (l) => `'${JSON.stringify({ text: l, color: "gray", italic: false })}'`
+      );
+      comps.push(`lore=[${lines.join(",")}]`);
+    }
+
+    if (opts.enchants.length > 0) {
+      const levels = opts.enchants
+        .map((e) => `${e.id.replace(/^minecraft:/, "")}:${e.level}`)
+        .join(",");
+      comps.push(`enchantments={levels:{${levels}}}`);
+    }
+
+    if (opts.unbreakable) comps.push("unbreakable={}");
+    if (opts.glint) comps.push("enchantment_glint_override=true");
+    if (opts.rarity !== "common") comps.push(`rarity="${opts.rarity}"`);
+
+    return `/give ${p} minecraft:${opts.itemId}[${comps.join(",")}] ${c}`;
+  }
+
+  const parts: string[] = [];
+  if (opts.unbreakable) parts.push("Unbreakable:1b");
+  if (opts.enchants.length > 0) {
+    const list = opts.enchants.map((e) => `{id:"${e.id}",lvl:${e.level}s}`).join(",");
+    parts.push(`Enchantments:[${list}]`);
+  }
+
+  const display: string[] = [];
+  if (hasName) {
+    const obj: Record<string, unknown> = {
+      text: opts.customName.trim(),
+      italic: opts.nameItalic,
+    };
+    if (opts.nameColor && opts.nameColor.toLowerCase() !== "#ffffff") {
+      obj.color = opts.nameColor;
+    }
+    if (opts.nameBold) obj.bold = true;
+    display.push(`Name:'${JSON.stringify(obj)}'`);
+  }
+  if (validLore.length > 0) {
+    const lines = validLore.map(
+      (l) => `'${JSON.stringify({ text: l, color: "gray", italic: false })}'`
+    );
+    display.push(`Lore:[${lines.join(",")}]`);
+  }
+  if (display.length > 0) parts.push(`display:{${display.join(",")}}`);
+
+  const nbt = parts.length > 0 ? `{${parts.join(",")}}` : "";
+  return `/give ${p} minecraft:${opts.itemId}${nbt} ${c}`;
 }
